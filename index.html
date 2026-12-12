@@ -349,6 +349,19 @@ header{
 .skins li span{color:var(--muted)}
 .skins .s-price{font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
 .skins li.base .s-price{color:var(--accent)}
+.skin-vote{
+  display:inline-flex;align-items:center;min-height:36px;margin-top:10px;padding:6px 15px;
+  border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-strong);
+  color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 14px var(--glass-shadow);
+}
+.skins-bundle{
+  margin-top:22px;padding:20px 22px;border:1px solid var(--glass-edge);
+  background:var(--soft);border-radius:22px;box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.skins-bundle h4{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.skins-bundle p{color:var(--muted);margin:0;max-width:78ch}
+.skins-bundle b{color:var(--ink)}
 
 /* faq */
 .faq{margin-top:30px;max-width:820px}
@@ -389,6 +402,22 @@ header{
 .wl-option-copy span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
 .wl-option-price{flex:none;text-align:right;font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
 .wl-option-price small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:0;margin-top:2px}
+.wl-skins-hint{color:var(--muted);font-size:14.5px;margin:-4px 0 14px;max-width:62ch}
+.wl-skin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.wl-skin-option{
+  display:flex;gap:11px;align-items:center;cursor:pointer;min-height:52px;
+  padding:13px 16px;border-radius:20px;border:1px solid var(--glass-edge);
+  background:var(--glass-lite);box-shadow:inset 0 1px 0 var(--glass-edge);
+  font-weight:600;font-size:15.5px;line-height:1.3;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.wl-skin-option.selected,.wl-skin-option:has(input:checked){
+  background:linear-gradient(var(--today),var(--today)),var(--glass-lite);
+  border-color:var(--accent);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--accent-glow);
+}
+.wl-skin-option:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.wl-skin-option input[type="checkbox"]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
 .wl-email-row{display:flex;gap:12px;flex-wrap:wrap}
 .wl-email-label{position:absolute;left:-9999px}
 .wl-form input[type="email"]{
@@ -573,6 +602,10 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
         </div>
         <p data-i18n="skinsText"></p>
         <ul id="skinsList"></ul>
+        <div class="skins-bundle">
+          <h4 data-i18n="skinsBundleTitle"></h4>
+          <p data-i18n="skinsBundleText"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -610,6 +643,18 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
                 <span class="wl-option-copy"><b data-i18n="wlOptBundleT"></b><span data-i18n="wlOptBundleD"></span></span>
                 <span class="wl-option-price">99&nbsp;€<small data-i18n="wlOnce"></small></span>
               </label>
+            </div>
+          </fieldset>
+          <fieldset class="wl-options">
+            <legend data-i18n="wlSkinsLegend"></legend>
+            <p class="wl-skins-hint" data-i18n="wlSkinsHint"></p>
+            <div class="wl-skin-grid">
+              <label class="wl-skin-option"><input type="checkbox" name="skin" value="scandinavian-calm"><span>Scandinavian Calm</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" value="dark-mode"><span>Dark Mode</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" value="kids-room"><span>Kids’ Room</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" value="warm-mediterranean"><span>Warm Mediterranean</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" value="retro-paper-planner"><span>Retro Paper Planner</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" value="seasonal"><span data-i18n="skinSeasonalLabel"></span></label>
             </div>
           </fieldset>
           <div class="wl-email-row">
@@ -706,7 +751,7 @@ de: {
   setupNote: "Nur wenige Einrichtungsplätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
   skinsBadge: "Geplant · Testphase",
   skinsTitle: "Designs („Skins“) — geplant",
-  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung im Basisdesign und funktionieren mit jedem Skin, nie als kostenpflichtiges Extra. Darauf aufbauend sind fünf Designs als optionale Extras geplant, rein optisch, mit exakt denselben Funktionen, jedes einmalig 9 €. Dazu kommen saisonale Editionen und ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo. Wer das 99-€-Bundle nimmt, bekommt alle fünf geplanten kostenpflichtigen Skins dazu; saisonale Designs bleiben extra. Ob und welche Skins erscheinen, entscheidet diese Testphase.",
+  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung im Basisdesign und funktionieren mit jedem Skin, nie als kostenpflichtiges Extra. Darauf aufbauend sind fünf Designs als optionale Extras geplant, rein optisch, mit exakt denselben Funktionen, jedes einmalig 9 €. Dazu kommen saisonale Editionen und ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo. Wer das 99-€-Bundle nimmt, bekommt alle fünf geplanten kostenpflichtigen Skins dazu; saisonale Designs bleiben extra. Ob und welche Skins erscheinen, entscheidet diese Testphase — stimmt in der Warteliste unten für eure Favoriten ab. Und wer sie nicht gleich im 99-€-Bundle nimmt, kauft sie später einzeln für je 9 € oder alle fünf zusammen für 29 € als Skin-Bundle ohne Einrichtung.",
   skins: [
     ["Basisdesign + Barrierefreiheit", "inklusive", "das Glas-Design oben, mit großer Schrift und hohem Kontrast als Einstellung — Barrierefreiheit gehört zur Basis, nicht hinter eine Bezahlschranke"],
     ["Scandinavian Calm", "9 €", "ruhige, helle Töne und viel Luft — für Küchen, die leise sein sollen"],
@@ -729,7 +774,7 @@ de: {
     ["Was, wenn Google etwas ändert?", "12 Monate Updates sind inklusive. Danach läuft eure installierte Version weiter, solange Google die Grundlagen nicht abschaltet — eine Garantie für immer kann bei einem Einmalpreis niemand ehrlich geben, und ein Abo wollen wir euch nicht verkaufen."]
   ],
   wlTitle: "Auf die Warteliste",
-  wlText: "Tragt euch ein und wählt unten, wofür ihr euch interessiert — nur das Kit, Kit mit Einrichtung oder das Bundle. Unverbindlich und kostenlos: Genau dieses Signal entscheidet, ob und was wir bauen.",
+  wlText: "Tragt euch ein und wählt unten, wofür ihr euch interessiert — nur das Kit, Kit mit Einrichtung oder das Bundle. Unverbindlich und kostenlos: Genau dieses Signal entscheidet, ob und was wir bauen — kreuzt gleich auch die Designs an, die euch interessieren.",
   wlLabel: "Eure E-Mail-Adresse",
   wlButton: "Per E-Mail eintragen",
   wlNote: "Der Button öffnet euer E-Mail-Programm mit fertiger Nachricht an",
@@ -745,6 +790,13 @@ de: {
   wlOptBundleT: "Bundle: alles zusammen",
   wlOptBundleD: "Kit, Einrichtungs-Videoanruf und alle fünf geplanten kostenpflichtigen Skins.",
   wlOnce: "einmalig",
+  skinsBundleTitle: "Skins später dazukaufen — auch ohne Einrichtung",
+  skinsBundleText: "Ihr müsst euch nicht sofort für das 99-€-Bundle entscheiden: Einzelne Skins kosten später je 9 € einmalig, alle fünf geplanten Skins zusammen 29 € als Skin-Bundle (einmalig, ohne Einrichtungs-Videoanruf, statt 45 € einzeln). Saisonale Designs kosten je 9 €; sobald es vier saisonale Designs gibt, alle zusammen als Seasonal Pass für 19 €. Der Birthday Party Mode ist gratis, und Barrierefreiheit ist im Basisdesign inklusive. Das 99-€-Bundle oben bleibt die Alles-zusammen-Option mit Kit, Einrichtung und allen fünf Skins.",
+  skinVote: "Dafür stimmen",
+  wlSkinsLegend: "Welche Designs interessieren euch? (hilft zu entscheiden, was wir zuerst bauen)",
+  wlSkinsHint: "Mehrfachauswahl möglich, ganz unverbindlich — eure Auswahl wird in die Wartelisten-E-Mail übernommen.",
+  skinSeasonalLabel: "Saisonal: Advent + Back-to-School",
+  mailSkinsNone: "noch keine Auswahl (Basisdesign reicht erst mal)",
   mailOptKit: "Nur das Kit (39 € Einführungspreis, danach 49 €)",
   mailOptSetup: "Kit + Einrichtung (39 € + 79 €)",
   mailOptBundle: "Bundle (99 €, inkl. Einrichtung und aller Skins)",
@@ -754,7 +806,7 @@ de: {
   imprintHtml: "<h3>Impressum (Entwurf)</h3><p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p><p>Valentina Contini<br>[Straße und Hausnummer eintragen]<br>70806 Kornwestheim<br>Deutschland</p><p>Kontakt: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Verantwortlich für den Inhalt dieser Seite: Valentina Contini, Anschrift wie oben.</p><p>Kitchen Wall befindet sich in der Testphase. Auf dieser Seite findet noch kein Verkauf statt; es können keine Verträge abgeschlossen und keine Zahlungen geleistet werden. Genannte Preise sind geplante Preise für eine mögliche erste Version.</p><p>Umsatzsteuer-Identifikationsnummer: [falls vorhanden eintragen, sonst Zeile streichen]</p><p>Verbraucherstreitbeilegung: [vor Launch festlegen und hier angeben, ob eine Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle erfolgt oder nicht (§ 36 VSBG).]</p><p class='legal-note'>Vor öffentlicher Bewerbung zu vervollständigen: vollständige ladungsfähige Anschrift (kein Postfach), ggf. Umsatzsteuer-ID und Streitbeilegungsangabe. Dieser Entwurf ist keine Rechtsberatung und sollte vor dem Launch rechtlich geprüft werden.</p>",
   privacyHtml: "<h3>Datenschutzerklärung (Entwurf)</h3><h4>1. Verantwortliche Stelle</h4><p>Valentina Contini, [Straße und Hausnummer eintragen], 70806 Kornwestheim, Deutschland. E-Mail: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Warteliste per E-Mail</h4><p>Der Wartelisten-Button öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Diese Seite selbst speichert keine Eingaben. Senden Sie die E-Mail ab, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht, um Sie auf die Warteliste zu setzen und Sie über den möglichen Start von Kitchen Wall zu informieren. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können — eine kurze E-Mail genügt. Wir löschen Ihre Daten, sobald die Testphase entschieden ist und der Zweck entfällt, spätestens jedoch nach Widerruf, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Eine Weitergabe zu Werbezwecken an Dritte erfolgt nicht.</p><h4>3. Aufruf dieser Seite / Server-Logs</h4><p>Beim Aufruf dieser Seite kann der Hosting-Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles verarbeiten, um die Seite sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). [Hosting-Anbieter, Sitz und Speicherdauer der Logs vor Launch eintragen.]</p><h4>4. Schriftarten</h4><p>Diese Seite nutzt ausschließlich die Systemschriften Ihres Geräts und lädt keine Schriftarten von externen Servern. Es werden dafür keine Daten an Dritte übermittelt.</p><h4>5. Keine Cookies, kein Tracking</h4><p>Diese Seite setzt keine Cookies und nutzt keine Analyse-, Tracking- oder Werbedienste.</p><h4>6. Ihre Rechte</h4><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Wenden Sie sich dazu an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p><h4>7. Änderungen</h4><p>Wir passen diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.</p><p class='legal-note'>Entwurf: Vor öffentlicher Bewerbung Anschrift, Hosting-Anbieter und Speicherdauern eintragen und rechtlich prüfen lassen. Keine Rechtsberatung.</p>",
   mailSubject: "Kitchen Wall Warteliste — {option}",
-  mailBody: "Hallo,\n\nbitte setzt mich auf die Kitchen-Wall-Warteliste.\n\nIch interessiere mich für: {option}.\n\nMeine E-Mail: {email}\n\nDanke!",
+  mailBody: "Hallo,\n\nbitte setzt mich auf die Kitchen-Wall-Warteliste.\n\nIch interessiere mich für: {option}.\n\nDiese Designs interessieren mich: {skins}.\n\nMeine E-Mail: {email}\n\nDanke!",
   dash: {
     day: "Dienstag, 12. Mai",
     weather: "7° · Regen ab 15 Uhr",
@@ -871,7 +923,7 @@ it: {
   setupNote: "Solo pochi posti di installazione al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
   skinsBadge: "Pianificato · Fase di test",
   skinsTitle: "Design («skin») — pianificati",
-  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — accessibilità compresa: caratteri grandi e alto contrasto sono un’impostazione del design di base e funzionano con ogni skin, mai come extra a pagamento. Oltre a quello sono pianificati cinque design come extra facoltativi, puramente visivi, con esattamente le stesse funzioni, 9 € una tantum ciascuno. In più edizioni stagionali e una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento. Chi sceglie il pacchetto da 99 € riceve tutte e cinque le skin a pagamento pianificate; i design stagionali restano extra. Se e quali skin usciranno lo decide questa fase di test.",
+  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — accessibilità compresa: caratteri grandi e alto contrasto sono un’impostazione del design di base e funzionano con ogni skin, mai come extra a pagamento. Oltre a quello sono pianificati cinque design come extra facoltativi, puramente visivi, con esattamente le stesse funzioni, 9 € una tantum ciascuno. In più edizioni stagionali e una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento. Chi sceglie il pacchetto da 99 € riceve tutte e cinque le skin a pagamento pianificate; i design stagionali restano extra. Se e quali skin usciranno lo decide questa fase di test — votate i vostri preferiti nella lista d’attesa qui sotto. E chi non le prende subito nel pacchetto da 99 € le compra più tardi singolarmente a 9 € ciascuna o tutte e cinque insieme a 29 € come pacchetto skin senza installazione.",
   skins: [
     ["Design di base + accessibilità", "incluso", "il design in vetro qui sopra, con caratteri grandi e alto contrasto come impostazione — l’accessibilità fa parte della base, non sta dietro un paywall"],
     ["Scandinavian Calm", "9 €", "toni chiari e tranquilli e molta aria — per cucine che devono restare silenziose"],
@@ -894,7 +946,7 @@ it: {
     ["E se Google cambia qualcosa?", "12 mesi di aggiornamenti sono inclusi. Dopo, la versione installata continua a funzionare finché Google non spegne le basi tecniche — una garanzia per sempre, a prezzo unico, nessuno può darla onestamente, e un abbonamento non vogliamo vendervelo."]
   ],
   wlTitle: "Lista d’attesa",
-  wlText: "Iscrivetevi e scegliete qui sotto che cosa vi interessa: solo il kit, il kit con installazione assistita o il pacchetto completo. Senza impegno e gratuito: è esattamente il segnale che decide se e che cosa costruiamo.",
+  wlText: "Iscrivetevi e scegliete qui sotto che cosa vi interessa: solo il kit, il kit con installazione assistita o il pacchetto completo. Senza impegno e gratuito: è esattamente il segnale che decide se e che cosa costruiamo — indicate anche i design che vi interessano.",
   wlLabel: "Il vostro indirizzo e-mail",
   wlButton: "Iscrivetevi via e-mail",
   wlNote: "Il pulsante apre il vostro programma di posta con un messaggio già pronto per",
@@ -910,6 +962,13 @@ it: {
   wlOptBundleT: "Pacchetto completo",
   wlOptBundleD: "Kit, videochiamata di installazione e tutte e cinque le skin a pagamento pianificate.",
   wlOnce: "una tantum",
+  skinsBundleTitle: "Comprare le skin più tardi — anche senza installazione",
+  skinsBundleText: "Non dovete decidere subito per il pacchetto da 99 €: più tardi le singole skin costano 9 € una tantum ciascuna, tutte e cinque le skin pianificate insieme 29 € come pacchetto skin (una tantum, senza la videochiamata di installazione, invece di 45 € separatamente). I design stagionali costano 9 € ciascuno; quando ce ne saranno quattro, tutti insieme con lo Seasonal Pass a 19 €. La Birthday Party Mode è gratuita e l’accessibilità è inclusa nel design di base. Il pacchetto da 99 € qui sopra resta l’opzione tutto-in-uno con kit, installazione e tutte e cinque le skin.",
+  skinVote: "Vota per questa",
+  wlSkinsLegend: "Quali design vi interessano? (aiuta a decidere cosa costruire per primo)",
+  wlSkinsHint: "Potete sceglierne più di uno, senza impegno — la vostra scelta finirà nell’e-mail della lista d’attesa.",
+  skinSeasonalLabel: "Stagionali: Advent + Back-to-School",
+  mailSkinsNone: "nessuna scelta per ora (il design di base basta)",
   mailOptKit: "Solo il kit (39 € prezzo di lancio, poi 49 €)",
   mailOptSetup: "Kit + installazione assistita (39 € + 79 €)",
   mailOptBundle: "Pacchetto completo (99 €, incl. installazione e tutte le skin)",
@@ -919,7 +978,7 @@ it: {
   imprintHtml: "<h3>Note legali (bozza)</h3><p>Informazioni ai sensi del § 5 DDG (legge tedesca sui servizi digitali)</p><p>Valentina Contini<br>[inserire via e numero civico]<br>70806 Kornwestheim<br>Germania</p><p>Contatto: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsabile del contenuto di questa pagina: Valentina Contini, indirizzo come sopra.</p><p>Kitchen Wall è in fase di test. Su questa pagina non avviene ancora alcuna vendita; non è possibile concludere contratti né effettuare pagamenti. I prezzi indicati sono prezzi pianificati per un’eventuale prima versione.</p><p>Partita IVA: [inserire se presente, altrimenti eliminare la riga]</p><p>Risoluzione delle controversie dei consumatori: [da definire prima del lancio e indicare qui se si partecipa o meno a una procedura dinanzi a un organismo di conciliazione dei consumatori (§ 36 VSBG).]</p><p class='legal-note'>Da completare prima della promozione pubblica: indirizzo postale completo (non una casella postale), eventuale partita IVA e indicazione sulla risoluzione delle controversie. Questa bozza non è una consulenza legale e va verificata prima del lancio. In caso di divergenze fa fede la versione tedesca.</p>",
   privacyHtml: "<h3>Informativa sulla privacy (bozza)</h3><h4>1. Titolare del trattamento</h4><p>Valentina Contini, [inserire via e numero civico], 70806 Kornwestheim, Germania. E-mail: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Lista d’attesa via e-mail</h4><p>Il pulsante della lista d’attesa apre il vostro programma di posta con un messaggio già pronto per noi. Questa pagina non salva alcun dato inserito. Se inviate l’e-mail, trattiamo il vostro indirizzo e-mail e il contenuto del messaggio per inserirvi nella lista d’attesa e informarvi sull’eventuale lancio di Kitchen Wall. La base giuridica è il vostro consenso (art. 6, par. 1, lett. a GDPR), revocabile in qualsiasi momento con effetto per il futuro — basta una breve e-mail. Cancelliamo i vostri dati appena la fase di test si conclude e la finalità viene meno, e in ogni caso dopo la revoca, salvo obblighi legali di conservazione. Nessuna cessione a terzi per finalità pubblicitarie.</p><h4>3. Accesso a questa pagina / log del server</h4><p>All’accesso a questa pagina, il fornitore di hosting può trattare dati di accesso tecnicamente necessari (ad es. indirizzo IP, data e ora, pagina richiamata, tipo di browser) nei log del server per fornire la pagina in modo sicuro e stabile (art. 6, par. 1, lett. f GDPR). [Inserire fornitore di hosting, sede e durata di conservazione dei log prima del lancio.]</p><h4>4. Caratteri</h4><p>Questa pagina usa esclusivamente i caratteri di sistema del vostro dispositivo e non carica caratteri da server esterni. A questo scopo non viene trasmesso alcun dato a terzi.</p><h4>5. Nessun cookie, nessun tracciamento</h4><p>Questa pagina non imposta cookie e non usa servizi di analisi, tracciamento o pubblicità.</p><h4>6. I vostri diritti</h4><p>Avete diritto di accesso (art. 15 GDPR), rettifica (art. 16), cancellazione (art. 17), limitazione del trattamento (art. 18), portabilità dei dati (art. 20) e opposizione (art. 21). Scrivete all’indirizzo e-mail sopra indicato. Potete inoltre presentare reclamo a un’autorità di controllo per la protezione dei dati, ad es. il Garante per la protezione dei dati del Baden-Württemberg (LfDI).</p><h4>7. Modifiche</h4><p>Aggiorniamo questa informativa se la pagina o la situazione giuridica cambiano. Vale la versione pubblicata qui.</p><p class='legal-note'>Bozza: prima della promozione pubblica inserire indirizzo, fornitore di hosting e durate di conservazione e far verificare legalmente. Non è una consulenza legale. In caso di divergenze fa fede la versione tedesca.</p>",
   mailSubject: "Kitchen Wall lista d’attesa — {option}",
-  mailBody: "Ciao,\n\nper favore iscrivetemi alla lista d’attesa di Kitchen Wall.\n\nMi interessa: {option}.\n\nLa mia e-mail: {email}\n\nGrazie!",
+  mailBody: "Ciao,\n\nper favore iscrivetemi alla lista d’attesa di Kitchen Wall.\n\nMi interessa: {option}.\n\nI design che mi interessano: {skins}.\n\nLa mia e-mail: {email}\n\nGrazie!",
   dash: {
     day: "Martedì 12 maggio",
     weather: "7° · Pioggia dalle 15",
@@ -1036,7 +1095,7 @@ en: {
   setupNote: "Only a few setup slots per month, because this is personal and does not scale — honestly, that is deliberate.",
   skinsBadge: "Planned · Test phase",
   skinsTitle: "Designs (“skins”) — planned",
-  skinsText: "The base design above is included in the price (€39 launch price, then €49) — accessibility included: large type and high contrast are a setting in the base design and work with every skin, never as a paid extra. On top of that, five designs are planned as optional extras, purely visual, with exactly the same functions, €9 one-time each. Plus seasonal editions and a free birthday mode. All one-time purchases, no subscription. Take the €99 bundle and all five planned paid skins are included; seasonal designs stay extra. Whether skins appear at all, and which ones, is what this test phase will decide.",
+  skinsText: "The base design above is included in the price (€39 launch price, then €49) — accessibility included: large type and high contrast are a setting in the base design and work with every skin, never as a paid extra. On top of that, five designs are planned as optional extras, purely visual, with exactly the same functions, €9 one-time each. Plus seasonal editions and a free birthday mode. All one-time purchases, no subscription. Take the €99 bundle and all five planned paid skins are included; seasonal designs stay extra. Whether skins appear at all, and which ones, is what this test phase will decide — vote for your favourites in the waitlist below. And if you do not take them straight away in the €99 bundle, you can buy them later individually for €9 each or all five together for €29 as a skins bundle without setup.",
   skins: [
     ["Base design + accessibility", "included", "the glass design above, with large type and high contrast as a setting — accessibility belongs in the base, not behind a paywall"],
     ["Scandinavian Calm", "€9", "quiet, pale tones and plenty of air — for kitchens that should stay calm"],
@@ -1059,7 +1118,7 @@ en: {
     ["What if Google changes something?", "12 months of updates are included. After that, your installed version keeps running as long as Google does not switch off the underlying basics — nobody can honestly guarantee forever at a one-time price, and we do not want to sell you a subscription."]
   ],
   wlTitle: "Join the waitlist",
-  wlText: "Sign up and choose below what you are interested in — the kit only, the kit with setup help, or the bundle. Non-binding and free: it is exactly the signal that decides whether, and what, we build.",
+  wlText: "Sign up and choose below what you are interested in — the kit only, the kit with setup help, or the bundle. Non-binding and free: it is exactly the signal that decides whether, and what, we build — tick the designs that interest you, too.",
   wlLabel: "Your email address",
   wlButton: "Sign up by email",
   wlNote: "The button opens your email app with a ready-made message to",
@@ -1075,6 +1134,13 @@ en: {
   wlOptBundleT: "Bundle: everything together",
   wlOptBundleD: "Kit, setup video call and all five planned paid skins.",
   wlOnce: "one-time",
+  skinsBundleTitle: "Buying skins later — without setup, too",
+  skinsBundleText: "You do not have to decide on the €99 bundle straight away: later, individual skins are €9 one-time each, or all five planned skins together for €29 as a skins bundle (one-time, without the setup video call, instead of €45 separately). Seasonal designs are €9 each; once four seasonal designs exist, all of them together as a seasonal pass for €19. Birthday Party Mode is free, and accessibility is included in the base design. The €99 bundle above remains the everything-together option with kit, setup and all five skins.",
+  skinVote: "Vote for this",
+  wlSkinsLegend: "Which designs interest you? (helps decide what we build first)",
+  wlSkinsHint: "Tick as many as you like, no commitment — your choices go into the waitlist email.",
+  skinSeasonalLabel: "Seasonal: Advent + Back-to-School",
+  mailSkinsNone: "no choice yet (the base design is fine for now)",
   mailOptKit: "Kit only (€39 launch price, then €49)",
   mailOptSetup: "Kit + setup help (€39 + €79)",
   mailOptBundle: "Bundle (€99, incl. setup and all skins)",
@@ -1084,7 +1150,7 @@ en: {
   imprintHtml: "<h3>Imprint (draft)</h3><p>Information pursuant to § 5 DDG (German Digital Services Act)</p><p>Valentina Contini<br>[insert street and house number]<br>70806 Kornwestheim<br>Germany</p><p>Contact: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsible for the content of this page: Valentina Contini, address as above.</p><p>Kitchen Wall is in a test phase. Nothing is sold on this page yet; no contracts can be concluded and no payments made. Prices shown are planned prices for a possible first version.</p><p>VAT identification number: [insert if available, otherwise delete this line]</p><p>Consumer dispute resolution: [decide before launch and state here whether or not we participate in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG).]</p><p class='legal-note'>To complete before public promotion: full postal address (no P.O. box), VAT ID if applicable, and the dispute-resolution statement. This draft is not legal advice and should be legally reviewed before launch. The German version prevails in case of discrepancies.</p>",
   privacyHtml: "<h3>Privacy policy (draft)</h3><h4>1. Controller</h4><p>Valentina Contini, [insert street and house number], 70806 Kornwestheim, Germany. Email: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Waitlist by email</h4><p>The waitlist button opens your own email app with a ready-made message to us. This page itself stores no entries. If you send the email, we process your email address and the content of your message to put you on the waitlist and inform you about a possible Kitchen Wall launch. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with effect for the future — a short email is enough. We delete your data once the test phase is decided and the purpose no longer applies, and in any case after withdrawal, unless statutory retention duties require otherwise. We do not pass data to third parties for advertising.</p><h4>3. Visiting this page / server logs</h4><p>When you visit this page, the hosting provider may process technically necessary access data (e.g. IP address, date and time, page accessed, browser type) in server log files to provide the page securely and reliably (Art. 6(1)(f) GDPR). [Insert hosting provider, location and log retention period before launch.]</p><h4>4. Fonts</h4><p>This page uses only your device’s system fonts and loads no fonts from external servers. No data is transmitted to third parties for this.</p><h4>5. No cookies, no tracking</h4><p>This page sets no cookies and uses no analytics, tracking or advertising services.</p><h4>6. Your rights</h4><p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). Contact the email address above. You may also complain to a data protection supervisory authority, e.g. the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI).</p><h4>7. Changes</h4><p>We update this policy if the page or the legal situation changes. The version published here applies.</p><p class='legal-note'>Draft: before public promotion, insert address, hosting provider and retention periods and have it legally reviewed. Not legal advice. The German version prevails in case of discrepancies.</p>",
   mailSubject: "Kitchen Wall waitlist — {option}",
-  mailBody: "Hello,\n\nplease put me on the Kitchen Wall waitlist.\n\nI am interested in: {option}.\n\nMy email: {email}\n\nThank you!",
+  mailBody: "Hello,\n\nplease put me on the Kitchen Wall waitlist.\n\nI am interested in: {option}.\n\nDesigns I am interested in: {skins}.\n\nMy email: {email}\n\nThank you!",
   dash: {
     day: "Tuesday, 12 May",
     weather: "7° · Rain from 3 pm",
@@ -1201,7 +1267,7 @@ fr: {
   setupNote: "Seulement quelques créneaux d’installation par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
   skinsBadge: "Prévu · Phase de test",
   skinsTitle: "Designs (« skins ») — prévus",
-  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — accessibilité comprise : les grands caractères et le contraste élevé sont un réglage du design de base et fonctionnent avec chaque skin, jamais en extra payant. En plus, cinq designs sont prévus en option, purement visuels, avec exactement les mêmes fonctions, 9 € en paiement unique chacun. S’y ajoutent des éditions saisonnières et un mode anniversaire gratuit. Tout en paiement unique, sans abonnement. Avec le pack à 99 €, les cinq skins payantes prévues sont incluses ; les designs saisonniers restent en extra. Cette phase de test décidera si des skins sortiront, et lesquels.",
+  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — accessibilité comprise : les grands caractères et le contraste élevé sont un réglage du design de base et fonctionnent avec chaque skin, jamais en extra payant. En plus, cinq designs sont prévus en option, purement visuels, avec exactement les mêmes fonctions, 9 € en paiement unique chacun. S’y ajoutent des éditions saisonnières et un mode anniversaire gratuit. Tout en paiement unique, sans abonnement. Avec le pack à 99 €, les cinq skins payantes prévues sont incluses ; les designs saisonniers restent en extra. Cette phase de test décidera si des skins sortiront, et lesquels — votez pour vos préférées dans la liste d’attente ci-dessous. Et si vous ne les prenez pas tout de suite dans le pack à 99 €, vous pourrez les acheter plus tard à 9 € pièce ou les cinq ensemble pour 29 € en pack skins sans installation.",
   skins: [
     ["Design de base + accessibilité", "inclus", "le design en verre ci-dessus, avec grands caractères et contraste élevé en réglage — l’accessibilité fait partie de la base, pas derrière un paywall"],
     ["Scandinavian Calm", "9 €", "des tons clairs et apaisés et beaucoup d’air — pour les cuisines qui doivent rester calmes"],
@@ -1224,7 +1290,7 @@ fr: {
     ["Et si Google change quelque chose ?", "12 mois de mises à jour sont inclus. Ensuite, votre version installée continue de fonctionner tant que Google ne coupe pas les bases techniques — personne ne peut honnêtement garantir l’éternité pour un paiement unique, et nous ne voulons pas vous vendre d’abonnement."]
   ],
   wlTitle: "Liste d’attente",
-  wlText: "Inscrivez-vous et choisissez ci-dessous ce qui vous intéresse : le kit seul, le kit avec installation ou le pack complet. Sans engagement et gratuit : c’est exactement le signal qui décidera si nous le construisons, et sous quelle forme.",
+  wlText: "Inscrivez-vous et choisissez ci-dessous ce qui vous intéresse : le kit seul, le kit avec installation ou le pack complet. Sans engagement et gratuit : c’est exactement le signal qui décidera si nous le construisons, et sous quelle forme — cochez aussi les designs qui vous intéressent.",
   wlLabel: "Votre adresse e-mail",
   wlButton: "S’inscrire par e-mail",
   wlNote: "Le bouton ouvre votre messagerie avec un message prêt à envoyer à",
@@ -1240,6 +1306,13 @@ fr: {
   wlOptBundleT: "Pack complet",
   wlOptBundleD: "Kit, visio d’installation et les cinq skins payantes prévues.",
   wlOnce: "paiement unique",
+  skinsBundleTitle: "Acheter les skins plus tard — sans installation aussi",
+  skinsBundleText: "Vous n’avez pas à décider tout de suite pour le pack à 99 € : plus tard, chaque skin coûte 9 € en paiement unique, ou les cinq skins prévues ensemble 29 € en pack skins (paiement unique, sans la visio d’installation, au lieu de 45 € séparément). Les designs saisonniers coûtent 9 € chacun ; dès qu’il y en aura quatre, tous ensemble avec le pass saisonnier à 19 €. Le Birthday Party Mode est gratuit et l’accessibilité est incluse dans le design de base. Le pack à 99 € ci-dessus reste l’option tout-en-un avec le kit, l’installation et les cinq skins.",
+  skinVote: "Voter pour celle-ci",
+  wlSkinsLegend: "Quels designs vous intéressent ? (cela aide à décider quoi construire en premier)",
+  wlSkinsHint: "Plusieurs choix possibles, sans engagement — votre sélection sera reprise dans l’e-mail de liste d’attente.",
+  skinSeasonalLabel: "Saisonnières : Advent + Back-to-School",
+  mailSkinsNone: "pas encore de choix (le design de base suffit pour l’instant)",
   mailOptKit: "Le kit seul (39 € prix de lancement, ensuite 49 €)",
   mailOptSetup: "Kit + installation (39 € + 79 €)",
   mailOptBundle: "Pack complet (99 €, installation et toutes les skins incluses)",
@@ -1249,7 +1322,7 @@ fr: {
   imprintHtml: "<h3>Mentions légales (projet)</h3><p>Informations conformément au § 5 DDG (loi allemande sur les services numériques)</p><p>Valentina Contini<br>[insérer rue et numéro]<br>70806 Kornwestheim<br>Allemagne</p><p>Contact : <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsable du contenu de cette page : Valentina Contini, adresse ci-dessus.</p><p>Kitchen Wall est en phase de test. Rien n’est encore vendu sur cette page ; aucun contrat ne peut être conclu ni paiement effectué. Les prix indiqués sont des prix envisagés pour une éventuelle première version.</p><p>Numéro d’identification TVA : [insérer si disponible, sinon supprimer cette ligne]</p><p>Règlement des litiges de consommation : [à décider avant le lancement et indiquer ici si nous participons ou non à une procédure devant un organisme de médiation de la consommation (§ 36 VSBG).]</p><p class='legal-note'>À compléter avant toute promotion publique : adresse postale complète (pas de boîte postale), numéro de TVA le cas échéant et mention sur le règlement des litiges. Ce projet ne constitue pas un conseil juridique et devrait être vérifié avant le lancement. En cas de divergence, la version allemande prévaut.</p>",
   privacyHtml: "<h3>Politique de confidentialité (projet)</h3><h4>1. Responsable du traitement</h4><p>Valentina Contini, [insérer rue et numéro], 70806 Kornwestheim, Allemagne. E-mail : <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Liste d’attente par e-mail</h4><p>Le bouton de liste d’attente ouvre votre propre messagerie avec un message prêt à nous envoyer. Cette page ne stocke elle-même aucune saisie. Si vous envoyez l’e-mail, nous traitons votre adresse e-mail et le contenu de votre message pour vous inscrire sur la liste d’attente et vous informer d’un éventuel lancement de Kitchen Wall. La base légale est votre consentement (art. 6, par. 1, point a RGPD), révocable à tout moment pour l’avenir — un court e-mail suffit. Nous supprimons vos données dès que la phase de test est tranchée et que la finalité disparaît, et en tout cas après révocation, sauf obligations légales de conservation. Aucune transmission à des tiers à des fins publicitaires.</p><h4>3. Visite de cette page / journaux du serveur</h4><p>Lors de la visite de cette page, l’hébergeur peut traiter des données d’accès techniquement nécessaires (par ex. adresse IP, date et heure, page consultée, type de navigateur) dans des journaux de serveur afin de fournir la page de manière sûre et stable (art. 6, par. 1, point f RGPD). [Insérer l’hébergeur, son siège et la durée de conservation des journaux avant le lancement.]</p><h4>4. Polices</h4><p>Cette page utilise uniquement les polices système de votre appareil et ne charge aucune police depuis des serveurs externes. Aucune donnée n’est transmise à des tiers à cette fin.</p><h4>5. Aucun cookie, aucun suivi</h4><p>Cette page ne dépose aucun cookie et n’utilise aucun service d’analyse, de suivi ou de publicité.</p><h4>6. Vos droits</h4><p>Vous disposez d’un droit d’accès (art. 15 RGPD), de rectification (art. 16), d’effacement (art. 17), de limitation du traitement (art. 18), de portabilité des données (art. 20) et d’opposition (art. 21). Écrivez à l’adresse e-mail ci-dessus. Vous pouvez aussi déposer une réclamation auprès d’une autorité de contrôle de la protection des données, par ex. le commissaire du Land de Bade-Wurtemberg (LfDI).</p><h4>7. Modifications</h4><p>Nous mettons à jour cette politique si la page ou la situation juridique évolue. La version publiée ici s’applique.</p><p class='legal-note'>Projet : avant toute promotion publique, insérer l’adresse, l’hébergeur et les durées de conservation et faire vérifier juridiquement. Ne constitue pas un conseil juridique. En cas de divergence, la version allemande prévaut.</p>",
   mailSubject: "Kitchen Wall liste d’attente — {option}",
-  mailBody: "Bonjour,\n\nmerci de m’ajouter à la liste d’attente de Kitchen Wall.\n\nCe qui m’intéresse : {option}.\n\nMon e-mail : {email}\n\nMerci !",
+  mailBody: "Bonjour,\n\nmerci de m’ajouter à la liste d’attente de Kitchen Wall.\n\nCe qui m’intéresse : {option}.\n\nLes designs qui m’intéressent : {skins}.\n\nMon e-mail : {email}\n\nMerci !",
   dash: {
     day: "Mardi 12 mai",
     weather: "7° · Pluie dès 15 h",
@@ -1392,16 +1465,32 @@ function selectedInterest(){
   var r = document.querySelector('input[name="interest"]:checked');
   return r ? r.value : "kit";
 }
+function selectedSkins(){
+  var names = [];
+  document.querySelectorAll('input[name="skin"]:checked').forEach(function(c){
+    var label = c.closest(".wl-skin-option");
+    var span = label ? label.querySelector("span") : null;
+    names.push(span ? span.textContent.trim() : c.value);
+  });
+  return names;
+}
 function mailto(email){
   var t = I18N[lang];
   var option = t[{kit:"mailOptKit", setup:"mailOptSetup", bundle:"mailOptBundle"}[selectedInterest()]];
+  var skins = selectedSkins();
   var subject = t.mailSubject.replace("{option}", option);
-  var body = t.mailBody.replace("{option}", option).replace("{email}", email || "");
+  var body = t.mailBody.replace("{option}", option)
+    .replace("{skins}", skins.length ? skins.join(", ") : t.mailSkinsNone)
+    .replace("{email}", email || "");
   return "mailto:hello@valentinacontini.eu?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 }
 function syncInterest(){
   document.querySelectorAll(".wl-option").forEach(function(label){
     var input = label.querySelector('input[name="interest"]');
+    label.classList.toggle("selected", !!(input && input.checked));
+  });
+  document.querySelectorAll(".wl-skin-option").forEach(function(label){
+    var input = label.querySelector('input[name="skin"]');
     label.classList.toggle("selected", !!(input && input.checked));
   });
   document.getElementById("wlDirect").href = mailto("");
@@ -1432,8 +1521,12 @@ function render(){
   document.getElementById("planList").innerHTML = t.plan.map(function(x){
     return "<li>"+esc(x)+"</li>";
   }).join("");
+  var SKIN_IDS = [null,"scandinavian-calm","dark-mode","kids-room","warm-mediterranean","retro-paper-planner","seasonal",null];
   document.getElementById("skinsList").innerHTML = t.skins.map(function(x,i){
-    return "<li"+(i===0?" class='base'":"")+"><b>"+esc(x[0])+"</b><span>"+esc(x[2])+"</span><span class='s-price'>"+esc(x[1])+"</span></li>";
+    var vote = SKIN_IDS[i]
+      ? "<br><a class='skin-vote' href='#waitlist' data-skin='"+SKIN_IDS[i]+"' aria-label='"+esc(t.skinVote+": "+x[0])+"'>"+esc(t.skinVote)+"</a>"
+      : "";
+    return "<li"+(i===0?" class='base'":"")+"><b>"+esc(x[0])+"</b><span>"+esc(x[2])+vote+"</span><span class='s-price'>"+esc(x[1])+"</span></li>";
   }).join("");
   document.getElementById("faqList").innerHTML = t.faq.map(function(f){
     return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>";
@@ -1449,6 +1542,15 @@ document.querySelectorAll(".langs button").forEach(function(b){
 });
 document.querySelectorAll('input[name="interest"]').forEach(function(r){
   r.addEventListener("change", syncInterest);
+});
+document.querySelectorAll('input[name="skin"]').forEach(function(c){
+  c.addEventListener("change", syncInterest);
+});
+document.getElementById("skinsList").addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("a[data-skin]") : null;
+  if (!a) return;
+  var box = document.querySelector('input[name="skin"][value="'+a.getAttribute("data-skin")+'"]');
+  if (box){ box.checked = true; syncInterest(); }
 });
 document.querySelectorAll("[data-interest]").forEach(function(a){
   a.addEventListener("click", function(){
