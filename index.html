@@ -314,8 +314,23 @@ header{
 .plan li{display:flex;gap:10px}
 .plan li::before{content:"✓";color:var(--accent);font-weight:700}
 .setup{padding:34px}
-.setup .p-price{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:8px 0}
+.setup h3{font-size:24px}
+.setup-option{padding-top:20px;margin-top:20px;border-top:1px solid var(--line)}
+.setup-option-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:6px}
+.setup-option-head b{font-size:17.5px}
+.setup .p-price{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:0;white-space:nowrap;line-height:1.1}
 .setup p{color:var(--muted);margin:0}
+.setup-option.bundle{
+  background:var(--soft);border:1px solid var(--glass-edge);border-radius:22px;
+  padding:20px;margin-top:18px;
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.bundle-badge{
+  font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 13px;white-space:nowrap;vertical-align:2px;margin-left:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.setup .setup-note{font-size:14.5px;margin-top:18px}
 .skins{margin-top:18px;padding:34px}
 .skins-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .skins h3{font-size:24px}
@@ -506,8 +521,15 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
         </div>
         <div class="setup">
           <h3 data-i18n="setupT"></h3>
-          <div class="p-price">+149&nbsp;€</div>
-          <p data-i18n="setupText"></p>
+          <div class="setup-option">
+            <div class="setup-option-head"><b data-i18n="setupStandaloneT"></b><span class="p-price">+79&nbsp;€</span></div>
+            <p data-i18n="setupText"></p>
+          </div>
+          <div class="setup-option bundle">
+            <div class="setup-option-head"><b><span data-i18n="bundleT"></span><span class="bundle-badge" data-i18n="bundleBadge"></span></b><span class="p-price">99&nbsp;€</span></div>
+            <p data-i18n="bundleText"></p>
+          </div>
+          <p class="setup-note" data-i18n="setupNote"></p>
         </div>
       </div>
       <div class="skins">
@@ -609,7 +631,7 @@ de: {
   cmpTitle: "Warum nicht einfach ein fertiges Gerät kaufen?",
   cmpSub: "Könnt ihr — die gibt es, sie sind nur teuer, oft mit Abo, und die bekanntesten werden hier gar nicht verkauft.",
   products: [
-    {name:"Kitchen Wall", price:"39 €", sub:"Einführungspreis, danach 49 € · einmalig", tag:"Dieses Projekt", items:["Kein Abo, keine monatlichen Kosten","Öffnet sich im Browser: PC, Handy & Tablet (Kiosk-Modus fürs Wand-Tablet)","Daten bleiben in eurem Google-Konto","Deutsch, Italienisch, Englisch, Französisch"]},
+    {name:"Kitchen Wall", price:"39 €", sub:"Einführungspreis, danach 49 € · einmalig", tag:"Dieses Projekt", items:["Kein Abo, keine monatlichen Kosten","Öffnet sich im Browser: PC, Handy & Tablet (Kiosk-Modus fürs Wand-Tablet)","Daten bleiben in eurem Google-Konto","Deutsch, Italienisch, Englisch, Französisch","Einrichtung optional +79 € · Bundle mit allen Skins 99 €"]},
     {name:"Zenframe", price:"229–329 €", sub:"Gerät inkl. Display · 1 Jahr Abo inklusive", items:["Danach 8,99 € pro Monat","Eigenes Display, nichts wiederverwendet","Deutsche App, Schulferien nach Bundesland"]},
     {name:"Dæly", price:"299 €", sub:"Gerät inkl. 15,6-Zoll-Display", items:["Kein Abo (laut Herstellervergleich)","Eigenes Display, nichts wiederverwendet","Aus Österreich, für den DACH-Raum"]},
     {name:"Skylight", price:"ab 149,99 $", sub:"Gerät · Plus-Abo 79 $ pro Jahr", items:["In Deutschland und Italien nicht erhältlich","Viele Funktionen nur im Abo","Konto und Daten beim Anbieter in den USA"]}
@@ -628,10 +650,15 @@ de: {
     "Kein Abo — danach läuft eure Version einfach weiter"
   ],
   setupT: "Lieber machen lassen?",
-  setupText: "Optionale Einrichtung per Videoanruf (ca. 45 Minuten): Wir gehen die Installation gemeinsam durch, bis alles an eurer Wand läuft. Nur wenige Plätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
+  setupStandaloneT: "Einrichtung allein dazubuchen",
+  setupText: "Optionaler Videoanruf (ca. 45 Minuten): Wir gehen die Installation gemeinsam durch, bis alles an eurer Wand läuft — zum Kit dazu, einmalig.",
+  bundleT: "Alles zusammen: Bundle",
+  bundleBadge: "Spart am meisten",
+  bundleText: "Kit + Einrichtungs-Videoanruf + alle fünf geplanten kostenpflichtigen Skins, einmalig 99 € insgesamt statt Kit, Einrichtung und Skins einzeln. Saisonale Designs sind nicht enthalten.",
+  setupNote: "Nur wenige Einrichtungsplätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
   skinsBadge: "Geplant · Testphase",
   skinsTitle: "Designs („Skins“) — geplant",
-  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung im Basisdesign und funktionieren mit jedem Skin, nie als kostenpflichtiges Extra. Darauf aufbauend sind fünf Designs als optionale Extras geplant, rein optisch, mit exakt denselben Funktionen, jedes einmalig 9 €. Dazu kommen saisonale Editionen und ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo. Ob und welche Skins erscheinen, entscheidet diese Testphase.",
+  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung im Basisdesign und funktionieren mit jedem Skin, nie als kostenpflichtiges Extra. Darauf aufbauend sind fünf Designs als optionale Extras geplant, rein optisch, mit exakt denselben Funktionen, jedes einmalig 9 €. Dazu kommen saisonale Editionen und ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo. Wer das 99-€-Bundle nimmt, bekommt alle fünf geplanten kostenpflichtigen Skins dazu; saisonale Designs bleiben extra. Ob und welche Skins erscheinen, entscheidet diese Testphase.",
   skins: [
     ["Basisdesign + Barrierefreiheit", "inklusive", "das Glas-Design oben, mit großer Schrift und hohem Kontrast als Einstellung — Barrierefreiheit gehört zur Basis, nicht hinter eine Bezahlschranke"],
     ["Scandinavian Calm", "9 €", "ruhige, helle Töne und viel Luft — für Küchen, die leise sein sollen"],
@@ -646,6 +673,7 @@ de: {
   faq: [
     ["Was genau brauche ich? Und wo läuft es?", "Nur einen Browser: Kitchen Wall ist eine Web-App und öffnet sich über einen geheimen Link auf PC, Handy, Tablet und allem, was einen Browser hat — ohne Installation. Für die Wand empfiehlt sich ein iPad oder Android-Tablet (alt darf es sein; Fire-Tablets werden in Version 1 noch nicht unterstützt) im Kiosk-Modus; eine abgespeckte Ansicht hält auch alte iPads flott. Dazu ein Google-Konto mit Google Kalender, WLAN und eine geführte Einrichtung — Schritt für Schritt mit Screenshots, ca. 15 Minuten. Mehr nicht — kein neues Gerät, kein Abo."],
     ["Muss ich programmieren können?", "Nein. Ihr kopiert eine fertige Vorlage in euer Google-Konto und folgt der Anleitung. Ehrlich dazu gehört: Es sind ein paar Klicks in Google-Oberflächen, die man sonst nie öffnet. Wer darauf keine Lust hat, kann die Einrichtung dazubuchen."],
+    ["Was kostet die Einrichtung durch euch — und was ist das Bundle?", "Die Einrichtung allein kostet einmalig 79 € zusätzlich zum Kit: ein Videoanruf (ca. 45 Minuten), bei dem wir alles gemeinsam einrichten, bis es an eurer Wand läuft. Oder ihr nehmt das Bundle für einmalig 99 € insgesamt: Kit, Einrichtungs-Videoanruf und alle fünf geplanten kostenpflichtigen Skins zusammen. Saisonale Designs sind im Bundle nicht enthalten. Kein Abo in beiden Fällen."],
     ["Liest Kitchen Wall meine E-Mails?", "Nein — und das hat eine Konsequenz, die ihr kennen solltet: In Version 1 füllt sich die To-do-Liste nicht von selbst. Termine kommen aus eurem Google Kalender, To-dos tragt ihr manuell ein (tippen oder einfügen). Automatisches E-Mail-Scannen, das Aufgaben aus euren E-Mails in die Liste übernimmt, ist ein geplantes Upgrade, nicht Teil von Version 1 — und wir verkaufen es nicht im Voraus."],
     ["Was enthält Version 1 — und was nicht?", "Enthalten: die fünf Bereiche — Familie mit Terminen der nächsten 7 Tage aus euren Google-Kalendern (mehrere Kalender möglich) und To-dos mit Zuständigkeit zum manuellen Eintragen; Wetter heute und morgen stündlich (Open-Meteo, Ort einstellbar, keine Wochenvorhersage); Schule mit Stundenplänen pro Kind; Kinder mit Aufgaben, die Bildschirmzeit-Minuten und/oder Taschengeld verdienen, Guthaben pro Kind, Einlösen/Auszahlen; Essen mit Essensplan für 7 Tage (Mittag & Abend, Ideen aus eurer Historie) und getrennter Einkaufsliste mit Vorschlägen aus eurer Einkaufshistorie (nicht aus dem Essensplan erzeugt). Zugang über geheimen Link, abgespeckte Ansicht für alte iPads. Nicht enthalten, aber als Roadmap geplant: Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen. Ebenfalls nicht enthalten: E-Mail-Lesen oder automatisches E-Mail-Scannen für die To-do-Liste."],
     ["Wo liegen unsere Familiendaten?", "In eurem eigenen Google-Konto. Kitchen Wall ist eine Vorlage, die bei euch läuft — wir betreiben keinen Server mit euren Terminen und sehen sie auch nicht."],
@@ -754,7 +782,7 @@ it: {
   cmpTitle: "Perché non comprare semplicemente un dispositivo pronto?",
   cmpSub: "Potete farlo — esistono, solo che costano molto, spesso richiedono un abbonamento, e i più famosi qui non vengono nemmeno venduti.",
   products: [
-    {name:"Kitchen Wall", price:"39 €", sub:"Prezzo di lancio, poi 49 € · una tantum", tag:"Questo progetto", items:["Nessun abbonamento, nessun costo mensile","Si apre nel browser: PC, telefono e tablet (kiosk per il tablet da muro)","I dati restano nel vostro account Google","Tedesco, italiano, inglese, francese"]},
+    {name:"Kitchen Wall", price:"39 €", sub:"Prezzo di lancio, poi 49 € · una tantum", tag:"Questo progetto", items:["Nessun abbonamento, nessun costo mensile","Si apre nel browser: PC, telefono e tablet (kiosk per il tablet da muro)","I dati restano nel vostro account Google","Tedesco, italiano, inglese, francese","Installazione facoltativa +79 € · pacchetto con tutte le skin 99 €"]},
     {name:"Zenframe", price:"229–329 €", sub:"Dispositivo con display · 1 anno di abbonamento incluso", items:["Poi 8,99 € al mese","Display proprio, niente viene riutilizzato","App in tedesco, vacanze per Land tedesco"]},
     {name:"Dæly", price:"299 €", sub:"Dispositivo con display da 15,6 pollici", items:["Nessun abbonamento (secondo il confronto del produttore)","Display proprio, niente viene riutilizzato","Dall’Austria, per l’area DACH"]},
     {name:"Skylight", price:"da 149,99 $", sub:"Dispositivo · abbonamento Plus 79 $ all’anno", items:["Non in vendita in Germania e in Italia","Molte funzioni solo con l’abbonamento","Account e dati presso il fornitore negli USA"]}
@@ -773,10 +801,15 @@ it: {
     "Nessun abbonamento — dopo, la vostra versione continua a funzionare"
   ],
   setupT: "Preferite farvelo installare?",
-  setupText: "Installazione facoltativa in videochiamata (circa 45 minuti): facciamo insieme l’installazione finché tutto funziona sul vostro muro. Solo pochi posti al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
+  setupStandaloneT: "Solo l’installazione assistita",
+  setupText: "Videochiamata facoltativa (circa 45 minuti): facciamo insieme l’installazione finché tutto funziona sul vostro muro — da aggiungere al kit, una tantum.",
+  bundleT: "Tutto insieme: pacchetto completo",
+  bundleBadge: "Il più conveniente",
+  bundleText: "Kit + videochiamata di installazione + tutte e cinque le skin a pagamento pianificate, 99 € una tantum in totale invece di kit, installazione e skin separati. I design stagionali non sono inclusi.",
+  setupNote: "Solo pochi posti di installazione al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
   skinsBadge: "Pianificato · Fase di test",
   skinsTitle: "Design («skin») — pianificati",
-  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — accessibilità compresa: caratteri grandi e alto contrasto sono un’impostazione del design di base e funzionano con ogni skin, mai come extra a pagamento. Oltre a quello sono pianificati cinque design come extra facoltativi, puramente visivi, con esattamente le stesse funzioni, 9 € una tantum ciascuno. In più edizioni stagionali e una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento. Se e quali skin usciranno lo decide questa fase di test.",
+  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — accessibilità compresa: caratteri grandi e alto contrasto sono un’impostazione del design di base e funzionano con ogni skin, mai come extra a pagamento. Oltre a quello sono pianificati cinque design come extra facoltativi, puramente visivi, con esattamente le stesse funzioni, 9 € una tantum ciascuno. In più edizioni stagionali e una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento. Chi sceglie il pacchetto da 99 € riceve tutte e cinque le skin a pagamento pianificate; i design stagionali restano extra. Se e quali skin usciranno lo decide questa fase di test.",
   skins: [
     ["Design di base + accessibilità", "incluso", "il design in vetro qui sopra, con caratteri grandi e alto contrasto come impostazione — l’accessibilità fa parte della base, non sta dietro un paywall"],
     ["Scandinavian Calm", "9 €", "toni chiari e tranquilli e molta aria — per cucine che devono restare silenziose"],
@@ -791,6 +824,7 @@ it: {
   faq: [
     ["Cosa mi serve esattamente? E dove funziona?", "Solo un browser: Kitchen Wall è una web app e si apre tramite un link segreto su PC, telefono, tablet e tutto ciò che ha un browser — senza installazione. Per il muro consigliamo un iPad o un tablet Android (anche vecchio; i tablet Fire non sono ancora supportati nella versione 1) in modalità kiosk; una vista alleggerita mantiene fluidi anche i vecchi iPad. In più un account Google con Google Calendar, il Wi-Fi e un’installazione guidata — passo dopo passo con screenshot, circa 15 minuti. Nient’altro — nessun nuovo dispositivo, nessun abbonamento."],
     ["Devo saper programmare?", "No. Copiate un modello già pronto nel vostro account Google e seguite la guida. Detto onestamente: sono alcuni clic in schermate di Google che di solito non si aprono mai. Chi non ne ha voglia può aggiungere l’installazione assistita."],
+    ["Quanto costa l’installazione assistita — e cos’è il pacchetto completo?", "L’installazione da sola costa 79 € una tantum in più rispetto al kit: una videochiamata (circa 45 minuti) in cui installiamo tutto insieme finché funziona sul vostro muro. Oppure scegliete il pacchetto completo a 99 € una tantum in totale: kit, videochiamata di installazione e tutte e cinque le skin a pagamento pianificate insieme. I design stagionali non sono inclusi nel pacchetto. Nessun abbonamento in entrambi i casi."],
     ["Kitchen Wall legge le mie e-mail?", "No — e questo ha una conseguenza che dovete conoscere: nella versione 1 la lista delle cose da fare non si riempie da sola. Gli impegni arrivano dal vostro Google Calendar, le cose da fare le inserite manualmente (scrivendole o incollandole). La scansione automatica delle e-mail che trasferisce le attività dalle vostre e-mail nella lista è un aggiornamento pianificato, non fa parte della versione 1 — e non la vendiamo in anticipo."],
     ["Cosa include la versione 1 — e cosa no?", "Include: le cinque aree — Famiglia con gli impegni dei prossimi 7 giorni dai vostri calendari Google (più calendari possibili) e cose da fare con un responsabile da inserire manualmente; Meteo di oggi e domani ora per ora (Open-Meteo, località impostabile, nessuna previsione settimanale); Scuola con gli orari per ogni bambino; Bambini con compiti che fanno guadagnare minuti di tempo-schermo e/o paghetta, saldo per bambino, riscatto/pagamento; Pasti con menu di 7 giorni (pranzo e cena, idee dalla vostra storia) e lista della spesa separata con proposte dalla vostra storia degli acquisti (non generata dal menu). Accesso tramite link segreto, vista alleggerita per vecchi iPad. Non incluso, ma pianificato in roadmap: conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni. Non incluso neppure: lettura o scansione automatica delle e-mail per la lista delle cose da fare."],
     ["Dove si trovano i dati della nostra famiglia?", "Nel vostro account Google. Kitchen Wall è un modello che gira da voi — non gestiamo nessun server con i vostri impegni e non li vediamo."],
@@ -899,7 +933,7 @@ en: {
   cmpTitle: "Why not just buy a ready-made device?",
   cmpSub: "You can — they exist, they are just expensive, often come with a subscription, and the best-known ones are not even sold here.",
   products: [
-    {name:"Kitchen Wall", price:"€39", sub:"Launch price, then €49 · one-time", tag:"This project", items:["No subscription, no monthly costs","Opens in the browser: PC, phone & tablet (kiosk mode for the wall tablet)","Data stays in your Google account","German, Italian, English, French"]},
+    {name:"Kitchen Wall", price:"€39", sub:"Launch price, then €49 · one-time", tag:"This project", items:["No subscription, no monthly costs","Opens in the browser: PC, phone & tablet (kiosk mode for the wall tablet)","Data stays in your Google account","German, Italian, English, French","Optional setup +€79 · bundle with all skins €99"]},
     {name:"Zenframe", price:"€229–329", sub:"Device incl. display · 1 year subscription included", items:["Then €8.99 per month","Its own display, nothing reused","German app, school holidays by German state"]},
     {name:"Dæly", price:"€299", sub:"Device incl. 15.6-inch display", items:["No subscription (per the maker’s comparison)","Its own display, nothing reused","From Austria, for the DACH region"]},
     {name:"Skylight", price:"from $149.99", sub:"Device · Plus subscription $79 per year", items:["Not sold in Germany or Italy","Many features only in the subscription","Account and data with the provider in the USA"]}
@@ -918,10 +952,15 @@ en: {
     "No subscription — after that, your version simply keeps running"
   ],
   setupT: "Rather have it done for you?",
-  setupText: "Optional setup by video call (about 45 minutes): we go through the installation together until everything is running on your wall. Only a few slots per month, because this is personal and does not scale — honestly, that is deliberate.",
+  setupStandaloneT: "Setup on its own",
+  setupText: "Optional video call (about 45 minutes): we go through the installation together until everything is running on your wall — added to the kit, one-time.",
+  bundleT: "Everything together: the bundle",
+  bundleBadge: "Best value",
+  bundleText: "Kit + setup video call + all five planned paid skins, €99 one-time in total instead of buying the kit, setup and skins separately. Seasonal designs are not included.",
+  setupNote: "Only a few setup slots per month, because this is personal and does not scale — honestly, that is deliberate.",
   skinsBadge: "Planned · Test phase",
   skinsTitle: "Designs (“skins”) — planned",
-  skinsText: "The base design above is included in the price (€39 launch price, then €49) — accessibility included: large type and high contrast are a setting in the base design and work with every skin, never as a paid extra. On top of that, five designs are planned as optional extras, purely visual, with exactly the same functions, €9 one-time each. Plus seasonal editions and a free birthday mode. All one-time purchases, no subscription. Whether skins appear at all, and which ones, is what this test phase will decide.",
+  skinsText: "The base design above is included in the price (€39 launch price, then €49) — accessibility included: large type and high contrast are a setting in the base design and work with every skin, never as a paid extra. On top of that, five designs are planned as optional extras, purely visual, with exactly the same functions, €9 one-time each. Plus seasonal editions and a free birthday mode. All one-time purchases, no subscription. Take the €99 bundle and all five planned paid skins are included; seasonal designs stay extra. Whether skins appear at all, and which ones, is what this test phase will decide.",
   skins: [
     ["Base design + accessibility", "included", "the glass design above, with large type and high contrast as a setting — accessibility belongs in the base, not behind a paywall"],
     ["Scandinavian Calm", "€9", "quiet, pale tones and plenty of air — for kitchens that should stay calm"],
@@ -936,6 +975,7 @@ en: {
   faq: [
     ["What exactly do I need? And where does it run?", "Just a browser: Kitchen Wall is a web app and opens via a secret link on PC, phone, tablet and anything with a browser — no installation. For the wall we recommend an iPad or Android tablet (old is fine; Fire tablets are not yet supported in version 1) in kiosk mode; a trimmed view keeps even old iPads snappy. Plus a Google account with Google Calendar, Wi-Fi, and a guided setup — step by step with screenshots, about 15 minutes. Nothing else — no new device, no subscription."],
     ["Do I need to be able to code?", "No. You copy a ready-made template into your Google account and follow the guide. To be honest about it: it is a few clicks in Google screens you would otherwise never open. If you would rather not, you can add the done-for-you setup."],
+    ["What does done-for-you setup cost — and what is the bundle?", "Setup on its own is €79 one-time on top of the kit: a video call (about 45 minutes) where we set everything up together until it is running on your wall. Or take the bundle for €99 one-time in total: the kit, the setup video call and all five planned paid skins together. Seasonal designs are not included in the bundle. No subscription either way."],
     ["Does Kitchen Wall read my emails?", "No — and that has a consequence you should know about: in version 1 the to-do list does not fill itself. Events come from your Google Calendar, to-dos you enter manually (typed or pasted). Automatic email scanning that pulls tasks from your emails into the list is a planned upgrade, not part of version 1 — and we are not selling it in advance."],
     ["What does version 1 include — and what does it not?", "Included: the five areas — Family with the next 7 days of events from your Google calendars (multiple calendars supported) and to-dos with an owner that you enter manually; Weather for today and tomorrow, hourly (Open-Meteo, configurable place, no week forecast); School with timetables per child; Kids with chores that earn screen-time minutes and/or pocket money, a balance per child, redeem/pay out; Food with a 7-day meal plan (lunch & dinner, ideas from your history) and a separate shopping list with suggestions from your shopping history (not generated from the meal plan). Access via secret link, trimmed view for old iPads. Not included, but planned on the roadmap: school-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions. Also not included: reading emails or automatic email scanning for the to-do list."],
     ["Where does our family data live?", "In your own Google account. Kitchen Wall is a template that runs at your end — we run no server holding your events and we never see them."],
@@ -1044,7 +1084,7 @@ fr: {
   cmpTitle: "Pourquoi ne pas simplement acheter un appareil tout prêt ?",
   cmpSub: "Vous pouvez — ils existent, ils sont juste chers, souvent avec abonnement, et les plus connus ne sont même pas vendus ici.",
   products: [
-    {name:"Kitchen Wall", price:"39 €", sub:"Prix de lancement, puis 49 € · paiement unique", tag:"Ce projet", items:["Sans abonnement, sans frais mensuels","S’ouvre dans le navigateur : PC, téléphone et tablette (kiosque pour la tablette murale)","Les données restent dans votre compte Google","Allemand, italien, anglais, français"]},
+    {name:"Kitchen Wall", price:"39 €", sub:"Prix de lancement, puis 49 € · paiement unique", tag:"Ce projet", items:["Sans abonnement, sans frais mensuels","S’ouvre dans le navigateur : PC, téléphone et tablette (kiosque pour la tablette murale)","Les données restent dans votre compte Google","Allemand, italien, anglais, français","Installation en option +79 € · pack avec toutes les skins 99 €"]},
     {name:"Zenframe", price:"229–329 €", sub:"Appareil avec écran · 1 an d’abonnement inclus", items:["Ensuite 8,99 € par mois","Écran dédié, rien n’est réutilisé","Application en allemand, vacances par Land allemand"]},
     {name:"Dæly", price:"299 €", sub:"Appareil avec écran de 15,6 pouces", items:["Sans abonnement (selon le comparatif du fabricant)","Écran dédié, rien n’est réutilisé","D’Autriche, pour la région DACH"]},
     {name:"Skylight", price:"dès 149,99 $", sub:"Appareil · abonnement Plus 79 $ par an", items:["Non vendu en Allemagne ni en Italie","Beaucoup de fonctions seulement avec l’abonnement","Compte et données chez le fournisseur aux États-Unis"]}
@@ -1063,10 +1103,15 @@ fr: {
     "Sans abonnement — ensuite, votre version continue simplement de fonctionner"
   ],
   setupT: "Vous préférez qu’on s’en occupe ?",
-  setupText: "Installation facultative en visio (environ 45 minutes) : nous faisons l’installation ensemble jusqu’à ce que tout fonctionne sur votre mur. Seulement quelques créneaux par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
+  setupStandaloneT: "L’installation seule, en option",
+  setupText: "Visio facultative (environ 45 minutes) : nous faisons l’installation ensemble jusqu’à ce que tout fonctionne sur votre mur — en plus du kit, en paiement unique.",
+  bundleT: "Tout ensemble : le pack complet",
+  bundleBadge: "Le plus avantageux",
+  bundleText: "Kit + visio d’installation + les cinq skins payantes prévues, 99 € en paiement unique au total au lieu du kit, de l’installation et des skins séparément. Les designs saisonniers ne sont pas inclus.",
+  setupNote: "Seulement quelques créneaux d’installation par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
   skinsBadge: "Prévu · Phase de test",
   skinsTitle: "Designs (« skins ») — prévus",
-  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — accessibilité comprise : les grands caractères et le contraste élevé sont un réglage du design de base et fonctionnent avec chaque skin, jamais en extra payant. En plus, cinq designs sont prévus en option, purement visuels, avec exactement les mêmes fonctions, 9 € en paiement unique chacun. S’y ajoutent des éditions saisonnières et un mode anniversaire gratuit. Tout en paiement unique, sans abonnement. Cette phase de test décidera si des skins sortiront, et lesquels.",
+  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — accessibilité comprise : les grands caractères et le contraste élevé sont un réglage du design de base et fonctionnent avec chaque skin, jamais en extra payant. En plus, cinq designs sont prévus en option, purement visuels, avec exactement les mêmes fonctions, 9 € en paiement unique chacun. S’y ajoutent des éditions saisonnières et un mode anniversaire gratuit. Tout en paiement unique, sans abonnement. Avec le pack à 99 €, les cinq skins payantes prévues sont incluses ; les designs saisonniers restent en extra. Cette phase de test décidera si des skins sortiront, et lesquels.",
   skins: [
     ["Design de base + accessibilité", "inclus", "le design en verre ci-dessus, avec grands caractères et contraste élevé en réglage — l’accessibilité fait partie de la base, pas derrière un paywall"],
     ["Scandinavian Calm", "9 €", "des tons clairs et apaisés et beaucoup d’air — pour les cuisines qui doivent rester calmes"],
@@ -1081,6 +1126,7 @@ fr: {
   faq: [
     ["De quoi ai-je besoin exactement ? Et où ça tourne ?", "Juste d’un navigateur : Kitchen Wall est une application web et s’ouvre via un lien secret sur PC, téléphone, tablette et tout ce qui a un navigateur — sans installation. Pour le mur, nous recommandons un iPad ou une tablette Android (ancienne, c’est très bien ; les tablettes Fire ne sont pas encore prises en charge dans la version 1) en mode kiosque ; une vue allégée garde même les vieux iPad fluides. Plus un compte Google avec Google Agenda, le Wi-Fi et une installation guidée — étape par étape avec captures d’écran, environ 15 minutes. Rien d’autre — aucun nouvel appareil, aucun abonnement."],
     ["Faut-il savoir programmer ?", "Non. Vous copiez un modèle prêt à l’emploi dans votre compte Google et suivez le guide. Pour être honnête : ce sont quelques clics dans des écrans Google qu’on n’ouvre sinon jamais. Ceux qui préfèrent éviter peuvent ajouter l’installation assistée."],
+    ["Combien coûte l’installation assistée — et qu’est-ce que le pack complet ?", "L’installation seule coûte 79 € en paiement unique, en plus du kit : une visio (environ 45 minutes) pendant laquelle nous installons tout ensemble jusqu’à ce que ça fonctionne sur votre mur. Ou choisissez le pack complet à 99 € en paiement unique au total : le kit, la visio d’installation et les cinq skins payantes prévues ensemble. Les designs saisonniers ne sont pas inclus dans le pack. Sans abonnement dans les deux cas."],
     ["Kitchen Wall lit-il mes e-mails ?", "Non — et cela a une conséquence que vous devez connaître : dans la version 1, la liste des tâches ne se remplit pas toute seule. Les rendez-vous viennent de votre Google Agenda, les tâches, vous les saisissez manuellement (en les tapant ou en les collant). L’analyse automatique des e-mails qui reprend les tâches de vos e-mails dans la liste est une évolution prévue, elle ne fait pas partie de la version 1 — et nous ne la vendons pas à l’avance."],
     ["Que comprend la version 1 — et que ne comprend-elle pas ?", "Compris : les cinq rubriques — Famille avec les rendez-vous des 7 prochains jours depuis vos calendriers Google (plusieurs calendriers possibles) et des tâches avec un responsable à saisir manuellement ; Météo d’aujourd’hui et de demain, heure par heure (Open-Meteo, lieu réglable, pas de prévisions sur la semaine) ; École avec les emplois du temps par enfant ; Enfants avec des tâches qui font gagner des minutes de temps d’écran et/ou de l’argent de poche, un solde par enfant, échange/paiement ; Repas avec un menu de 7 jours (midi et soir, idées issues de votre historique) et une liste de courses séparée avec des propositions issues de votre historique d’achats (non générée à partir du menu). Accès par lien secret, vue allégée pour vieux iPad. Non compris, mais prévu dans la roadmap : compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions. Non compris non plus : la lecture des e-mails ou leur analyse automatique pour la liste des tâches."],
     ["Où se trouvent les données de notre famille ?", "Dans votre propre compte Google. Kitchen Wall est un modèle qui tourne chez vous — nous n’exploitons aucun serveur contenant vos rendez-vous et nous ne les voyons jamais."],
