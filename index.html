@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kitchen Wall — Familienkalender für euer Tablet</title>
+<meta name="description" content="Kitchen Wall: family calendar that opens in any browser — PC, phone and tablet (kiosk mode for a wall tablet). €39 launch / €49 one-time, no subscription. In development — join the waitlist." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#ecefe9;
+  --ink:#16211c; --muted:#55645c; --line:#d8ded6;
+  --teal:#0d6e63; --teal-ink:#ffffff;
+  --tomato:#d94f26; --mustard:#e9a90c; --mustard-ink:#2a1e02;
+  --tile:rgba(22,33,28,.055);
+  --shadow:0 24px 60px -24px rgba(22,33,28,.35);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101613; --surface:#1a211d; --surface2:#232c27;
+    --ink:#edf2ee; --muted:#a7b5ab; --line:#2e3a33;
+    --teal:#2ea892; --teal-ink:#08130f;
+    --tomato:#f0764e; --mustard:#f0b62e;
+    --tile:rgba(237,242,238,.05);
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,summary,a.btn{min-height:40px}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+.lede{color:var(--muted);font-size:19px;max-width:62ch}
+section{padding:64px 0}
+.serif{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;margin-right:auto;color:var(--ink);text-decoration:none;padding:6px 0}
+.logo .mark{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
+.logo .mark i{border-radius:5px;display:block}
+.logo .mark i:nth-child(1){background:var(--teal)}
+.logo .mark i:nth-child(2){background:var(--mustard)}
+.logo .mark i:nth-child(3){background:var(--tomato)}
+.logo .mark i:nth-child(4){background:var(--ink)}
+.langs{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.langs button{
+  appearance:none;border:0;background:transparent;color:var(--ink);
+  font:inherit;font-weight:700;font-size:14px;padding:8px 14px;cursor:pointer;min-width:48px;
+}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--tomato);color:#fff;font-weight:700;text-decoration:none;
+  padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-size:16px;
+  transition:transform .15s ease, filter .15s ease;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.small{padding:9px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* hero */
+.hero{
+  padding:56px 0 72px;
+  background-image:linear-gradient(var(--tile) 1px,transparent 1px),linear-gradient(90deg,var(--tile) 1px,transparent 1px);
+  background-size:56px 56px;
+  border-bottom:1px solid var(--line);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;
+  border:1.5px dashed var(--tomato);color:var(--tomato);border-radius:999px;padding:6px 14px;margin-bottom:22px;
+  background:var(--surface);
+}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tomato)}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;max-width:17ch;hyphens:auto}
+.hero h1 .serif{color:var(--teal);letter-spacing:0}
+.hero .lede{margin:22px 0 0;font-size:clamp(18px,2.4vw,21px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 6px}
+.price-now{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.price-was{font-size:22px;color:var(--muted);text-decoration:line-through}
+.price-note{font-weight:700;color:var(--teal)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero-note{color:var(--muted);font-size:15px;margin-top:14px;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px}
+
+/* mock tablet */
+.tablet{
+  background:var(--ink);border-radius:28px;padding:14px;box-shadow:var(--shadow);
+  transform:rotate(.6deg);
+}
+.screen{background:var(--surface);border-radius:16px;overflow:hidden;min-height:430px;display:flex;flex-direction:column}
+.screen-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 10px;flex-wrap:wrap}
+.screen-top .day{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.screen-top .weather-chip{font-weight:700;font-size:14px;background:var(--surface2);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.tabs{display:flex;gap:6px;padding:6px 14px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{
+  appearance:none;border:1.5px solid var(--line);background:transparent;color:var(--muted);
+  font:inherit;font-weight:700;font-size:14.5px;border-radius:999px;padding:8px 15px;cursor:pointer;
+}
+.tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.screen-body{padding:16px 20px 20px;flex:1}
+.screen-body h3{font-size:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--muted);width:86px;flex:none}
+.row .what{flex:1;font-weight:600;font-size:15.5px}
+.who{font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.who.mum{background:var(--teal);color:var(--teal-ink)}
+.who.dad{background:var(--tomato);color:#fff}
+.who.kid{background:var(--mustard);color:var(--mustard-ink)}
+.who.any{background:transparent;border:1.5px solid var(--muted);color:var(--muted)}
+.todo-head{margin:18px 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.caption{color:var(--muted);font-size:14px;margin-top:16px;text-align:center}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:40px;font-weight:600;color:var(--tomato);line-height:1}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{margin:0;color:var(--muted)}
+
+/* features */
+.feat{margin-top:36px;border-top:1px solid var(--line)}
+.feat li{
+  list-style:none;display:grid;grid-template-columns:280px 1fr;gap:24px;
+  padding:20px 4px;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.feat ul{margin:0;padding:0}
+.feat b{font-size:18px}
+.feat span{color:var(--muted)}
+
+/* comparison */
+.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;align-items:stretch}
+.product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.product.us{border:2.5px solid var(--teal);position:relative}
+.product .tag{position:absolute;top:-14px;left:20px;background:var(--teal);color:var(--teal-ink);font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 12px}
+.product h3{font-size:19px}
+.product .p-price{font-size:30px;font-weight:800;margin:10px 0 2px;letter-spacing:-.02em}
+.product .p-sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.product ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.product li{display:flex;gap:9px}
+.product li::before{content:"—";color:var(--muted);flex:none}
+.product.us li::before{content:"✓";color:var(--teal);font-weight:800}
+.footnote{color:var(--muted);font-size:14px;margin-top:18px;max-width:78ch}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-top:36px;align-items:stretch}
+.plan{background:var(--ink);color:var(--bg);border-radius:24px;padding:34px}
+.plan .price-now{color:var(--bg)}
+.plan .price-was{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.plan ul{margin:20px 0 26px;padding:0;list-style:none;display:grid;gap:11px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--mustard);font-weight:800}
+.setup{background:var(--surface);border:1px dashed var(--muted);border-radius:24px;padding:34px}
+.setup .p-price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:8px 0}
+.setup p{color:var(--muted);margin:0}
+.skins{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px}
+.skins-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.skins h3{font-size:24px}
+.skins-badge{font-size:12.5px;font-weight:800;border:1.5px dashed var(--tomato);color:var(--tomato);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.swatches{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap;max-width:100%}
+.swatch{display:flex;gap:3px}
+.swatch i{width:18px;height:18px;border-radius:5px;display:block;border:1px solid var(--line)}
+.skins>p{color:var(--muted);max-width:74ch;margin:14px 0 8px}
+.skins ul{margin:0;padding:0;list-style:none}
+.skins li{display:grid;grid-template-columns:230px 1fr auto;gap:18px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.skins li b{font-size:17px}
+.skins li span{color:var(--muted)}
+.skins .s-price{font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+
+/* faq */
+.faq{margin-top:32px;border-top:1px solid var(--line);max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  cursor:pointer;font-weight:700;font-size:18px;padding:20px 36px 20px 4px;position:relative;list-style:none;
+  display:flex;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:8px;font-size:26px;font-weight:400;color:var(--tomato)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 4px 22px;color:var(--muted);max-width:68ch}
+
+/* waitlist */
+.waitlist{background:var(--teal);color:var(--teal-ink);border-radius:28px;padding:clamp(30px,5vw,56px);margin:8px 0 0}
+.waitlist h2{color:var(--teal-ink)}
+.waitlist p{max-width:60ch;opacity:.92}
+.wl-form{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.wl-form label{position:absolute;left:-9999px}
+.wl-form input{
+  flex:1 1 280px;font:inherit;font-size:16px;padding:14px 20px;border-radius:999px;
+  border:2px solid transparent;background:var(--surface);color:var(--ink);min-height:52px;
+}
+.wl-form input:focus{outline:3px solid var(--mustard);outline-offset:2px}
+.wl-form .btn{background:var(--ink);color:var(--bg);min-height:52px}
+.wl-note{font-size:14.5px;margin-top:16px}
+.wl-note a{color:inherit;font-weight:700}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:15px}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.foot nav button{
+  appearance:none;border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;padding:8px 10px;
+}
+.legal-panel{display:none;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;color:var(--ink);max-width:860px}
+.legal-panel.show{display:block}
+.legal-panel h3{font-size:22px;margin-bottom:12px}
+.legal-panel h4{font-size:16px;margin:20px 0 6px}
+.legal-panel p{margin:0 0 10px;color:var(--muted)}
+.legal-panel .legal-note{border:1px dashed var(--tomato);border-radius:12px;padding:12px 16px;color:var(--ink);margin-top:18px}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .steps{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr 1fr}
+  .pricing{grid-template-columns:1fr}
+  .skins li{grid-template-columns:1fr auto;gap:4px 16px}
+  .skins li span{grid-column:1/-1}
+  .feat li{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:560px){
+  section{padding:46px 0}
+  .compare{grid-template-columns:1fr}
+  .bar .btn{display:none}
+  .row .time{width:70px}
+  .screen{min-height:400px}
+  .tablet{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Kitchen Wall">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Kitchen&nbsp;Wall
+    </a>
+    <div class="langs" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn small" href="#waitlist" data-i18n="ctaShort"></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge" data-i18n="badge"></span>
+        <h1 data-i18n-html="h1"></h1>
+        <p class="lede" data-i18n="heroSub"></p>
+        <div class="price-line">
+          <span class="price-now">39&nbsp;€</span>
+          <span class="price-was">49&nbsp;€</span>
+          <span class="price-note" data-i18n="priceNote"></span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#waitlist" data-i18n="cta"></a>
+          <a class="btn ghost" href="#how" data-i18n="ctaHow"></a>
+        </div>
+        <p class="hero-note" data-i18n="heroNote"></p>
+        <ul class="chips">
+          <li data-i18n="chip1"></li>
+          <li data-i18n="chip2"></li>
+          <li data-i18n="chip3"></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="tablet" aria-label="Kitchen Wall">
+          <div class="screen">
+            <div class="screen-top">
+              <span class="day" id="dashDay"></span>
+              <span class="weather-chip" id="dashWeather"></span>
+            </div>
+            <div class="tabs" role="tablist" id="dashTabs"></div>
+            <div class="screen-body" id="dashBody"></div>
+          </div>
+        </div>
+        <p class="caption" data-i18n="caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <h2 data-i18n="howTitle"></h2>
+      <p class="lede" data-i18n="howSub"></p>
+      <div class="steps">
+        <article class="step"><div class="num">1</div><h3 data-i18n="step1T"></h3><p data-i18n="step1"></p></article>
+        <article class="step"><div class="num">2</div><h3 data-i18n="step2T"></h3><p data-i18n="step2"></p></article>
+        <article class="step"><div class="num">3</div><h3 data-i18n="step3T"></h3><p data-i18n="step3"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="featTitle"></h2>
+      <div class="feat"><ul id="featList"></ul></div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="cmpTitle"></h2>
+      <p class="lede" data-i18n="cmpSub"></p>
+      <div class="compare" id="compareGrid"></div>
+      <p class="footnote" data-i18n="cmpFoot"></p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="priceTitle"></h2>
+      <div class="pricing">
+        <div class="plan">
+          <div class="price-line" style="margin-top:0">
+            <span class="price-now">39&nbsp;€</span>
+            <span class="price-was">49&nbsp;€</span>
+            <span class="price-note" style="color:var(--mustard)" data-i18n="priceNote"></span>
+          </div>
+          <ul id="planList"></ul>
+          <a class="btn" href="#waitlist" data-i18n="cta"></a>
+        </div>
+        <div class="setup">
+          <h3 data-i18n="setupT"></h3>
+          <div class="p-price">+149&nbsp;€</div>
+          <p data-i18n="setupText"></p>
+        </div>
+      </div>
+      <div class="skins">
+        <div class="skins-head">
+          <h3 data-i18n="skinsTitle"></h3>
+          <span class="skins-badge" data-i18n="skinsBadge"></span>
+          <span class="swatches" aria-hidden="true">
+            <span class="swatch"><i style="background:#ece5d8"></i><i style="background:#b07a5b"></i><i style="background:#8a9a7b"></i></span>
+            <span class="swatch"><i style="background:#141414"></i><i style="background:#ffffff"></i><i style="background:#c8102e"></i></span>
+            <span class="swatch"><i style="background:#e9a90c"></i><i style="background:#d94f26"></i><i style="background:#0d6e63"></i></span>
+            <span class="swatch"><i style="background:#1d3557"></i><i style="background:#457b9d"></i><i style="background:#a8dadc"></i></span>
+            <span class="swatch"><i style="background:#2d6a4f"></i><i style="background:#95d5b2"></i><i style="background:#fefae0"></i></span>
+          </span>
+        </div>
+        <p data-i18n="skinsText"></p>
+        <ul id="skinsList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="faqTitle"></h2>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" style="padding-top:0">
+    <div class="wrap">
+      <div class="waitlist">
+        <h2 data-i18n="wlTitle"></h2>
+        <p data-i18n="wlText"></p>
+        <form class="wl-form" id="wlForm">
+          <label for="wlEmail" data-i18n="wlLabel"></label>
+          <input id="wlEmail" type="email" autocomplete="email" placeholder="name@beispiel.de">
+          <button class="btn" type="submit" data-i18n="wlButton"></button>
+        </form>
+        <p class="wl-note"><span data-i18n="wlNote"></span> <a id="wlDirect" href="#">hello@valentinacontini.eu</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span data-i18n="footText"></span>
+      <nav>
+        <button type="button" class="legal-link" data-legal="imprintPanel" aria-expanded="false" data-i18n="impressum"></button>
+        <button type="button" class="legal-link" data-legal="privacyPanel" aria-expanded="false" data-i18n="privacy"></button>
+      </nav>
+    </div>
+    <div class="legal-panel" id="imprintPanel"></div>
+    <div class="legal-panel" id="privacyPanel"></div>
+  </div>
+</footer>
+
+<script>
+var I18N = {
+de: {
+  title: "Kitchen Wall — Familienkalender im Browser: PC, Handy & Tablet",
+  badge: "In Entwicklung · Testphase — noch nicht im Verkauf",
+  h1: "Der Familienkalender an der Küchenwand. <span class='serif'>Ohne neues Gerät. Ohne Abo.</span>",
+  heroSub: "Kitchen Wall ist eine Web-App: Sie öffnet sich im Browser auf PC, Handy, Tablet und allem, was einen Browser hat — über einen geheimen Link, ohne Installation. An der Wand verwandelt sie ein Tablet, das ihr schon habt, in die Familienzentrale: Termine der nächsten 7 Tage, To-dos mit Zuständigkeit, Wetter, Schule, Kinder und Essen — alles aus eurem eigenen Google-Konto.",
+  priceNote: "einmalig · kein Abo",
+  cta: "Auf die Warteliste",
+  ctaShort: "Warteliste",
+  ctaHow: "So funktioniert es",
+  heroNote: "Noch keine Zahlung und kein Kauf: Wir sammeln zuerst Interesse. Wenn genug Familien mitmachen, bauen wir die erste Version — wenn nicht, sagen wir ehrlich ab.",
+  chip1: "PC, Handy & Tablet — im Browser, ohne Installation",
+  chip2: "Eigenes Google-Konto",
+  chip3: "Ca. 45 Min. Einrichtung",
+  caption: "Beispielansicht mit erfundenen Daten — so in etwa soll es aussehen, echte Screenshots folgen.",
+  howTitle: "So funktioniert es",
+  howSub: "Kein neues Gerät kaufen, kein Abo abschließen, kein weiteres Passwort merken, nichts installieren. Ihr braucht nur einen Browser — auf PC, Handy oder Tablet —, ein Google-Konto und eine knappe Stunde. Der Kiosk-Modus ist für das Tablet an der Wand.",
+  step1T: "Link öffnen — überall, Kiosk an der Wand",
+  step1: "Kitchen Wall läuft im Browser: Derselbe geheime Link öffnet die App auf PC, Handy, Tablet und allem mit Browser — ohne Installation. Für die Wand reicht ein altes iPad oder Android-Tablet (eine abgespeckte Ansicht hält auch alte iPads flott); unsere Anleitung zeigt, wie dieses Wand-Tablet im Kiosk-Modus dauerhaft die Übersicht anzeigt — in der Küche, im Flur, wo ihr wollt.",
+  step2T: "In eurem Google-Konto einrichten",
+  step2: "Ihr kopiert die Kitchen-Wall-Vorlage in euer eigenes Google-Konto, wählt eure Kalender und stellt Namen und Farben ein. Schritt für Schritt erklärt, ohne Programmieren.",
+  step3T: "Jeden Morgen im Blick",
+  step3: "Beim Frühstück sehen alle: Wer muss wann wo sein, wer übernimmt was, wie wird das Wetter, was gibt es zu essen. Kein „Hast du daran gedacht?“ mehr.",
+  featTitle: "Was Kitchen Wall zeigt",
+  features: [
+    ["Familie: 7 Tage auf einen Blick", "Alle Termine der Familie aus euren Google-Kalendern — auch aus mehreren Kalendern — farblich pro Person: heute groß, die nächsten 7 Tage dahinter."],
+    ["To-dos mit Zuständigkeit", "Jede Aufgabe hat einen Namen: Mama, Papa oder „Wer kann“. Wichtig: In Version 1 tragt ihr To-dos manuell ein (tippen oder einfügen) — sie füllen sich nicht von selbst. Automatisches E-Mail-Scannen, das die To-do-Liste füllt, ist ein geplantes Upgrade und nicht Teil von Version 1."],
+    ["Wetter: heute & morgen, stündlich", "Stündliche Vorhersage für heute und morgen (06–20 Uhr, Daten von Open-Meteo) für euren einstellbaren Ort. Keine Wochenvorhersage — dafür genau die Stunden, die für Schulweg und Nachmittag zählen."],
+    ["Schule: Stundenpläne pro Kind", "Der Stundenplan jedes Kindes in einer eigenen Ansicht — was heute und diese Woche in der Schule ansteht, ohne Zettelwirtschaft."],
+    ["Kinder: Aufgaben & Belohnungen", "Kinder erledigen Aufgaben und verdienen damit Bildschirmzeit-Minuten und/oder Taschengeld. Jedes Kind hat sein eigenes Guthaben an der Wand — Bildschirmzeit einlösen oder Taschengeld auszahlen lassen, transparent für alle."],
+    ["Essen: Plan für 7 Tage, Mittag & Abend", "Essensplan für sieben Tage mit Mittag- und Abendessen, plus Ideen aus eurer Essensgeschichte. Die Einkaufsliste ist getrennt davon (sie wird nicht automatisch aus dem Essensplan erstellt) und schlägt Artikel aus eurer Einkaufshistorie vor, sortiert nach Häufigkeit."],
+    ["Im Browser überall: PC, Handy & Tablet", "Web-App ohne Installation: Der geheime Link öffnet Kitchen Wall auf PC, Handy, Tablet und allem, was einen Browser hat. Der Kiosk-Modus ist speziell für ein Tablet an der Wand. Zugang über einen geheimen Link; eine abgespeckte Ansicht hält auch alte iPads flott. Kitchen Wall läuft in eurem Google-Konto — keine zentrale Datenbank von uns, kein neues Konto, kein Passwort bei einem weiteren Anbieter."],
+    ["Geplant nach Version 1 (Roadmap)", "Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen — geplant, nicht Teil von Version 1."],
+    ["Updates inklusive", "12 Monate Updates sind im Preis enthalten, falls Google etwas ändert. Danach läuft eure Version einfach weiter."]
+  ],
+  cmpTitle: "Warum nicht einfach ein fertiges Gerät kaufen?",
+  cmpSub: "Könnt ihr — die gibt es, sie sind nur teuer, oft mit Abo, und die bekanntesten werden hier gar nicht verkauft.",
+  products: [
+    {name:"Kitchen Wall", price:"39 €", sub:"Einführungspreis, danach 49 € · einmalig", tag:"Dieses Projekt", items:["Kein Abo, keine monatlichen Kosten","Öffnet sich im Browser: PC, Handy & Tablet (Kiosk-Modus fürs Wand-Tablet)","Daten bleiben in eurem Google-Konto","Deutsch, Italienisch, Englisch, Französisch"]},
+    {name:"Zenframe", price:"229–329 €", sub:"Gerät inkl. Display · 1 Jahr Abo inklusive", items:["Danach 8,99 € pro Monat","Eigenes Display, nichts wiederverwendet","Deutsche App, Schulferien nach Bundesland"]},
+    {name:"Dæly", price:"299 €", sub:"Gerät inkl. 15,6-Zoll-Display", items:["Kein Abo (laut Herstellervergleich)","Eigenes Display, nichts wiederverwendet","Aus Österreich, für den DACH-Raum"]},
+    {name:"Skylight", price:"ab 149,99 $", sub:"Gerät · Plus-Abo 79 $ pro Jahr", items:["In Deutschland und Italien nicht erhältlich","Viele Funktionen nur im Abo","Konto und Daten beim Anbieter in den USA"]}
+  ],
+  cmpFoot: "Preise der Mitbewerber: Stand Dezember 2026, Angaben der Hersteller bzw. deren Vergleichsseiten, ohne Gewähr. Kitchen Wall ist noch in Entwicklung — der Vergleich zeigt, wogegen wir antreten, nicht ein fertiges Produkt.",
+  priceTitle: "Ein Preis, einmalig",
+  plan: [
+    "Kitchen-Wall-Vorlage für euer Google-Konto (alle fünf Bereiche)",
+    "Familie (7 Tage, mehrere Kalender), Wetter heute & morgen stündlich, Stundenpläne pro Kind",
+    "Kinderaufgaben mit Belohnungen: Bildschirmzeit und/oder Taschengeld, Guthaben pro Kind",
+    "Essensplan 7 Tage (Mittag & Abend) und getrennte Einkaufsliste mit Vorschlägen aus eurer Historie",
+    "Schritt-für-Schritt-Anleitung, inkl. Kiosk-Modus fürs Wand-Tablet, geheimem Link (öffnet auf PC, Handy & Tablet) und Ansicht für alte iPads",
+    "Namen, Farben und Kalender frei einstellbar · 12 Monate Updates inklusive",
+    "To-dos in Version 1 manuell (tippen/einfügen) — kein E-Mail-Scannen",
+    "Kein Abo — danach läuft eure Version einfach weiter"
+  ],
+  setupT: "Lieber machen lassen?",
+  setupText: "Optionale Einrichtung per Videoanruf (ca. 45 Minuten): Wir gehen die Installation gemeinsam durch, bis alles an eurer Wand läuft. Nur wenige Plätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
+  skinsBadge: "Geplant · Testphase",
+  skinsTitle: "Designs („Skins“) — geplant",
+  skinsText: "Das Basisdesign ist im Preis enthalten (39 € Einführungspreis, danach 49 €). Darauf aufbauend sind mindestens fünf weitere Designs als optionale Extras geplant — rein optisch, mit exakt denselben Funktionen. Alles einmalig, kein Abo. Ob und welche Skins erscheinen, entscheidet diese Testphase.",
+  skins: [
+    ["Einzelner Skin", "9 €", "mindestens fünf geplant, z. B. Skandinavisch ruhig, Editorial, Nachtmodus oder saisonale Editionen (Weihnachten, Schulstart)"],
+    ["Alle Skins im Paket", "29 €", "alle mindestens fünf geplanten Designs zusammen statt einzeln"],
+    ["Basis + alle Skins", "69 €", "Kitchen Wall mit Basisdesign plus alle Skins"]
+  ],
+  faqTitle: "Ehrliche Antworten",
+  faq: [
+    ["Was genau brauche ich? Und wo läuft es?", "Nur einen Browser: Kitchen Wall ist eine Web-App und öffnet sich über einen geheimen Link auf PC, Handy, Tablet und allem, was einen Browser hat — ohne Installation. Für die Wand empfiehlt sich ein iPad oder Android-Tablet (alt darf es sein; Fire-Tablets werden in Version 1 noch nicht unterstützt) im Kiosk-Modus; eine abgespeckte Ansicht hält auch alte iPads flott. Dazu ein Google-Konto mit Google Kalender, WLAN und ca. 45 Minuten für die Einrichtung. Mehr nicht — kein neues Gerät, kein Abo."],
+    ["Muss ich programmieren können?", "Nein. Ihr kopiert eine fertige Vorlage in euer Google-Konto und folgt der Anleitung. Ehrlich dazu gehört: Es sind ein paar Klicks in Google-Oberflächen, die man sonst nie öffnet. Wer darauf keine Lust hat, kann die Einrichtung dazubuchen."],
+    ["Liest Kitchen Wall meine E-Mails?", "Nein — und das hat eine Konsequenz, die ihr kennen solltet: In Version 1 füllt sich die To-do-Liste nicht von selbst. Termine kommen aus eurem Google Kalender, To-dos tragt ihr manuell ein (tippen oder einfügen). Automatisches E-Mail-Scannen, das Aufgaben aus euren E-Mails in die Liste übernimmt, ist ein geplantes Upgrade, nicht Teil von Version 1 — und wir verkaufen es nicht im Voraus."],
+    ["Was enthält Version 1 — und was nicht?", "Enthalten: die fünf Bereiche — Familie mit Terminen der nächsten 7 Tage aus euren Google-Kalendern (mehrere Kalender möglich) und To-dos mit Zuständigkeit zum manuellen Eintragen; Wetter heute und morgen stündlich (Open-Meteo, Ort einstellbar, keine Wochenvorhersage); Schule mit Stundenplänen pro Kind; Kinder mit Aufgaben, die Bildschirmzeit-Minuten und/oder Taschengeld verdienen, Guthaben pro Kind, Einlösen/Auszahlen; Essen mit Essensplan für 7 Tage (Mittag & Abend, Ideen aus eurer Historie) und getrennter Einkaufsliste mit Vorschlägen aus eurer Einkaufshistorie (nicht aus dem Essensplan erzeugt). Zugang über geheimen Link, abgespeckte Ansicht für alte iPads. Nicht enthalten, aber als Roadmap geplant: Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen. Ebenfalls nicht enthalten: E-Mail-Lesen oder automatisches E-Mail-Scannen für die To-do-Liste."],
+    ["Wo liegen unsere Familiendaten?", "In eurem eigenen Google-Konto. Kitchen Wall ist eine Vorlage, die bei euch läuft — wir betreiben keinen Server mit euren Terminen und sehen sie auch nicht."],
+    ["Wann kann ich es kaufen?", "Das entscheidet diese Testphase. Wenn sich in den nächsten Wochen genug Familien auf die Warteliste setzen, bauen wir die erste Version und melden uns bei allen Eingetragenen. Wenn nicht, gibt es eine ehrliche Absage statt eines halbfertigen Produkts. Jetzt zahlt ihr nichts."],
+    ["Was, wenn Google etwas ändert?", "12 Monate Updates sind inklusive. Danach läuft eure installierte Version weiter, solange Google die Grundlagen nicht abschaltet — eine Garantie für immer kann bei einem Einmalpreis niemand ehrlich geben, und ein Abo wollen wir euch nicht verkaufen."]
+  ],
+  wlTitle: "Auf die Warteliste",
+  wlText: "Tragt euch ein, wenn ihr Kitchen Wall für 39 € (später 49 €, einmalig, kein Abo) kaufen würdet. Das ist unverbindlich und kostet nichts — es ist genau das Signal, das entscheidet, ob wir es bauen.",
+  wlLabel: "Eure E-Mail-Adresse",
+  wlButton: "Per E-Mail eintragen",
+  wlNote: "Der Button öffnet euer E-Mail-Programm mit fertiger Nachricht an",
+  wlPlaceholder: "name@beispiel.de",
+  footText: "Kitchen Wall — ein Familienprojekt in Entwicklung, noch kein fertiges Produkt.",
+  impressum: "Impressum",
+  privacy: "Datenschutz",
+  imprintHtml: "<h3>Impressum (Entwurf)</h3><p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p><p>Valentina Contini<br>[Straße und Hausnummer eintragen]<br>70806 Kornwestheim<br>Deutschland</p><p>Kontakt: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Verantwortlich für den Inhalt dieser Seite: Valentina Contini, Anschrift wie oben.</p><p>Kitchen Wall befindet sich in der Testphase. Auf dieser Seite findet noch kein Verkauf statt; es können keine Verträge abgeschlossen und keine Zahlungen geleistet werden. Genannte Preise sind geplante Preise für eine mögliche erste Version.</p><p>Umsatzsteuer-Identifikationsnummer: [falls vorhanden eintragen, sonst Zeile streichen]</p><p>Verbraucherstreitbeilegung: [vor Launch festlegen und hier angeben, ob eine Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle erfolgt oder nicht (§ 36 VSBG).]</p><p class='legal-note'>Vor öffentlicher Bewerbung zu vervollständigen: vollständige ladungsfähige Anschrift (kein Postfach), ggf. Umsatzsteuer-ID und Streitbeilegungsangabe. Dieser Entwurf ist keine Rechtsberatung und sollte vor dem Launch rechtlich geprüft werden.</p>",
+  privacyHtml: "<h3>Datenschutzerklärung (Entwurf)</h3><h4>1. Verantwortliche Stelle</h4><p>Valentina Contini, [Straße und Hausnummer eintragen], 70806 Kornwestheim, Deutschland. E-Mail: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Warteliste per E-Mail</h4><p>Der Wartelisten-Button öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Diese Seite selbst speichert keine Eingaben. Senden Sie die E-Mail ab, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht, um Sie auf die Warteliste zu setzen und Sie über den möglichen Start von Kitchen Wall zu informieren. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können — eine kurze E-Mail genügt. Wir löschen Ihre Daten, sobald die Testphase entschieden ist und der Zweck entfällt, spätestens jedoch nach Widerruf, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Eine Weitergabe zu Werbezwecken an Dritte erfolgt nicht.</p><h4>3. Aufruf dieser Seite / Server-Logs</h4><p>Beim Aufruf dieser Seite kann der Hosting-Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles verarbeiten, um die Seite sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). [Hosting-Anbieter, Sitz und Speicherdauer der Logs vor Launch eintragen.]</p><h4>4. Schriftarten (Google Fonts)</h4><p>Diese Seite lädt Schriftarten von Servern von Google. Dabei wird Ihre IP-Adresse an Google übermittelt (Art. 6 Abs. 1 lit. f DSGVO — einheitliche, lesbare Darstellung). [Vor Launch prüfen: Schriftarten lokal einbinden, dann entfällt diese Übermittlung und dieser Abschnitt.]</p><h4>5. Keine Cookies, kein Tracking</h4><p>Diese Seite setzt keine Cookies und nutzt keine Analyse-, Tracking- oder Werbedienste.</p><h4>6. Ihre Rechte</h4><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Wenden Sie sich dazu an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p><h4>7. Änderungen</h4><p>Wir passen diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.</p><p class='legal-note'>Entwurf: Vor öffentlicher Bewerbung Anschrift, Hosting-Anbieter und Speicherdauern eintragen und rechtlich prüfen lassen. Keine Rechtsberatung.</p>",
+  mailSubject: "Kitchen Wall Warteliste",
+  mailBody: "Hallo,\n\nbitte setzt mich auf die Kitchen-Wall-Warteliste. Ich würde das Kit für 39 € (Einführungspreis, einmalig, kein Abo) kaufen, wenn es erscheint.\n\nMeine E-Mail: {email}\n\nDanke!",
+  dash: {
+    day: "Dienstag, 12. Mai",
+    weather: "7° · Regen ab 15 Uhr",
+    tabs: {family:"Familie", weather:"Wetter", school:"Schule", kids:"Kinder", food:"Essen"},
+    who: {mum:"Mama", dad:"Papa", kid:"Kind", any:"Wer kann"},
+    todoHead: "To-dos heute",
+    panels: {
+      family: {title:"Heute & morgen", rows:[
+        ["07:45","Schulweg — Turnbeutel nicht vergessen","kid"],
+        ["16:30","Fußballtraining, Sportplatz","kid"],
+        ["19:00","Elternabend Klasse 3b","mum"],
+        ["morgen","Zahnarztkontrolle 08:20","dad"]
+      ], todos:[
+        ["Geschenk für Omas Geburtstag besorgen","any"],
+        ["Anmeldung Schwimmkurs abschicken","dad"],
+        ["Brotdosen für morgen vorbereiten","mum"]
+      ]},
+      weather: {title:"Wetter heute & morgen (stündlich)", rows:[
+        ["heute 07","7°, bewölkt","any"],
+        ["heute 12","9°, trocken","any"],
+        ["heute 15","8°, Regen beginnt","any"],
+        ["heute 18","6°, Regen","any"],
+        ["morgen 08","10°, sonnig","any"],
+        ["morgen 14","13°, Sonne","any"]
+      ]},
+      school: {title:"Stundenpläne", rows:[
+        ["heute","Mia: Mathe, Deutsch, Sport — Turnbeutel!","kid"],
+        ["heute","Leo: Sachkunde, Kunst, Musik","kid"],
+        ["morgen","Mia: Englisch, Mathe, Schwimmen","kid"],
+        ["morgen","Leo: Deutsch, Mathe, Sport","kid"]
+      ]},
+      kids: {title:"Aufgaben & Guthaben", todoHead:"Guthaben — einlösen oder auszahlen", rows:[
+        ["Mia","Zimmer aufräumen — +15 Min. Bildschirmzeit","kid"],
+        ["Leo","Tisch decken — +50 Cent Taschengeld","kid"],
+        ["Mia","Müll rausbringen — +10 Min. / +20 Cent","kid"],
+        ["Leo","Schuhe putzen — +10 Min. Bildschirmzeit","kid"]
+      ], todos:[
+        ["Mia: 45 Min. Bildschirmzeit · 2,50 €","kid"],
+        ["Leo: 20 Min. Bildschirmzeit · 1,00 €","kid"]
+      ]},
+      food: {title:"Essensplan (Mittag & Abend)", todoHead:"Einkaufsliste — getrennt, Vorschläge aus eurer Historie", rows:[
+        ["heute Mittag","Pasta mit Tomatensauce","mum"],
+        ["heute Abend","Salat & Brot","any"],
+        ["morgen Mittag","Reis, Gemüse, Hähnchen","dad"],
+        ["morgen Abend","Suppe (Idee aus eurer Historie)","any"]
+      ], todos:[
+        ["Tomaten, Mozzarella, Basilikum — oft gekauft","any"]
+      ]}
+    }
+  }
+},
+it: {
+  title: "Kitchen Wall — Calendario di famiglia nel browser: PC, telefono e tablet",
+  badge: "In sviluppo · Fase di test — non ancora in vendita",
+  h1: "Il calendario di famiglia sul muro della cucina. <span class='serif'>Senza un nuovo dispositivo. Senza abbonamento.</span>",
+  heroSub: "Kitchen Wall è una web app: si apre nel browser su PC, telefono, tablet e tutto ciò che ha un browser — tramite un link segreto, senza installazione. Sul muro trasforma un tablet che avete già nella centrale della famiglia: impegni dei prossimi 7 giorni, cose da fare con un responsabile, meteo, scuola, compiti dei bambini con ricompense e pasti — tutto dal vostro account Google.",
+  priceNote: "una tantum · nessun abbonamento",
+  cta: "Iscrivetevi alla lista d’attesa",
+  ctaShort: "Lista d’attesa",
+  ctaHow: "Come funziona",
+  heroNote: "Nessun pagamento e nessun acquisto per ora: prima raccogliamo l’interesse. Se abbastanza famiglie partecipano, costruiamo la prima versione — altrimenti lo diciamo onestamente.",
+  chip1: "PC, telefono e tablet — nel browser, senza installazione",
+  chip2: "Il vostro account Google",
+  chip3: "Circa 45 min. di installazione",
+  caption: "Anteprima con dati inventati — più o meno così dovrebbe apparire; le schermate vere arriveranno.",
+  howTitle: "Come funziona",
+  howSub: "Niente nuovo dispositivo da comprare, niente abbonamento, niente nuova password da ricordare, niente da installare. Vi serve solo un browser — su PC, telefono o tablet —, un account Google e poco meno di un’ora. La modalità kiosk è per il tablet sul muro.",
+  step1T: "Aprite il link ovunque — kiosk sul muro",
+  step1: "Kitchen Wall gira nel browser: lo stesso link segreto apre l’app su PC, telefono, tablet e tutto ciò che ha un browser — senza installazione. Per il muro basta un vecchio iPad o un tablet Android (una vista alleggerita mantiene fluidi anche i vecchi iPad); la nostra guida spiega come far funzionare quel tablet da muro in modalità kiosk, sempre acceso con la panoramica — in cucina, in corridoio, dove volete.",
+  step2T: "Installazione nel vostro account Google",
+  step2: "Copiate il modello Kitchen Wall nel vostro account Google, scegliete i calendari e impostate nomi e colori. Spiegato passo dopo passo, senza programmare.",
+  step3T: "Tutto sott’occhio ogni mattina",
+  step3: "A colazione tutti vedono: chi deve essere dove e quando, chi si occupa di cosa, che tempo farà, cosa si mangia. Basta con «te l’eri ricordato?».",
+  featTitle: "Cosa mostra Kitchen Wall",
+  features: [
+    ["Famiglia: 7 giorni a colpo d’occhio", "Tutti gli impegni della famiglia dai vostri calendari Google — anche da più calendari — con un colore per persona: oggi in grande, i prossimi 7 giorni dietro."],
+    ["Cose da fare con un responsabile", "Ogni attività ha un nome: Mamma, Papà o «Chi può». Importante: nella versione 1 inserite le cose da fare manualmente (scrivendole o incollandole) — non si riempiono da sole. La scansione automatica delle e-mail che riempie la lista è un aggiornamento pianificato e non fa parte della versione 1."],
+    ["Meteo: oggi e domani, ora per ora", "Previsioni orarie per oggi e domani (06–20, dati Open-Meteo) per la località che impostate voi. Nessuna previsione settimanale — ma esattamente le ore che contano per la scuola e il pomeriggio."],
+    ["Scuola: orari per ogni bambino", "L’orario scolastico di ogni bambino in una vista dedicata — cosa succede oggi e questa settimana a scuola, senza foglietti volanti."],
+    ["Bambini: compiti e ricompense", "I bambini svolgono compiti e guadagnano minuti di tempo-schermo e/o paghetta. Ogni bambino ha il proprio saldo sul muro — riscattare il tempo-schermo o farsi pagare la paghetta, in modo trasparente per tutti."],
+    ["Pasti: menu di 7 giorni, pranzo e cena", "Menu per sette giorni con pranzo e cena, più idee dalla vostra storia dei pasti. La lista della spesa è separata (non viene creata automaticamente dal menu) e propone articoli dalla vostra storia degli acquisti, ordinati per frequenza."],
+    ["Nel browser ovunque: PC, telefono e tablet", "Web app senza installazione: il link segreto apre Kitchen Wall su PC, telefono, tablet e tutto ciò che ha un browser. La modalità kiosk è pensata specificamente per un tablet sul muro. Accesso tramite un link segreto; una vista alleggerita mantiene fluidi anche i vecchi iPad. Kitchen Wall gira nel vostro account Google — nessun database centrale nostro, nessun nuovo account, nessuna password presso un altro fornitore."],
+    ["Pianificato dopo la versione 1 (roadmap)", "Conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni — pianificato, non fa parte della versione 1."],
+    ["Aggiornamenti inclusi", "12 mesi di aggiornamenti sono inclusi nel prezzo, nel caso Google cambi qualcosa. Dopo, la vostra versione continua semplicemente a funzionare."]
+  ],
+  cmpTitle: "Perché non comprare semplicemente un dispositivo pronto?",
+  cmpSub: "Potete farlo — esistono, solo che costano molto, spesso richiedono un abbonamento, e i più famosi qui non vengono nemmeno venduti.",
+  products: [
+    {name:"Kitchen Wall", price:"39 €", sub:"Prezzo di lancio, poi 49 € · una tantum", tag:"Questo progetto", items:["Nessun abbonamento, nessun costo mensile","Si apre nel browser: PC, telefono e tablet (kiosk per il tablet da muro)","I dati restano nel vostro account Google","Tedesco, italiano, inglese, francese"]},
+    {name:"Zenframe", price:"229–329 €", sub:"Dispositivo con display · 1 anno di abbonamento incluso", items:["Poi 8,99 € al mese","Display proprio, niente viene riutilizzato","App in tedesco, vacanze per Land tedesco"]},
+    {name:"Dæly", price:"299 €", sub:"Dispositivo con display da 15,6 pollici", items:["Nessun abbonamento (secondo il confronto del produttore)","Display proprio, niente viene riutilizzato","Dall’Austria, per l’area DACH"]},
+    {name:"Skylight", price:"da 149,99 $", sub:"Dispositivo · abbonamento Plus 79 $ all’anno", items:["Non in vendita in Germania e in Italia","Molte funzioni solo con l’abbonamento","Account e dati presso il fornitore negli USA"]}
+  ],
+  cmpFoot: "Prezzi dei concorrenti: dicembre 2026, dati dei produttori o delle loro pagine di confronto, senza garanzia. Kitchen Wall è ancora in sviluppo — il confronto mostra contro cosa ci misuriamo, non un prodotto finito.",
+  priceTitle: "Un prezzo, una volta sola",
+  plan: [
+    "Modello Kitchen Wall per il vostro account Google (tutte e cinque le aree)",
+    "Famiglia (7 giorni, più calendari), meteo di oggi e domani ora per ora, orari per ogni bambino",
+    "Compiti dei bambini con ricompense: tempo-schermo e/o paghetta, saldo per ogni bambino",
+    "Menu di 7 giorni (pranzo e cena) e lista della spesa separata con proposte dalla vostra storia",
+    "Guida passo dopo passo, inclusi modalità kiosk per il tablet da muro, link segreto (si apre su PC, telefono e tablet) e vista per vecchi iPad",
+    "Nomi, colori e calendari liberamente impostabili · 12 mesi di aggiornamenti inclusi",
+    "Cose da fare manuali nella versione 1 (scrivere/incollare) — nessuna scansione e-mail",
+    "Nessun abbonamento — dopo, la vostra versione continua a funzionare"
+  ],
+  setupT: "Preferite farvelo installare?",
+  setupText: "Installazione facoltativa in videochiamata (circa 45 minuti): facciamo insieme l’installazione finché tutto funziona sul vostro muro. Solo pochi posti al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
+  skinsBadge: "Pianificato · Fase di test",
+  skinsTitle: "Design («skin») — pianificati",
+  skinsText: "Il design di base è incluso nel prezzo (39 € al lancio, poi 49 €). Oltre a quello sono pianificati almeno cinque design aggiuntivi come extra facoltativi — puramente visivi, con esattamente le stesse funzioni. Tutto una tantum, nessun abbonamento. Se e quali skin usciranno lo decide questa fase di test.",
+  skins: [
+    ["Singola skin", "9 €", "almeno cinque pianificate, ad es. scandinavo tranquillo, editoriale, modalità notte o edizioni stagionali (Natale, inizio scuola)"],
+    ["Tutte le skin in pacchetto", "29 €", "tutte le almeno cinque skin pianificate insieme invece che singolarmente"],
+    ["Base + tutte le skin", "69 €", "Kitchen Wall con design di base più tutte le skin"]
+  ],
+  faqTitle: "Risposte oneste",
+  faq: [
+    ["Cosa mi serve esattamente? E dove funziona?", "Solo un browser: Kitchen Wall è una web app e si apre tramite un link segreto su PC, telefono, tablet e tutto ciò che ha un browser — senza installazione. Per il muro consigliamo un iPad o un tablet Android (anche vecchio; i tablet Fire non sono ancora supportati nella versione 1) in modalità kiosk; una vista alleggerita mantiene fluidi anche i vecchi iPad. In più un account Google con Google Calendar, il Wi-Fi e circa 45 minuti per l’installazione. Nient’altro — nessun nuovo dispositivo, nessun abbonamento."],
+    ["Devo saper programmare?", "No. Copiate un modello già pronto nel vostro account Google e seguite la guida. Detto onestamente: sono alcuni clic in schermate di Google che di solito non si aprono mai. Chi non ne ha voglia può aggiungere l’installazione assistita."],
+    ["Kitchen Wall legge le mie e-mail?", "No — e questo ha una conseguenza che dovete conoscere: nella versione 1 la lista delle cose da fare non si riempie da sola. Gli impegni arrivano dal vostro Google Calendar, le cose da fare le inserite manualmente (scrivendole o incollandole). La scansione automatica delle e-mail che trasferisce le attività dalle vostre e-mail nella lista è un aggiornamento pianificato, non fa parte della versione 1 — e non la vendiamo in anticipo."],
+    ["Cosa include la versione 1 — e cosa no?", "Include: le cinque aree — Famiglia con gli impegni dei prossimi 7 giorni dai vostri calendari Google (più calendari possibili) e cose da fare con un responsabile da inserire manualmente; Meteo di oggi e domani ora per ora (Open-Meteo, località impostabile, nessuna previsione settimanale); Scuola con gli orari per ogni bambino; Bambini con compiti che fanno guadagnare minuti di tempo-schermo e/o paghetta, saldo per bambino, riscatto/pagamento; Pasti con menu di 7 giorni (pranzo e cena, idee dalla vostra storia) e lista della spesa separata con proposte dalla vostra storia degli acquisti (non generata dal menu). Accesso tramite link segreto, vista alleggerita per vecchi iPad. Non incluso, ma pianificato in roadmap: conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni. Non incluso neppure: lettura o scansione automatica delle e-mail per la lista delle cose da fare."],
+    ["Dove si trovano i dati della nostra famiglia?", "Nel vostro account Google. Kitchen Wall è un modello che gira da voi — non gestiamo nessun server con i vostri impegni e non li vediamo."],
+    ["Quando potrò comprarlo?", "Lo decide questa fase di test. Se nelle prossime settimane abbastanza famiglie si iscrivono alla lista d’attesa, costruiamo la prima versione e avvisiamo tutti gli iscritti. Altrimenti ci sarà un onesto «non se ne fa niente» invece di un prodotto a metà. Per ora non pagate nulla."],
+    ["E se Google cambia qualcosa?", "12 mesi di aggiornamenti sono inclusi. Dopo, la versione installata continua a funzionare finché Google non spegne le basi tecniche — una garanzia per sempre, a prezzo unico, nessuno può darla onestamente, e un abbonamento non vogliamo vendervelo."]
+  ],
+  wlTitle: "Lista d’attesa",
+  wlText: "Iscrivetevi se comprereste Kitchen Wall a 39 € (poi 49 €, una tantum, nessun abbonamento). Non è vincolante e non costa nulla — è esattamente il segnale che decide se lo costruiamo.",
+  wlLabel: "Il vostro indirizzo e-mail",
+  wlButton: "Iscrivetevi via e-mail",
+  wlNote: "Il pulsante apre il vostro programma di posta con un messaggio già pronto per",
+  wlPlaceholder: "nome@esempio.it",
+  footText: "Kitchen Wall — un progetto di famiglia in sviluppo, non ancora un prodotto finito.",
+  impressum: "Note legali",
+  privacy: "Privacy",
+  imprintHtml: "<h3>Note legali (bozza)</h3><p>Informazioni ai sensi del § 5 DDG (legge tedesca sui servizi digitali)</p><p>Valentina Contini<br>[inserire via e numero civico]<br>70806 Kornwestheim<br>Germania</p><p>Contatto: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsabile del contenuto di questa pagina: Valentina Contini, indirizzo come sopra.</p><p>Kitchen Wall è in fase di test. Su questa pagina non avviene ancora alcuna vendita; non è possibile concludere contratti né effettuare pagamenti. I prezzi indicati sono prezzi pianificati per un’eventuale prima versione.</p><p>Partita IVA: [inserire se presente, altrimenti eliminare la riga]</p><p>Risoluzione delle controversie dei consumatori: [da definire prima del lancio e indicare qui se si partecipa o meno a una procedura dinanzi a un organismo di conciliazione dei consumatori (§ 36 VSBG).]</p><p class='legal-note'>Da completare prima della promozione pubblica: indirizzo postale completo (non una casella postale), eventuale partita IVA e indicazione sulla risoluzione delle controversie. Questa bozza non è una consulenza legale e va verificata prima del lancio. In caso di divergenze fa fede la versione tedesca.</p>",
+  privacyHtml: "<h3>Informativa sulla privacy (bozza)</h3><h4>1. Titolare del trattamento</h4><p>Valentina Contini, [inserire via e numero civico], 70806 Kornwestheim, Germania. E-mail: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Lista d’attesa via e-mail</h4><p>Il pulsante della lista d’attesa apre il vostro programma di posta con un messaggio già pronto per noi. Questa pagina non salva alcun dato inserito. Se inviate l’e-mail, trattiamo il vostro indirizzo e-mail e il contenuto del messaggio per inserirvi nella lista d’attesa e informarvi sull’eventuale lancio di Kitchen Wall. La base giuridica è il vostro consenso (art. 6, par. 1, lett. a GDPR), revocabile in qualsiasi momento con effetto per il futuro — basta una breve e-mail. Cancelliamo i vostri dati appena la fase di test si conclude e la finalità viene meno, e in ogni caso dopo la revoca, salvo obblighi legali di conservazione. Nessuna cessione a terzi per finalità pubblicitarie.</p><h4>3. Accesso a questa pagina / log del server</h4><p>All’accesso a questa pagina, il fornitore di hosting può trattare dati di accesso tecnicamente necessari (ad es. indirizzo IP, data e ora, pagina richiamata, tipo di browser) nei log del server per fornire la pagina in modo sicuro e stabile (art. 6, par. 1, lett. f GDPR). [Inserire fornitore di hosting, sede e durata di conservazione dei log prima del lancio.]</p><h4>4. Caratteri (Google Fonts)</h4><p>Questa pagina carica caratteri dai server di Google; il vostro indirizzo IP viene trasmesso a Google (art. 6, par. 1, lett. f GDPR — presentazione uniforme e leggibile). [Prima del lancio valutare l’integrazione locale dei caratteri; in tal caso questa trasmissione e questa sezione vengono meno.]</p><h4>5. Nessun cookie, nessun tracciamento</h4><p>Questa pagina non imposta cookie e non usa servizi di analisi, tracciamento o pubblicità.</p><h4>6. I vostri diritti</h4><p>Avete diritto di accesso (art. 15 GDPR), rettifica (art. 16), cancellazione (art. 17), limitazione del trattamento (art. 18), portabilità dei dati (art. 20) e opposizione (art. 21). Scrivete all’indirizzo e-mail sopra indicato. Potete inoltre presentare reclamo a un’autorità di controllo per la protezione dei dati, ad es. il Garante per la protezione dei dati del Baden-Württemberg (LfDI).</p><h4>7. Modifiche</h4><p>Aggiorniamo questa informativa se la pagina o la situazione giuridica cambiano. Vale la versione pubblicata qui.</p><p class='legal-note'>Bozza: prima della promozione pubblica inserire indirizzo, fornitore di hosting e durate di conservazione e far verificare legalmente. Non è una consulenza legale. In caso di divergenze fa fede la versione tedesca.</p>",
+  mailSubject: "Kitchen Wall lista d’attesa",
+  mailBody: "Ciao,\n\nper favore iscrivetemi alla lista d’attesa di Kitchen Wall. Comprerei il kit a 39 € (prezzo di lancio, una tantum, nessun abbonamento) quando uscirà.\n\nLa mia e-mail: {email}\n\nGrazie!",
+  dash: {
+    day: "Martedì 12 maggio",
+    weather: "7° · Pioggia dalle 15",
+    tabs: {family:"Famiglia", weather:"Meteo", school:"Scuola", kids:"Bambini", food:"Pasti"},
+    who: {mum:"Mamma", dad:"Papà", kid:"Bambino", any:"Chi può"},
+    todoHead: "Da fare oggi",
+    panels: {
+      family: {title:"Oggi e domani", rows:[
+        ["07:45","Scuola — non dimenticare la sacca da ginnastica","kid"],
+        ["16:30","Allenamento di calcio, campo sportivo","kid"],
+        ["19:00","Riunione genitori classe 3b","mum"],
+        ["domani","Controllo dal dentista 08:20","dad"]
+      ], todos:[
+        ["Comprare il regalo per il compleanno della nonna","any"],
+        ["Inviare l’iscrizione al corso di nuoto","dad"],
+        ["Preparare le merende per domani","mum"]
+      ]},
+      weather: {title:"Meteo oggi e domani (ora per ora)", rows:[
+        ["oggi 07","7°, nuvoloso","any"],
+        ["oggi 12","9°, asciutto","any"],
+        ["oggi 15","8°, inizia la pioggia","any"],
+        ["oggi 18","6°, pioggia","any"],
+        ["domani 08","10°, sole","any"],
+        ["domani 14","13°, sole","any"]
+      ]},
+      school: {title:"Orari scolastici", rows:[
+        ["oggi","Mia: matematica, tedesco, sport — sacca da ginnastica!","kid"],
+        ["oggi","Leo: scienze, arte, musica","kid"],
+        ["domani","Mia: inglese, matematica, nuoto","kid"],
+        ["domani","Leo: tedesco, matematica, sport","kid"]
+      ]},
+      kids: {title:"Compiti e saldi", todoHead:"Saldi — riscattare o farsi pagare", rows:[
+        ["Mia","Riordinare la camera — +15 min. di tempo-schermo","kid"],
+        ["Leo","Apparecchiare la tavola — +50 cent di paghetta","kid"],
+        ["Mia","Portare fuori la spazzatura — +10 min. / +20 cent","kid"],
+        ["Leo","Pulire le scarpe — +10 min. di tempo-schermo","kid"]
+      ], todos:[
+        ["Mia: 45 min. di tempo-schermo · 2,50 €","kid"],
+        ["Leo: 20 min. di tempo-schermo · 1,00 €","kid"]
+      ]},
+      food: {title:"Menu (pranzo e cena)", todoHead:"Lista della spesa — separata, proposte dalla vostra storia", rows:[
+        ["oggi pranzo","Pasta al pomodoro","mum"],
+        ["oggi cena","Insalata e pane","any"],
+        ["domani pranzo","Riso, verdure, pollo","dad"],
+        ["domani cena","Zuppa (idea dalla vostra storia)","any"]
+      ], todos:[
+        ["Pomodori, mozzarella, basilico — comprati spesso","any"]
+      ]}
+    }
+  }
+},
+en: {
+  title: "Kitchen Wall — Family calendar in your browser: PC, phone & tablet",
+  badge: "In development · Test phase — not on sale yet",
+  h1: "The family calendar on your kitchen wall. <span class='serif'>No new device. No subscription.</span>",
+  heroSub: "Kitchen Wall is a web app: it opens in the browser on PC, phone, tablet and anything with a browser — via a secret link, no installation. On the wall it turns a tablet you already own into the family hub: the next 7 days of events, to-dos with an owner, weather, school, kids’ chores with rewards and food — all from your own Google account.",
+  priceNote: "one-time · no subscription",
+  cta: "Join the waitlist",
+  ctaShort: "Waitlist",
+  ctaHow: "How it works",
+  heroNote: "No payment and no purchase yet: first we are collecting interest. If enough families join in, we build the first version — if not, we will honestly say so.",
+  chip1: "PC, phone & tablet — in the browser, no installation",
+  chip2: "Your own Google account",
+  chip3: "About 45 min. setup",
+  caption: "Example view with invented data — roughly how it should look; real screenshots to follow.",
+  howTitle: "How it works",
+  howSub: "No new device to buy, no subscription to sign, no extra password to remember, nothing to install. You just need a browser — on PC, phone or tablet — a Google account and the best part of an hour. Kiosk mode is for the tablet on the wall.",
+  step1T: "Open the link anywhere — kiosk on the wall",
+  step1: "Kitchen Wall runs in the browser: the same secret link opens the app on PC, phone, tablet and anything with a browser — no installation. For the wall, an old iPad or Android tablet is enough (a trimmed view keeps even old iPads snappy); our guide shows how to run that wall tablet in kiosk mode, always showing the overview — in the kitchen, the hallway, wherever you like.",
+  step2T: "Set up in your Google account",
+  step2: "You copy the Kitchen Wall template into your own Google account, pick your calendars and set names and colours. Explained step by step, no coding.",
+  step3T: "In view every morning",
+  step3: "At breakfast everyone can see: who needs to be where and when, who is handling what, what the weather will do, what is for dinner. No more “did you remember?”.",
+  featTitle: "What Kitchen Wall shows",
+  features: [
+    ["Family: 7 days at a glance", "All family events from your Google calendars — multiple calendars supported — colour-coded per person: today big, the next 7 days behind it."],
+    ["To-dos with an owner", "Every task has a name on it: Mum, Dad or “Either”. Important: in version 1 you enter to-dos manually (typed or pasted) — they do not fill themselves. Automatic email scanning that fills the to-do list is a planned upgrade and not part of version 1."],
+    ["Weather: today & tomorrow, hourly", "Hourly forecast for today and tomorrow (06:00–20:00, data from Open-Meteo) for your configurable place. No week forecast — instead exactly the hours that matter for the school run and the afternoon."],
+    ["School: timetables per child", "Each child’s school timetable in its own view — what is on today and this week at school, without loose bits of paper."],
+    ["Kids: chores & rewards", "Children do chores and earn screen-time minutes and/or pocket money. Each child has their own balance on the wall — redeem screen time or get pocket money paid out, transparent for everyone."],
+    ["Food: 7-day plan, lunch & dinner", "Meal plan for seven days with lunch and dinner slots, plus meal ideas from your meal history. The shopping list is separate (it is not generated automatically from the meal plan) and suggests items from your shopping history, sorted by frequency."],
+    ["In the browser anywhere: PC, phone & tablet", "Web app, no installation: the secret link opens Kitchen Wall on PC, phone, tablet and anything with a browser. Kiosk mode is specifically for a tablet on the wall. Access via a secret link; a trimmed view keeps even old iPads snappy. Kitchen Wall runs in your Google account — no central database of ours, no new account, no password with yet another provider."],
+    ["Planned after version 1 (roadmap)", "School-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions — planned, not part of version 1."],
+    ["Updates included", "12 months of updates are included in the price, in case Google changes something. After that, your version simply keeps running."]
+  ],
+  cmpTitle: "Why not just buy a ready-made device?",
+  cmpSub: "You can — they exist, they are just expensive, often come with a subscription, and the best-known ones are not even sold here.",
+  products: [
+    {name:"Kitchen Wall", price:"€39", sub:"Launch price, then €49 · one-time", tag:"This project", items:["No subscription, no monthly costs","Opens in the browser: PC, phone & tablet (kiosk mode for the wall tablet)","Data stays in your Google account","German, Italian, English, French"]},
+    {name:"Zenframe", price:"€229–329", sub:"Device incl. display · 1 year subscription included", items:["Then €8.99 per month","Its own display, nothing reused","German app, school holidays by German state"]},
+    {name:"Dæly", price:"€299", sub:"Device incl. 15.6-inch display", items:["No subscription (per the maker’s comparison)","Its own display, nothing reused","From Austria, for the DACH region"]},
+    {name:"Skylight", price:"from $149.99", sub:"Device · Plus subscription $79 per year", items:["Not sold in Germany or Italy","Many features only in the subscription","Account and data with the provider in the USA"]}
+  ],
+  cmpFoot: "Competitor prices: as of December 2026, from the makers or their comparison pages, without guarantee. Kitchen Wall is still in development — the comparison shows what we are up against, not a finished product.",
+  priceTitle: "One price, once",
+  plan: [
+    "Kitchen Wall template for your Google account (all five areas)",
+    "Family (7 days, multiple calendars), hourly weather today & tomorrow, timetables per child",
+    "Kids’ chores with rewards: screen time and/or pocket money, balance per child",
+    "7-day meal plan (lunch & dinner) and a separate shopping list with suggestions from your history",
+    "Step-by-step setup guide, including kiosk mode for the wall tablet, secret link (opens on PC, phone & tablet) and old-iPad view",
+    "Names, colours and calendars freely configurable · 12 months of updates included",
+    "Manual to-dos in version 1 (type/paste) — no email scanning",
+    "No subscription — after that, your version simply keeps running"
+  ],
+  setupT: "Rather have it done for you?",
+  setupText: "Optional setup by video call (about 45 minutes): we go through the installation together until everything is running on your wall. Only a few slots per month, because this is personal and does not scale — honestly, that is deliberate.",
+  skinsBadge: "Planned · Test phase",
+  skinsTitle: "Designs (“skins”) — planned",
+  skinsText: "The base design is included in the price (€39 launch price, then €49). On top of that, at least five additional designs are planned as optional extras — purely visual, with exactly the same functions. All one-time purchases, no subscription. Whether skins appear at all, and which ones, is what this test phase will decide.",
+  skins: [
+    ["Single skin", "€9", "at least five planned, e.g. Scandinavian calm, editorial, night mode, or seasonal editions (Christmas, back to school)"],
+    ["All skins bundle", "€29", "all at least five planned designs together instead of individually"],
+    ["Base + all skins", "€69", "Kitchen Wall with the base design plus every skin"]
+  ],
+  faqTitle: "Honest answers",
+  faq: [
+    ["What exactly do I need? And where does it run?", "Just a browser: Kitchen Wall is a web app and opens via a secret link on PC, phone, tablet and anything with a browser — no installation. For the wall we recommend an iPad or Android tablet (old is fine; Fire tablets are not yet supported in version 1) in kiosk mode; a trimmed view keeps even old iPads snappy. Plus a Google account with Google Calendar, Wi-Fi and about 45 minutes for setup. Nothing else — no new device, no subscription."],
+    ["Do I need to be able to code?", "No. You copy a ready-made template into your Google account and follow the guide. To be honest about it: it is a few clicks in Google screens you would otherwise never open. If you would rather not, you can add the done-for-you setup."],
+    ["Does Kitchen Wall read my emails?", "No — and that has a consequence you should know about: in version 1 the to-do list does not fill itself. Events come from your Google Calendar, to-dos you enter manually (typed or pasted). Automatic email scanning that pulls tasks from your emails into the list is a planned upgrade, not part of version 1 — and we are not selling it in advance."],
+    ["What does version 1 include — and what does it not?", "Included: the five areas — Family with the next 7 days of events from your Google calendars (multiple calendars supported) and to-dos with an owner that you enter manually; Weather for today and tomorrow, hourly (Open-Meteo, configurable place, no week forecast); School with timetables per child; Kids with chores that earn screen-time minutes and/or pocket money, a balance per child, redeem/pay out; Food with a 7-day meal plan (lunch & dinner, ideas from your history) and a separate shopping list with suggestions from your shopping history (not generated from the meal plan). Access via secret link, trimmed view for old iPads. Not included, but planned on the roadmap: school-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions. Also not included: reading emails or automatic email scanning for the to-do list."],
+    ["Where does our family data live?", "In your own Google account. Kitchen Wall is a template that runs at your end — we run no server holding your events and we never see them."],
+    ["When can I buy it?", "This test phase decides. If enough families join the waitlist in the next few weeks, we build the first version and notify everyone who signed up. If not, there will be an honest “we are not building it” instead of a half-finished product. You pay nothing now."],
+    ["What if Google changes something?", "12 months of updates are included. After that, your installed version keeps running as long as Google does not switch off the underlying basics — nobody can honestly guarantee forever at a one-time price, and we do not want to sell you a subscription."]
+  ],
+  wlTitle: "Join the waitlist",
+  wlText: "Sign up if you would buy Kitchen Wall for €39 (later €49, one-time, no subscription). It is non-binding and costs nothing — it is exactly the signal that decides whether we build it.",
+  wlLabel: "Your email address",
+  wlButton: "Sign up by email",
+  wlNote: "The button opens your email app with a ready-made message to",
+  wlPlaceholder: "name@example.com",
+  footText: "Kitchen Wall — a family project in development, not a finished product yet.",
+  impressum: "Imprint",
+  privacy: "Privacy",
+  imprintHtml: "<h3>Imprint (draft)</h3><p>Information pursuant to § 5 DDG (German Digital Services Act)</p><p>Valentina Contini<br>[insert street and house number]<br>70806 Kornwestheim<br>Germany</p><p>Contact: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsible for the content of this page: Valentina Contini, address as above.</p><p>Kitchen Wall is in a test phase. Nothing is sold on this page yet; no contracts can be concluded and no payments made. Prices shown are planned prices for a possible first version.</p><p>VAT identification number: [insert if available, otherwise delete this line]</p><p>Consumer dispute resolution: [decide before launch and state here whether or not we participate in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG).]</p><p class='legal-note'>To complete before public promotion: full postal address (no P.O. box), VAT ID if applicable, and the dispute-resolution statement. This draft is not legal advice and should be legally reviewed before launch. The German version prevails in case of discrepancies.</p>",
+  privacyHtml: "<h3>Privacy policy (draft)</h3><h4>1. Controller</h4><p>Valentina Contini, [insert street and house number], 70806 Kornwestheim, Germany. Email: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Waitlist by email</h4><p>The waitlist button opens your own email app with a ready-made message to us. This page itself stores no entries. If you send the email, we process your email address and the content of your message to put you on the waitlist and inform you about a possible Kitchen Wall launch. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with effect for the future — a short email is enough. We delete your data once the test phase is decided and the purpose no longer applies, and in any case after withdrawal, unless statutory retention duties require otherwise. We do not pass data to third parties for advertising.</p><h4>3. Visiting this page / server logs</h4><p>When you visit this page, the hosting provider may process technically necessary access data (e.g. IP address, date and time, page accessed, browser type) in server log files to provide the page securely and reliably (Art. 6(1)(f) GDPR). [Insert hosting provider, location and log retention period before launch.]</p><h4>4. Fonts (Google Fonts)</h4><p>This page loads fonts from Google servers, which transmits your IP address to Google (Art. 6(1)(f) GDPR — consistent, readable presentation). [Before launch, consider self-hosting the fonts; that would remove this transmission and this section.]</p><h4>5. No cookies, no tracking</h4><p>This page sets no cookies and uses no analytics, tracking or advertising services.</p><h4>6. Your rights</h4><p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). Contact the email address above. You may also complain to a data protection supervisory authority, e.g. the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI).</p><h4>7. Changes</h4><p>We update this policy if the page or the legal situation changes. The version published here applies.</p><p class='legal-note'>Draft: before public promotion, insert address, hosting provider and retention periods and have it legally reviewed. Not legal advice. The German version prevails in case of discrepancies.</p>",
+  mailSubject: "Kitchen Wall waitlist",
+  mailBody: "Hello,\n\nplease put me on the Kitchen Wall waitlist. I would buy the kit for €39 (launch price, one-time, no subscription) when it comes out.\n\nMy email: {email}\n\nThank you!",
+  dash: {
+    day: "Tuesday, 12 May",
+    weather: "7° · Rain from 3 pm",
+    tabs: {family:"Family", weather:"Weather", school:"School", kids:"Kids", food:"Food"},
+    who: {mum:"Mum", dad:"Dad", kid:"Kid", any:"Either"},
+    todoHead: "To-dos today",
+    panels: {
+      family: {title:"Today & tomorrow", rows:[
+        ["07:45","School run — do not forget the gym bag","kid"],
+        ["16:30","Football training, sports ground","kid"],
+        ["19:00","Parents’ evening, class 3b","mum"],
+        ["tomorrow","Dentist check-up 08:20","dad"]
+      ], todos:[
+        ["Buy a gift for Grandma’s birthday","any"],
+        ["Send off swimming course sign-up","dad"],
+        ["Prepare lunch boxes for tomorrow","mum"]
+      ]},
+      weather: {title:"Weather today & tomorrow (hourly)", rows:[
+        ["today 07","7°, cloudy","any"],
+        ["today 12","9°, dry","any"],
+        ["today 15","8°, rain starting","any"],
+        ["today 18","6°, rain","any"],
+        ["tomorrow 08","10°, sunny","any"],
+        ["tomorrow 14","13°, sun","any"]
+      ]},
+      school: {title:"School timetables", rows:[
+        ["today","Mia: maths, German, PE — gym bag!","kid"],
+        ["today","Leo: science, art, music","kid"],
+        ["tomorrow","Mia: English, maths, swimming","kid"],
+        ["tomorrow","Leo: German, maths, PE","kid"]
+      ]},
+      kids: {title:"Chores & balances", todoHead:"Balances — redeem or pay out", rows:[
+        ["Mia","Tidy room — +15 min. screen time","kid"],
+        ["Leo","Set the table — +50 cents pocket money","kid"],
+        ["Mia","Take out rubbish — +10 min. / +20 cents","kid"],
+        ["Leo","Clean shoes — +10 min. screen time","kid"]
+      ], todos:[
+        ["Mia: 45 min. screen time · €2.50","kid"],
+        ["Leo: 20 min. screen time · €1.00","kid"]
+      ]},
+      food: {title:"Meal plan (lunch & dinner)", todoHead:"Shopping list — separate, suggestions from your history", rows:[
+        ["today lunch","Pasta with tomato sauce","mum"],
+        ["today dinner","Salad & bread","any"],
+        ["tomorrow lunch","Rice, vegetables, chicken","dad"],
+        ["tomorrow dinner","Soup (idea from your history)","any"]
+      ], todos:[
+        ["Tomatoes, mozzarella, basil — bought often","any"]
+      ]}
+    }
+  }
+},
+fr: {
+  title: "Kitchen Wall — Calendrier familial dans le navigateur : PC, téléphone et tablette",
+  badge: "En développement · Phase de test — pas encore en vente",
+  h1: "Le calendrier familial sur le mur de la cuisine. <span class='serif'>Sans nouvel appareil. Sans abonnement.</span>",
+  heroSub: "Kitchen Wall est une application web : elle s’ouvre dans le navigateur sur PC, téléphone, tablette et tout ce qui a un navigateur — via un lien secret, sans installation. Au mur, elle transforme une tablette que vous avez déjà en centre de la famille : les rendez-vous des 7 prochains jours, les tâches avec un responsable, la météo, l’école, les tâches des enfants avec récompenses et les repas — le tout depuis votre propre compte Google.",
+  priceNote: "paiement unique · sans abonnement",
+  cta: "Rejoindre la liste d’attente",
+  ctaShort: "Liste d’attente",
+  ctaHow: "Comment ça marche",
+  heroNote: "Aucun paiement ni achat pour le moment : nous recueillons d’abord l’intérêt. Si assez de familles participent, nous construisons la première version — sinon, nous le dirons honnêtement.",
+  chip1: "PC, téléphone et tablette — dans le navigateur, sans installation",
+  chip2: "Votre propre compte Google",
+  chip3: "Environ 45 min. d’installation",
+  caption: "Aperçu avec des données inventées — à peu près l’aspect visé ; les vraies captures suivront.",
+  howTitle: "Comment ça marche",
+  howSub: "Aucun nouvel appareil à acheter, aucun abonnement à signer, aucun mot de passe de plus à retenir, rien à installer. Il vous faut juste un navigateur — sur PC, téléphone ou tablette —, un compte Google et un peu moins d’une heure. Le mode kiosque est pour la tablette au mur.",
+  step1T: "Ouvrez le lien partout — kiosque au mur",
+  step1: "Kitchen Wall tourne dans le navigateur : le même lien secret ouvre l’application sur PC, téléphone, tablette et tout ce qui a un navigateur — sans installation. Pour le mur, un vieil iPad ou une tablette Android suffit (une vue allégée garde même les vieux iPad fluides) ; notre guide explique comment faire tourner cette tablette murale en mode kiosque, affichant en permanence la vue d’ensemble — dans la cuisine, le couloir, où vous voulez.",
+  step2T: "Installation dans votre compte Google",
+  step2: "Vous copiez le modèle Kitchen Wall dans votre propre compte Google, choisissez vos calendriers et réglez noms et couleurs. Expliqué étape par étape, sans programmer.",
+  step3T: "Sous les yeux chaque matin",
+  step3: "Au petit-déjeuner, tout le monde voit : qui doit être où et quand, qui s’occupe de quoi, quel temps il fera, ce qu’on mange. Fini le « tu y avais pensé ? ».",
+  featTitle: "Ce que montre Kitchen Wall",
+  features: [
+    ["Famille : 7 jours d’un coup d’œil", "Tous les rendez-vous de la famille depuis vos calendriers Google — plusieurs calendriers pris en charge — une couleur par personne : aujourd’hui en grand, les 7 prochains jours derrière."],
+    ["Des tâches avec un responsable", "Chaque tâche porte un nom : Maman, Papa ou « Qui peut ». Important : dans la version 1, vous saisissez les tâches manuellement (en les tapant ou en les collant) — elles ne se remplissent pas toutes seules. L’analyse automatique des e-mails qui remplit la liste des tâches est une évolution prévue et ne fait pas partie de la version 1."],
+    ["Météo : aujourd’hui et demain, heure par heure", "Prévisions horaires pour aujourd’hui et demain (06 h–20 h, données Open-Meteo) pour le lieu que vous réglez. Pas de prévisions sur la semaine — mais exactement les heures qui comptent pour l’école et l’après-midi."],
+    ["École : emplois du temps par enfant", "L’emploi du temps scolaire de chaque enfant dans une vue dédiée — ce qui se passe aujourd’hui et cette semaine à l’école, sans papiers volants."],
+    ["Enfants : tâches et récompenses", "Les enfants accomplissent des tâches et gagnent des minutes de temps d’écran et/ou de l’argent de poche. Chaque enfant a son propre solde sur le mur — échanger du temps d’écran ou se faire payer l’argent de poche, en toute transparence."],
+    ["Repas : menu de 7 jours, midi et soir", "Menu pour sept jours avec déjeuner et dîner, plus des idées issues de votre historique de repas. La liste de courses est séparée (elle n’est pas générée automatiquement à partir du menu) et propose des articles de votre historique d’achats, triés par fréquence."],
+    ["Dans le navigateur partout : PC, téléphone et tablette", "Application web sans installation : le lien secret ouvre Kitchen Wall sur PC, téléphone, tablette et tout ce qui a un navigateur. Le mode kiosque est spécifiquement pour une tablette au mur. Accès par un lien secret ; une vue allégée garde même les vieux iPad fluides. Kitchen Wall tourne dans votre compte Google — aucune base de données centrale chez nous, aucun nouveau compte, aucun mot de passe chez un fournisseur de plus."],
+    ["Prévu après la version 1 (roadmap)", "Compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions — prévu, pas dans la version 1."],
+    ["Mises à jour incluses", "12 mois de mises à jour sont inclus dans le prix, au cas où Google changerait quelque chose. Ensuite, votre version continue simplement de fonctionner."]
+  ],
+  cmpTitle: "Pourquoi ne pas simplement acheter un appareil tout prêt ?",
+  cmpSub: "Vous pouvez — ils existent, ils sont juste chers, souvent avec abonnement, et les plus connus ne sont même pas vendus ici.",
+  products: [
+    {name:"Kitchen Wall", price:"39 €", sub:"Prix de lancement, puis 49 € · paiement unique", tag:"Ce projet", items:["Sans abonnement, sans frais mensuels","S’ouvre dans le navigateur : PC, téléphone et tablette (kiosque pour la tablette murale)","Les données restent dans votre compte Google","Allemand, italien, anglais, français"]},
+    {name:"Zenframe", price:"229–329 €", sub:"Appareil avec écran · 1 an d’abonnement inclus", items:["Ensuite 8,99 € par mois","Écran dédié, rien n’est réutilisé","Application en allemand, vacances par Land allemand"]},
+    {name:"Dæly", price:"299 €", sub:"Appareil avec écran de 15,6 pouces", items:["Sans abonnement (selon le comparatif du fabricant)","Écran dédié, rien n’est réutilisé","D’Autriche, pour la région DACH"]},
+    {name:"Skylight", price:"dès 149,99 $", sub:"Appareil · abonnement Plus 79 $ par an", items:["Non vendu en Allemagne ni en Italie","Beaucoup de fonctions seulement avec l’abonnement","Compte et données chez le fournisseur aux États-Unis"]}
+  ],
+  cmpFoot: "Prix des concurrents : décembre 2026, données des fabricants ou de leurs pages comparatives, sans garantie. Kitchen Wall est encore en développement — la comparaison montre à quoi nous nous mesurons, pas un produit fini.",
+  priceTitle: "Un prix, une seule fois",
+  plan: [
+    "Modèle Kitchen Wall pour votre compte Google (les cinq rubriques)",
+    "Famille (7 jours, plusieurs calendriers), météo heure par heure aujourd’hui et demain, emplois du temps par enfant",
+    "Tâches des enfants avec récompenses : temps d’écran et/ou argent de poche, solde par enfant",
+    "Menu de 7 jours (midi et soir) et liste de courses séparée avec propositions issues de votre historique",
+    "Guide d’installation étape par étape, mode kiosque pour la tablette murale, lien secret (s’ouvre sur PC, téléphone et tablette) et vue pour vieux iPad inclus",
+    "Noms, couleurs et calendriers librement réglables · 12 mois de mises à jour inclus",
+    "Tâches manuelles dans la version 1 (taper/coller) — aucune analyse d’e-mails",
+    "Sans abonnement — ensuite, votre version continue simplement de fonctionner"
+  ],
+  setupT: "Vous préférez qu’on s’en occupe ?",
+  setupText: "Installation facultative en visio (environ 45 minutes) : nous faisons l’installation ensemble jusqu’à ce que tout fonctionne sur votre mur. Seulement quelques créneaux par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
+  skinsBadge: "Prévu · Phase de test",
+  skinsTitle: "Designs (« skins ») — prévus",
+  skinsText: "Le design de base est inclus dans le prix (39 € au lancement, puis 49 €). En plus de celui-ci, au moins cinq designs supplémentaires sont prévus en option — purement visuels, avec exactement les mêmes fonctions. Tout en paiement unique, sans abonnement. Cette phase de test décidera si des skins sortiront, et lesquels.",
+  skins: [
+    ["Skin à l’unité", "9 €", "au moins cinq prévues, par ex. scandinave apaisé, éditorial, mode nuit ou éditions saisonnières (Noël, rentrée)"],
+    ["Toutes les skins en pack", "29 €", "les au moins cinq skins prévues ensemble plutôt qu’à l’unité"],
+    ["Base + toutes les skins", "69 €", "Kitchen Wall avec le design de base plus toutes les skins"]
+  ],
+  faqTitle: "Des réponses honnêtes",
+  faq: [
+    ["De quoi ai-je besoin exactement ? Et où ça tourne ?", "Juste d’un navigateur : Kitchen Wall est une application web et s’ouvre via un lien secret sur PC, téléphone, tablette et tout ce qui a un navigateur — sans installation. Pour le mur, nous recommandons un iPad ou une tablette Android (ancienne, c’est très bien ; les tablettes Fire ne sont pas encore prises en charge dans la version 1) en mode kiosque ; une vue allégée garde même les vieux iPad fluides. Plus un compte Google avec Google Agenda, le Wi-Fi et environ 45 minutes pour l’installation. Rien d’autre — aucun nouvel appareil, aucun abonnement."],
+    ["Faut-il savoir programmer ?", "Non. Vous copiez un modèle prêt à l’emploi dans votre compte Google et suivez le guide. Pour être honnête : ce sont quelques clics dans des écrans Google qu’on n’ouvre sinon jamais. Ceux qui préfèrent éviter peuvent ajouter l’installation assistée."],
+    ["Kitchen Wall lit-il mes e-mails ?", "Non — et cela a une conséquence que vous devez connaître : dans la version 1, la liste des tâches ne se remplit pas toute seule. Les rendez-vous viennent de votre Google Agenda, les tâches, vous les saisissez manuellement (en les tapant ou en les collant). L’analyse automatique des e-mails qui reprend les tâches de vos e-mails dans la liste est une évolution prévue, elle ne fait pas partie de la version 1 — et nous ne la vendons pas à l’avance."],
+    ["Que comprend la version 1 — et que ne comprend-elle pas ?", "Compris : les cinq rubriques — Famille avec les rendez-vous des 7 prochains jours depuis vos calendriers Google (plusieurs calendriers possibles) et des tâches avec un responsable à saisir manuellement ; Météo d’aujourd’hui et de demain, heure par heure (Open-Meteo, lieu réglable, pas de prévisions sur la semaine) ; École avec les emplois du temps par enfant ; Enfants avec des tâches qui font gagner des minutes de temps d’écran et/ou de l’argent de poche, un solde par enfant, échange/paiement ; Repas avec un menu de 7 jours (midi et soir, idées issues de votre historique) et une liste de courses séparée avec des propositions issues de votre historique d’achats (non générée à partir du menu). Accès par lien secret, vue allégée pour vieux iPad. Non compris, mais prévu dans la roadmap : compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions. Non compris non plus : la lecture des e-mails ou leur analyse automatique pour la liste des tâches."],
+    ["Où se trouvent les données de notre famille ?", "Dans votre propre compte Google. Kitchen Wall est un modèle qui tourne chez vous — nous n’exploitons aucun serveur contenant vos rendez-vous et nous ne les voyons jamais."],
+    ["Quand pourrai-je l’acheter ?", "Cette phase de test en décidera. Si assez de familles rejoignent la liste d’attente dans les prochaines semaines, nous construisons la première version et prévenons tous les inscrits. Sinon, il y aura un honnête « nous ne le construisons pas » plutôt qu’un produit à moitié fini. Vous ne payez rien maintenant."],
+    ["Et si Google change quelque chose ?", "12 mois de mises à jour sont inclus. Ensuite, votre version installée continue de fonctionner tant que Google ne coupe pas les bases techniques — personne ne peut honnêtement garantir l’éternité pour un paiement unique, et nous ne voulons pas vous vendre d’abonnement."]
+  ],
+  wlTitle: "Liste d’attente",
+  wlText: "Inscrivez-vous si vous achèteriez Kitchen Wall pour 39 € (plus tard 49 €, paiement unique, sans abonnement). C’est sans engagement et gratuit — c’est exactement le signal qui décidera si nous le construisons.",
+  wlLabel: "Votre adresse e-mail",
+  wlButton: "S’inscrire par e-mail",
+  wlNote: "Le bouton ouvre votre messagerie avec un message prêt à envoyer à",
+  wlPlaceholder: "nom@exemple.fr",
+  footText: "Kitchen Wall — un projet familial en développement, pas encore un produit fini.",
+  impressum: "Mentions légales",
+  privacy: "Confidentialité",
+  imprintHtml: "<h3>Mentions légales (projet)</h3><p>Informations conformément au § 5 DDG (loi allemande sur les services numériques)</p><p>Valentina Contini<br>[insérer rue et numéro]<br>70806 Kornwestheim<br>Allemagne</p><p>Contact : <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsable du contenu de cette page : Valentina Contini, adresse ci-dessus.</p><p>Kitchen Wall est en phase de test. Rien n’est encore vendu sur cette page ; aucun contrat ne peut être conclu ni paiement effectué. Les prix indiqués sont des prix envisagés pour une éventuelle première version.</p><p>Numéro d’identification TVA : [insérer si disponible, sinon supprimer cette ligne]</p><p>Règlement des litiges de consommation : [à décider avant le lancement et indiquer ici si nous participons ou non à une procédure devant un organisme de médiation de la consommation (§ 36 VSBG).]</p><p class='legal-note'>À compléter avant toute promotion publique : adresse postale complète (pas de boîte postale), numéro de TVA le cas échéant et mention sur le règlement des litiges. Ce projet ne constitue pas un conseil juridique et devrait être vérifié avant le lancement. En cas de divergence, la version allemande prévaut.</p>",
+  privacyHtml: "<h3>Politique de confidentialité (projet)</h3><h4>1. Responsable du traitement</h4><p>Valentina Contini, [insérer rue et numéro], 70806 Kornwestheim, Allemagne. E-mail : <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Liste d’attente par e-mail</h4><p>Le bouton de liste d’attente ouvre votre propre messagerie avec un message prêt à nous envoyer. Cette page ne stocke elle-même aucune saisie. Si vous envoyez l’e-mail, nous traitons votre adresse e-mail et le contenu de votre message pour vous inscrire sur la liste d’attente et vous informer d’un éventuel lancement de Kitchen Wall. La base légale est votre consentement (art. 6, par. 1, point a RGPD), révocable à tout moment pour l’avenir — un court e-mail suffit. Nous supprimons vos données dès que la phase de test est tranchée et que la finalité disparaît, et en tout cas après révocation, sauf obligations légales de conservation. Aucune transmission à des tiers à des fins publicitaires.</p><h4>3. Visite de cette page / journaux du serveur</h4><p>Lors de la visite de cette page, l’hébergeur peut traiter des données d’accès techniquement nécessaires (par ex. adresse IP, date et heure, page consultée, type de navigateur) dans des journaux de serveur afin de fournir la page de manière sûre et stable (art. 6, par. 1, point f RGPD). [Insérer l’hébergeur, son siège et la durée de conservation des journaux avant le lancement.]</p><h4>4. Polices (Google Fonts)</h4><p>Cette page charge des polices depuis les serveurs de Google, ce qui transmet votre adresse IP à Google (art. 6, par. 1, point f RGPD — présentation uniforme et lisible). [Avant le lancement, envisager d’héberger les polices localement ; cela supprimerait cette transmission et cette section.]</p><h4>5. Aucun cookie, aucun suivi</h4><p>Cette page ne dépose aucun cookie et n’utilise aucun service d’analyse, de suivi ou de publicité.</p><h4>6. Vos droits</h4><p>Vous disposez d’un droit d’accès (art. 15 RGPD), de rectification (art. 16), d’effacement (art. 17), de limitation du traitement (art. 18), de portabilité des données (art. 20) et d’opposition (art. 21). Écrivez à l’adresse e-mail ci-dessus. Vous pouvez aussi déposer une réclamation auprès d’une autorité de contrôle de la protection des données, par ex. le commissaire du Land de Bade-Wurtemberg (LfDI).</p><h4>7. Modifications</h4><p>Nous mettons à jour cette politique si la page ou la situation juridique évolue. La version publiée ici s’applique.</p><p class='legal-note'>Projet : avant toute promotion publique, insérer l’adresse, l’hébergeur et les durées de conservation et faire vérifier juridiquement. Ne constitue pas un conseil juridique. En cas de divergence, la version allemande prévaut.</p>",
+  mailSubject: "Kitchen Wall liste d’attente",
+  mailBody: "Bonjour,\n\nmerci de m’ajouter à la liste d’attente de Kitchen Wall. J’achèterais le kit pour 39 € (prix de lancement, paiement unique, sans abonnement) à sa sortie.\n\nMon e-mail : {email}\n\nMerci !",
+  dash: {
+    day: "Mardi 12 mai",
+    weather: "7° · Pluie dès 15 h",
+    tabs: {family:"Famille", weather:"Météo", school:"École", kids:"Enfants", food:"Repas"},
+    who: {mum:"Maman", dad:"Papa", kid:"Enfant", any:"Qui peut"},
+    todoHead: "À faire aujourd’hui",
+    panels: {
+      family: {title:"Aujourd’hui et demain", rows:[
+        ["07:45","École — ne pas oublier le sac de sport","kid"],
+        ["16:30","Entraînement de foot, terrain de sport","kid"],
+        ["19:00","Réunion de parents, classe 3b","mum"],
+        ["demain","Contrôle chez le dentiste 08:20","dad"]
+      ], todos:[
+        ["Acheter un cadeau pour l’anniversaire de mamie","any"],
+        ["Envoyer l’inscription au cours de natation","dad"],
+        ["Préparer les boîtes repas pour demain","mum"]
+      ]},
+      weather: {title:"Météo aujourd’hui et demain (heure par heure)", rows:[
+        ["auj. 07","7°, nuageux","any"],
+        ["auj. 12","9°, sec","any"],
+        ["auj. 15","8°, la pluie commence","any"],
+        ["auj. 18","6°, pluie","any"],
+        ["demain 08","10°, soleil","any"],
+        ["demain 14","13°, soleil","any"]
+      ]},
+      school: {title:"Emplois du temps", rows:[
+        ["auj.","Mia : maths, allemand, sport — sac de sport !","kid"],
+        ["auj.","Leo : sciences, arts, musique","kid"],
+        ["demain","Mia : anglais, maths, natation","kid"],
+        ["demain","Leo : allemand, maths, sport","kid"]
+      ]},
+      kids: {title:"Tâches et soldes", todoHead:"Soldes — échanger ou se faire payer", rows:[
+        ["Mia","Ranger sa chambre — +15 min. de temps d’écran","kid"],
+        ["Leo","Mettre la table — +50 centimes d’argent de poche","kid"],
+        ["Mia","Sortir la poubelle — +10 min. / +20 centimes","kid"],
+        ["Leo","Nettoyer les chaussures — +10 min. de temps d’écran","kid"]
+      ], todos:[
+        ["Mia : 45 min. de temps d’écran · 2,50 €","kid"],
+        ["Leo : 20 min. de temps d’écran · 1,00 €","kid"]
+      ]},
+      food: {title:"Menu (midi et soir)", todoHead:"Liste de courses — séparée, propositions de votre historique", rows:[
+        ["auj. midi","Pâtes sauce tomate","mum"],
+        ["auj. soir","Salade et pain","any"],
+        ["demain midi","Riz, légumes, poulet","dad"],
+        ["demain soir","Soupe (idée de votre historique)","any"]
+      ], todos:[
+        ["Tomates, mozzarella, basilic — souvent achetés","any"]
+      ]}
+    }
+  }
+}
+};
+
+var lang = "de";
+var activeTab = "family";
+var TAB_ORDER = ["family","weather","school","kids","food"];
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function rowsHtml(d, rows){
+  return rows.map(function(r){
+    return "<div class='row'><span class='time'>"+esc(r[0])+"</span><span class='what'>"+esc(r[1])+"</span><span class='who "+r[2]+"'>"+esc(d.who[r[2]])+"</span></div>";
+  }).join("");
+}
+function renderDash(){
+  var d = I18N[lang].dash;
+  document.getElementById("dashDay").textContent = d.day;
+  document.getElementById("dashWeather").textContent = d.weather;
+  document.getElementById("dashTabs").innerHTML = TAB_ORDER.map(function(t){
+    return "<button type='button' role='tab' data-tab='"+t+"' aria-selected='"+(t===activeTab)+"'>"+esc(d.tabs[t])+"</button>";
+  }).join("");
+  var p = d.panels[activeTab];
+  var html = "<h3>"+esc(p.title)+"</h3>" + rowsHtml(d, p.rows);
+  if (p.todos){
+    html += "<div class='todo-head'>"+esc(p.todoHead || d.todoHead)+"</div>" + p.todos.map(function(r){
+      return "<div class='row'><span class='what'>"+esc(r[0])+"</span><span class='who "+r[1]+"'>"+esc(d.who[r[1]])+"</span></div>";
+    }).join("");
+  }
+  document.getElementById("dashBody").innerHTML = html;
+  var btns = document.querySelectorAll("#dashTabs button");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){ activeTab = this.getAttribute("data-tab"); renderDash(); });
+  }
+}
+function mailto(email){
+  var t = I18N[lang];
+  var body = t.mailBody.replace("{email}", email || "");
+  return "mailto:hello@valentinacontini.eu?subject="+encodeURIComponent(t.mailSubject)+"&body="+encodeURIComponent(body);
+}
+function render(){
+  var t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (t[k] != null) el.textContent = t[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    el.innerHTML = t[el.getAttribute("data-i18n-html")];
+  });
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===lang));
+  });
+  document.getElementById("featList").innerHTML = t.features.map(function(f){
+    return "<li><b>"+esc(f[0])+"</b><span>"+esc(f[1])+"</span></li>";
+  }).join("");
+  document.getElementById("compareGrid").innerHTML = t.products.map(function(p,i){
+    return "<article class='product"+(i===0?" us":"")+"'>"
+      + (p.tag ? "<span class='tag'>"+esc(p.tag)+"</span>" : "")
+      + "<h3>"+esc(p.name)+"</h3><div class='p-price'>"+esc(p.price)+"</div><div class='p-sub'>"+esc(p.sub)+"</div>"
+      + "<ul>"+p.items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></article>";
+  }).join("");
+  document.getElementById("planList").innerHTML = t.plan.map(function(x){
+    return "<li>"+esc(x)+"</li>";
+  }).join("");
+  document.getElementById("skinsList").innerHTML = t.skins.map(function(x){
+    return "<li><b>"+esc(x[0])+"</b><span>"+esc(x[2])+"</span><span class='s-price'>"+esc(x[1])+"</span></li>";
+  }).join("");
+  document.getElementById("faqList").innerHTML = t.faq.map(function(f){
+    return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>";
+  }).join("");
+  document.getElementById("imprintPanel").innerHTML = t.imprintHtml;
+  document.getElementById("privacyPanel").innerHTML = t.privacyHtml;
+  document.getElementById("wlEmail").placeholder = t.wlPlaceholder;
+  document.getElementById("wlDirect").href = mailto("");
+  renderDash();
+}
+document.querySelectorAll(".langs button").forEach(function(b){
+  b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); render(); });
+});
+document.getElementById("wlForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = document.getElementById("wlEmail").value.trim();
+  window.location.href = mailto(email);
+});
+document.querySelectorAll(".legal-link").forEach(function(b){
+  b.addEventListener("click", function(){
+    var panel = document.getElementById(b.getAttribute("data-legal"));
+    var open = panel.classList.contains("show");
+    document.querySelectorAll(".legal-panel").forEach(function(x){ x.classList.remove("show"); });
+    document.querySelectorAll(".legal-link").forEach(function(x){ x.setAttribute("aria-expanded","false"); });
+    if (!open){
+      panel.classList.add("show");
+      b.setAttribute("aria-expanded","true");
+      panel.scrollIntoView({block:"nearest"});
+    }
+  });
+});
+render();
+</script>
+</body>
+</html>
