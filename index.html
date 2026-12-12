@@ -48,7 +48,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} body::after{animation:none} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} body::after,.screen::before{animation:none} }
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:var(--font); font-size:17px; line-height:1.5;
@@ -156,7 +156,7 @@ header{
 .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mum)}
 .hero h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch;hyphens:auto}
 .hero .lede{margin:22px 0 0;font-size:clamp(18px,2.4vw,21px)}
-.hero-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:38px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:34px;align-items:center}
 .price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 6px}
 .price-now{font-size:44px;font-weight:700;letter-spacing:-.02em}
 .price-was{font-size:22px;color:var(--muted);text-decoration:line-through}
@@ -170,99 +170,172 @@ header{
   box-shadow:inset 0 1px 0 var(--glass-edge);
 }
 
-/* hero mock: the real app, Family view, invented data */
+/* hero mock: the real app at its own proportions. Every size is in em off
+   the screen's font-size, mirroring the app's stylesheet: bold day 2.3em,
+   light clock 3.4em, glass panels with 2em radius that stretch full height,
+   slim tab rail on the left with the selected tab as a light accent pill. */
 .tablet{
-  background:#0E1626;border-radius:34px;padding:12px;
+  background:#0B1120;border-radius:38px;padding:10px;
   box-shadow:0 24px 60px -18px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.25);
+  container-type:inline-size;
 }
 .screen{
-  position:relative;overflow:hidden;border-radius:24px;isolation:isolate;
+  position:relative;overflow:hidden;border-radius:29px;isolation:isolate;
   background:linear-gradient(160deg,var(--base1),var(--base2));
-  padding:16px 16px 16px 12px;
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;
-  font-size:14px;line-height:1.35;
+  font-size:15px;font-size:clamp(10px,2.05cqw,16.5px);
+  line-height:1.3;
+  padding:1.15em 1.25em 1.25em 1em;
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  column-gap:.9em;row-gap:.9em;
+  min-height:30em;
 }
 .screen::before{
-  content:"";position:absolute;inset:-14%;z-index:-1;
+  content:"";position:absolute;inset:-12%;z-index:-1;
   background:
-    radial-gradient(42% 38% at 12% 8%,var(--orb1),transparent 70%),
-    radial-gradient(38% 36% at 90% 14%,var(--orb2),transparent 70%),
-    radial-gradient(44% 40% at 86% 94%,var(--orb3),transparent 70%),
-    radial-gradient(40% 38% at 6% 90%,var(--orb4),transparent 70%),
-    radial-gradient(30% 32% at 52% 44%,var(--orb2),transparent 72%);
+    radial-gradient(38% 34% at 14% 12%,var(--orb1),transparent 70%),
+    radial-gradient(34% 32% at 88% 16%,var(--orb2),transparent 70%),
+    radial-gradient(40% 36% at 84% 92%,var(--orb3),transparent 70%),
+    radial-gradient(36% 34% at 8% 88%,var(--orb4),transparent 70%),
+    radial-gradient(26% 30% at 46% 38%,var(--orb2),transparent 72%),
+    radial-gradient(30% 28% at 62% 72%,var(--orb1),transparent 72%),
+    radial-gradient(24% 26% at 30% 78%,var(--orb3),transparent 72%);
+  animation:drift 120s ease-in-out infinite alternate;
 }
 .mock-tabs{
-  align-self:center;display:flex;flex-direction:column;gap:3px;padding:5px;
-  border-radius:24px;background:var(--glass);border:1px solid var(--glass-edge);
+  grid-row:1/3;align-self:center;display:flex;flex-direction:column;gap:.25em;padding:.3em;
+  border-radius:1.6em;background:var(--glass);border:1px solid var(--glass-edge);
   box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--glass-shadow);
   -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
 }
 .mock-tabs button{
   appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;
-  font:inherit;font-size:11px;font-weight:700;text-align:center;line-height:1.2;
-  padding:8px 7px;min-width:58px;border-radius:19px;min-height:0;
+  font:inherit;font-size:.72em;font-weight:700;text-align:center;line-height:1.2;
+  padding:.7em .55em;min-width:4.6em;min-height:0;border-radius:1.3em;
 }
-.mock-tabs button svg{width:21px;height:21px;display:block;margin:0 auto 2px}
+.mock-tabs button svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
 .mock-tabs button span{display:block}
 .mock-tabs button[aria-selected="true"]{
   background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
   color:var(--accent-ink);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
 }
-.mock-main{min-width:0;display:flex;flex-direction:column;gap:12px}
-.mock-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:2px 4px 0}
-.mock-date{font-weight:700;font-size:25px;line-height:1.02;letter-spacing:-.025em}
-.mock-date small{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
-.mock-clock{font-weight:300;font-size:42px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mock-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.mock-top{grid-column:2;display:flex;justify-content:space-between;align-items:flex-end;gap:.5em 1em;padding-inline:.3em}
+.mock-date{font-weight:700;font-size:2.3em;line-height:1.02;letter-spacing:-.025em}
+.mock-date small{display:block;margin-top:.2em;font-size:.45em;font-weight:600;color:var(--muted);letter-spacing:0}
+.mock-clock{font-weight:300;font-size:3.4em;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mock-cols{grid-column:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9em;min-height:0}
+.mock-cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mock-cols.single{grid-template-columns:minmax(0,1fr)}
 .mock-panel{
   background:linear-gradient(135deg,var(--glass-shine),rgba(255,255,255,0) 38%),var(--glass);
   -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
-  border:1px solid var(--glass-edge);border-radius:24px;
-  box-shadow:0 14px 44px var(--glass-shadow),inset 0 1.5px 0 var(--glass-edge);
-  padding:14px 16px;min-width:0;
+  border:1px solid var(--glass-edge);border-radius:2em;
+  box-shadow:0 14px 44px var(--glass-shadow),inset 0 1.5px 0 var(--glass-edge),inset 0 -1px 0 rgba(255,255,255,.12);
+  padding:1em 1.1em 1.1em;display:flex;flex-direction:column;gap:.5em;min-width:0;
 }
-.mock-panel h3{font-size:17px;margin-bottom:8px}
-.mock-panel .meta{color:var(--muted);font-size:12px}
-.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.mday{padding:8px 0;border-top:1px solid var(--line)}
-.mday .dhead{display:flex;gap:8px;align-items:baseline;margin-bottom:3px}
-.mday:first-of-type{border-top:0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mock-panel,.mock-tabs{background:var(--glass-solid)}
+}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:.8em;flex-wrap:wrap}
+.mock-panel h3{font-size:1.5em;font-weight:700;letter-spacing:-.02em}
+.mock-panel h3.kidname{font-size:1.9em}
+.mock-panel .meta{color:var(--muted);font-size:.8em;font-variant-numeric:tabular-nums}
+.mnote{color:var(--muted);font-size:.85em;margin-top:-.25em}
+/* week: day/date column, blue time column, title + muted location */
+.mday{display:grid;grid-template-columns:5.35em minmax(0,1fr);gap:.2em .7em;padding:.55em 0;border-top:1px solid var(--line)}
+.phead+.mday{border-top:0}
 .mday.today{
-  background:var(--today);border:1px solid var(--glass-edge);border-radius:16px;
+  background:var(--today);border:1px solid var(--glass-edge);border-radius:1.35em;
   box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--accent-glow);
-  margin-inline:-8px;padding:8px;
+  margin-inline:-.55em;padding:.65em .55em;
 }
-.mday .dname{font-weight:700;font-size:13px}
-.mday .dsub{color:var(--muted);font-size:11.5px}
-.mev{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:baseline;padding:2px 0}
-.mev .t{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
-.mev .w{font-weight:600;font-size:13.5px;overflow-wrap:break-word;hyphens:auto}
-.mfree{color:var(--muted);font-size:13.5px}
-.load{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.dname{font-weight:700;display:block;white-space:nowrap}
+.dsub{color:var(--muted);font-size:.8em;display:block;margin-top:.1em}
+.mev{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:.7em;align-items:baseline;padding:.14em 0}
+.mev .t{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mev .w{font-weight:600;overflow-wrap:break-word}
+.mev .loc{display:block;color:var(--muted);font-weight:400;font-size:.8em}
+.mev.past{opacity:.5}
+/* to do: count pills, large circles, owner pill, due line */
+.load{display:flex;gap:.5em;flex-wrap:wrap}
 .pill{
-  display:inline-flex;align-items:center;gap:5px;padding:2px 11px;border-radius:999px;
-  background:var(--c);color:var(--chip-ink);font-weight:700;font-size:12px;
+  display:inline-flex;align-items:center;gap:.4em;padding:.18em .8em;border-radius:999px;
+  background:var(--c);color:var(--chip-ink);font-weight:700;font-size:.85em;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px var(--glass-shadow);
 }
-.mtodo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.mtodo:first-of-type{border-top:0}
+.pill b{font-variant-numeric:tabular-nums}
+.mtodo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7em;align-items:center;min-height:3.4em;padding:.35em 0;border-top:1px solid var(--line)}
+.load+.mtodo,.phead+.mtodo,.mnote+.mtodo,.msub+.mtodo{border-top:0}
 .mcheck{
-  width:23px;height:23px;border-radius:50%;border:2px solid var(--muted);
+  width:2em;height:2em;border-radius:50%;border:2px solid var(--muted);
   background:var(--field);box-shadow:inset 0 1px 2px rgba(0,0,0,.08);
   display:grid;place-items:center;color:transparent;flex:none;
 }
-.mcheck svg{width:13px;height:13px}
-.mtodo.done .mcheck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.mtodo .tt{font-weight:600;font-size:13.5px;overflow-wrap:break-word;hyphens:auto}
+.mcheck svg{width:1.15em;height:1.15em}
+.mtodo.done .mcheck{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 12px var(--accent-glow);
+}
+.mtodo .tt{font-weight:600;overflow-wrap:break-word}
+.mtodo .due{display:block;font-size:.8em;color:var(--muted);font-weight:500;margin-top:.15em}
+.mtodo .due.over{color:var(--warn);font-weight:700}
 .mtodo.done .tt{text-decoration:line-through;color:var(--muted)}
+.mtodo.done .chip{opacity:.55}
 .chip{
-  padding:3px 11px;border-radius:999px;background:var(--c);color:var(--chip-ink);
-  font-weight:700;font-size:12px;white-space:nowrap;
+  display:inline-flex;align-items:center;padding:.32em .9em;min-height:2.2em;border-radius:999px;
+  background:var(--c);color:var(--chip-ink);font-weight:700;font-size:.85em;white-space:nowrap;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px var(--glass-shadow);
 }
-.msub{margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.msub{margin:.7em 0 .1em;font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.madd{margin-top:auto;padding-top:.9em}
+.minput{
+  padding:.8em 1em;border-radius:999px;border:1px solid var(--glass-edge);font-size:.92em;
+  background:var(--field);color:var(--muted);box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mowners{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;margin-top:.65em}
+.msel{padding:.32em .95em;border-radius:999px;border:1.5px solid var(--c);background:var(--field);font-weight:700;font-size:.85em}
+.msel.sel{background:var(--c);color:var(--chip-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px var(--glass-shadow)}
+.mdue{color:var(--muted);font-weight:600;margin-left:.3em}
+.bal{display:flex;gap:.4em;flex-wrap:wrap}
+.bal .pill{font-size:.9em;padding:.22em .75em}
+/* weather: big light temperature, fact pills, hourly row, clothing hint */
+.wxnow{display:flex;align-items:center;gap:1em;margin-top:.2em}
+.wxnow>svg{width:5.4em;height:5.4em;flex:none;color:var(--accent)}
+.wxtemp{font-size:4.2em;font-weight:300;line-height:1;letter-spacing:-.03em}
+.wxdesc{font-size:1.25em;font-weight:600;margin-top:.15em}
+.wxsub{color:var(--muted)}
+.wxfacts{display:flex;flex-wrap:wrap;gap:.5em;margin:.9em 0 .2em}
+.wxfacts .fact{
+  padding:.3em .9em;border-radius:999px;background:var(--glass-strong);
+  border:1px solid var(--glass-edge);font-weight:600;font-size:.95em;
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.wxhours{display:flex;border-top:1px solid var(--line);padding-top:.8em;margin-top:.4em}
+.wxhour{flex:1 1 0;min-width:0;text-align:center}
+.wxhour .hl{display:block;color:var(--muted);font-size:.85em;white-space:nowrap}
+.wxhour svg{width:2.2em;height:2.2em;display:block;margin:.25em auto;color:var(--accent)}
+.wxhour b{display:block;font-size:1.15em;font-variant-numeric:tabular-nums}
+.wxhour .rain{display:block;color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}
+.wxhour .rain.wet{color:var(--accent);font-weight:700}
+.wearhead{font-size:1.7em;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:.1em 0 .4em}
+.wear{list-style:none;margin:0;padding:0}
+.wear li{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-top:1px solid var(--line);font-size:1.3em;font-weight:600}
+.wear li:first-child{border-top:0}
+.wear svg{width:1.9em;height:1.9em;flex:none;color:var(--accent)}
+/* plain label rows (school, meals) */
+.mrow{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.2em .9em;padding:.7em 0;border-top:1px solid var(--line);align-items:baseline}
+.phead+.mrow,.mnote+.mrow{border-top:0}
+.mrow .rl{font-weight:700;color:var(--muted)}
+.mrow .rt{font-weight:600;overflow-wrap:break-word}
 .caption{color:var(--muted);font-size:14px;margin-top:16px;text-align:center}
+@container (max-width:620px){
+  .screen{min-height:0;grid-template-rows:auto auto}
+  .mock-cols,.mock-cols.even{grid-template-columns:minmax(0,1fr)}
+  .mday{grid-template-columns:5em minmax(0,1fr)}
+  .mrow{grid-template-columns:4.6em minmax(0,1fr)}
+}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
@@ -450,6 +523,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:40px}
+  .tablet{max-width:780px;margin-inline:auto}
   .steps{grid-template-columns:1fr}
   .compare{grid-template-columns:1fr 1fr}
   .pricing{grid-template-columns:1fr}
@@ -463,14 +537,6 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
   .bar .btn{display:none}
   .feat{padding:4px 22px}
   .plan,.setup,.skins{padding:26px 22px}
-  .screen{padding:12px 12px 12px 8px;gap:8px}
-  .mock-tabs button{min-width:50px;padding:7px 4px;font-size:10px}
-  .mock-tabs button svg{width:18px;height:18px}
-  .mock-date{font-size:20px}
-  .mock-clock{font-size:32px}
-  .mock-cols{grid-template-columns:minmax(0,1fr)}
-  .mday{grid-template-columns:minmax(0,1fr)}
-  .mday .dhead{display:flex;gap:8px;align-items:baseline}
 }
 </style>
 </head>
@@ -814,24 +880,17 @@ de: {
     who: {mum:"Mama", dad:"Papa", kid:"Kind", any:"Wer kann"},
     todoHead: "To-dos heute",
     panels: {
-      family: {title:"Heute & morgen", rows:[
-        ["07:45","Schulweg — Turnbeutel nicht vergessen","kid"],
-        ["16:30","Fußballtraining, Sportplatz","kid"],
-        ["19:00","Elternabend Klasse 3b","mum"],
-        ["morgen","Zahnarztkontrolle 08:20","dad"]
+      family: {days:[
+        {name:"Today",sub:"12. Mai",today:true,events:[["All day","Kuchenverkauf","Schulhof"],["07:45","Schulweg — Turnbeutel nicht vergessen",""],["16:30","Fußballtraining","Sportplatz"],["19:00","Elternabend Klasse 3b","Grundschule"]]},
+        {name:"Tomorrow",sub:"13. Mai",events:[["08:20","Zahnarztkontrolle","Zahnarztpraxis"],["17:00","Klavierstunde","Musikschule"]]},
+        {name:"Thursday",sub:"14. Mai",events:[["All day","Klassenausflug — Brotdose einpacken","Zoo"],["18:30","Buchclub","Bei Freunden"]]}
       ], todos:[
-        ["Geschenk für Omas Geburtstag besorgen","any"],
-        ["Anmeldung Schwimmkurs abschicken","dad"],
-        ["Brotdosen für morgen vorbereiten","mum"]
-      ]},
-      weather: {title:"Wetter heute & morgen (stündlich)", rows:[
-        ["heute 07","7°, bewölkt","any"],
-        ["heute 12","9°, trocken","any"],
-        ["heute 15","8°, Regen beginnt","any"],
-        ["heute 18","6°, Regen","any"],
-        ["morgen 08","10°, sonnig","any"],
-        ["morgen 14","13°, Sonne","any"]
-      ]},
+        ["Anmeldung Schwimmkurs abschicken","dad","Überfällig seit Mo, 11. Mai",1],
+        ["Geschenk für Omas Geburtstag","any","Fällig Mi, 13. Mai"],
+        ["Auto zur Inspektion bringen","mum","Fällig Fr, 15. Mai"],
+        ["Bibliotheksbücher zurückbringen","any","Fällig Do, 14. Mai"]
+      ], done:["Brotdosen für morgen vorbereiten","mum"]},
+      weather: {title:"Wetter heute",meta:"Lindenfeld · Stand 07:35 Uhr",temp:"9°",desc:"Regen ab Nachmittag",sub:"Höchstens 12°, mindestens 7°",facts:["Regen: 60 %","Wind: 14 km/h","Regen ab 15 Uhr"],hours:[["9 Uhr","9°","10 %","cloud"],["11 Uhr","10°","10 %","cloud"],["13 Uhr","11°","30 %","cloud"],["15 Uhr","10°","70 %","rain"],["17 Uhr","9°","80 %","rain"],["19 Uhr","8°","60 %","rain"]],wearTitle:"Was ziehe ich heute an?",wearHead:"Kühl, später Regen.",wear:[["jacket","Regenjacke"],["shoe","Feste Schuhe"],["umbrella","Schirm einpacken"]]},
       school: {title:"Stundenpläne", rows:[
         ["heute","Mia: Mathe, Deutsch, Sport — Turnbeutel!","kid"],
         ["heute","Leo: Sachkunde, Kunst, Musik","kid"],
@@ -986,24 +1045,17 @@ it: {
     who: {mum:"Mamma", dad:"Papà", kid:"Bambino", any:"Chi può"},
     todoHead: "Da fare oggi",
     panels: {
-      family: {title:"Oggi e domani", rows:[
-        ["07:45","Scuola — non dimenticare la sacca da ginnastica","kid"],
-        ["16:30","Allenamento di calcio, campo sportivo","kid"],
-        ["19:00","Riunione genitori classe 3b","mum"],
-        ["domani","Controllo dal dentista 08:20","dad"]
+      family: {days:[
+        {name:"Today",sub:"12 mag",today:true,events:[["All day","Vendita di torte","Cortile della scuola"],["07:45","Scuola — non dimenticare la sacca da ginnastica",""],["16:30","Allenamento di calcio","Campo sportivo"],["19:00","Riunione genitori classe 3b","Scuola primaria"]]},
+        {name:"Tomorrow",sub:"13 mag",events:[["08:20","Controllo dal dentista","Studio dentistico"],["17:00","Lezione di pianoforte","Scuola di musica"]]},
+        {name:"Thursday",sub:"14 mag",events:[["All day","Gita di classe — portare il pranzo","Zoo"],["18:30","Club del libro","Da amici"]]}
       ], todos:[
-        ["Comprare il regalo per il compleanno della nonna","any"],
-        ["Inviare l’iscrizione al corso di nuoto","dad"],
-        ["Preparare le merende per domani","mum"]
-      ]},
-      weather: {title:"Meteo oggi e domani (ora per ora)", rows:[
-        ["oggi 07","7°, nuvoloso","any"],
-        ["oggi 12","9°, asciutto","any"],
-        ["oggi 15","8°, inizia la pioggia","any"],
-        ["oggi 18","6°, pioggia","any"],
-        ["domani 08","10°, sole","any"],
-        ["domani 14","13°, sole","any"]
-      ]},
+        ["Inviare l’iscrizione al corso di nuoto","dad","In ritardo da lun 11 mag",1],
+        ["Regalo per il compleanno della nonna","any","Scadenza mer 13 mag"],
+        ["Portare l’auto alla revisione","mum","Scadenza ven 15 mag"],
+        ["Restituire i libri in biblioteca","any","Scadenza gio 14 mag"]
+      ], done:["Preparare le merende per domani","mum"]},
+      weather: {title:"Meteo oggi",meta:"Lindenfeld · Aggiornato 07:35",temp:"9°",desc:"Pioggia dal pomeriggio",sub:"Massima 12°, minima 7°",facts:["Pioggia: 60 %","Vento: 14 km/h","Pioggia dalle 15"],hours:[["9","9°","10 %","cloud"],["11","10°","10 %","cloud"],["13","11°","30 %","cloud"],["15","10°","70 %","rain"],["17","9°","80 %","rain"],["19","8°","60 %","rain"]],wearTitle:"Cosa mi metto oggi?",wearHead:"Fresco, poi pioggia.",wear:[["jacket","Giacca impermeabile"],["shoe","Scarpe robuste"],["umbrella","Prendi l’ombrello"]]},
       school: {title:"Orari scolastici", rows:[
         ["oggi","Mia: matematica, tedesco, sport — sacca da ginnastica!","kid"],
         ["oggi","Leo: scienze, arte, musica","kid"],
@@ -1158,24 +1210,17 @@ en: {
     who: {mum:"Mum", dad:"Dad", kid:"Kid", any:"Either"},
     todoHead: "To-dos today",
     panels: {
-      family: {title:"Today & tomorrow", rows:[
-        ["07:45","School run — do not forget the gym bag","kid"],
-        ["16:30","Football training, sports ground","kid"],
-        ["19:00","Parents’ evening, class 3b","mum"],
-        ["tomorrow","Dentist check-up 08:20","dad"]
+      family: {days:[
+        {name:"Today",sub:"12 May",today:true,events:[["All day","Bake sale","School yard"],["07:45","School run — do not forget the gym bag",""],["16:30","Football training","Sports ground"],["19:00","Parents’ evening, class 3b","Primary school"]]},
+        {name:"Tomorrow",sub:"13 May",events:[["08:20","Dentist check-up","Dental practice"],["17:00","Piano lesson","Music school"]]},
+        {name:"Thursday",sub:"14 May",events:[["All day","Class trip — packed lunch","Zoo"],["18:30","Book club","At a friend’s"]]}
       ], todos:[
-        ["Buy a gift for Grandma’s birthday","any"],
-        ["Send off swimming course sign-up","dad"],
-        ["Prepare lunch boxes for tomorrow","mum"]
-      ]},
-      weather: {title:"Weather today & tomorrow (hourly)", rows:[
-        ["today 07","7°, cloudy","any"],
-        ["today 12","9°, dry","any"],
-        ["today 15","8°, rain starting","any"],
-        ["today 18","6°, rain","any"],
-        ["tomorrow 08","10°, sunny","any"],
-        ["tomorrow 14","13°, sun","any"]
-      ]},
+        ["Send off swimming course sign-up","dad","Overdue since Mon 11 May",1],
+        ["Gift for Grandma’s birthday","any","Due Wed 13 May"],
+        ["Take the car in for its service","mum","Due Fri 15 May"],
+        ["Return library books","any","Due Thu 14 May"]
+      ], done:["Prepare lunch boxes for tomorrow","mum"]},
+      weather: {title:"Weather today",meta:"Lindenfeld · Updated 7:35 am",temp:"9°",desc:"Rain from mid-afternoon",sub:"High 12°, low 7°",facts:["Rain: 60%","Wind: 14 km/h","Rain from 3 pm"],hours:[["9 am","9°","10%","cloud"],["11 am","10°","10%","cloud"],["1 pm","11°","30%","cloud"],["3 pm","10°","70%","rain"],["5 pm","9°","80%","rain"],["7 pm","8°","60%","rain"]],wearTitle:"What do I wear today?",wearHead:"Cool, rain later.",wear:[["jacket","Rain jacket"],["shoe","Sturdy shoes"],["umbrella","Take an umbrella"]]},
       school: {title:"School timetables", rows:[
         ["today","Mia: maths, German, PE — gym bag!","kid"],
         ["today","Leo: science, art, music","kid"],
@@ -1330,24 +1375,17 @@ fr: {
     who: {mum:"Maman", dad:"Papa", kid:"Enfant", any:"Qui peut"},
     todoHead: "À faire aujourd’hui",
     panels: {
-      family: {title:"Aujourd’hui et demain", rows:[
-        ["07:45","École — ne pas oublier le sac de sport","kid"],
-        ["16:30","Entraînement de foot, terrain de sport","kid"],
-        ["19:00","Réunion de parents, classe 3b","mum"],
-        ["demain","Contrôle chez le dentiste 08:20","dad"]
+      family: {days:[
+        {name:"Today",sub:"12 mai",today:true,events:[["All day","Vente de gâteaux","Cour de l’école"],["07:45","École — ne pas oublier le sac de sport",""],["16:30","Entraînement de foot","Terrain de sport"],["19:00","Réunion de parents, classe 3b","École primaire"]]},
+        {name:"Tomorrow",sub:"13 mai",events:[["08:20","Contrôle chez le dentiste","Cabinet dentaire"],["17:00","Cours de piano","École de musique"]]},
+        {name:"Thursday",sub:"14 mai",events:[["All day","Sortie de classe — pique-nique","Zoo"],["18:30","Club de lecture","Chez des amis"]]}
       ], todos:[
-        ["Acheter un cadeau pour l’anniversaire de mamie","any"],
-        ["Envoyer l’inscription au cours de natation","dad"],
-        ["Préparer les boîtes repas pour demain","mum"]
-      ]},
-      weather: {title:"Météo aujourd’hui et demain (heure par heure)", rows:[
-        ["auj. 07","7°, nuageux","any"],
-        ["auj. 12","9°, sec","any"],
-        ["auj. 15","8°, la pluie commence","any"],
-        ["auj. 18","6°, pluie","any"],
-        ["demain 08","10°, soleil","any"],
-        ["demain 14","13°, soleil","any"]
-      ]},
+        ["Envoyer l’inscription au cours de natation","dad","En retard depuis lun. 11 mai",1],
+        ["Cadeau pour l’anniversaire de mamie","any","Échéance mer. 13 mai"],
+        ["Amener la voiture au contrôle","mum","Échéance ven. 15 mai"],
+        ["Rendre les livres à la bibliothèque","any","Échéance jeu. 14 mai"]
+      ], done:["Préparer les boîtes repas pour demain","mum"]},
+      weather: {title:"Météo aujourd’hui",meta:"Lindenfeld · À jour 07 h 35",temp:"9°",desc:"Pluie dès l’après-midi",sub:"Max. 12°, min. 7°",facts:["Pluie : 60 %","Vent : 14 km/h","Pluie dès 15 h"],hours:[["9 h","9°","10 %","cloud"],["11 h","10°","10 %","cloud"],["13 h","11°","30 %","cloud"],["15 h","10°","70 %","rain"],["17 h","9°","80 %","rain"],["19 h","8°","60 %","rain"]],wearTitle:"Qu’est-ce que je mets aujourd’hui ?",wearHead:"Frais, pluie plus tard.",wear:[["jacket","Veste de pluie"],["shoe","Chaussures solides"],["umbrella","Prendre un parapluie"]]},
       school: {title:"Emplois du temps", rows:[
         ["auj.","Mia : maths, allemand, sport — sac de sport !","kid"],
         ["auj.","Leo : sciences, arts, musique","kid"],
@@ -1394,51 +1432,118 @@ function chip(who){
   var o = OWNER[who] || OWNER.any;
   return "<span class='chip' style='--c:"+o[1]+"'>"+o[0]+"</span>";
 }
-function evRows(rows){
-  return rows.map(function(r){
-    var time = r[0], title = r[1];
-    if (!/^\d/.test(time)){
-      var m = title.match(/\b\d{1,2}[:.]\d{2}\b/);
-      if (m){ time = m[0]; title = title.replace(m[0],"").replace(/\s+/g," ").trim(); }
-      else time = "";
-    }
-    return "<div class='mev'><span class='t'>"+esc(time)+"</span><span class='w'>"+esc(title)+"</span></div>";
-  }).join("");
+var WX_ICONS = {
+  cloud: '<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.2 12 3.6 3.6 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  rain: '<path d="M7 15.5h10.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.2 9 3.6 3.6 0 0 0 7 15.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 18.5l-1 2.5M12.5 18.5l-1 2.5M16.5 18.5l-1 2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+};
+var WEAR_ICONS = {
+  jacket: '<path d="M9 3.5L4.5 6 6 20.5h12L19.5 6 15 3.5a3 3 0 0 1-6 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v14" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  shoe: '<path d="M7 3.5v10l-2.2 4.3A1.6 1.6 0 0 0 6.2 20.5H20v-3l-6.5-2.2V3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.8 17.5H20" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  umbrella: '<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 3v13.5a2.6 2.6 0 0 0 5.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+};
+function wxIcon(name){
+  return "<svg viewBox='0 0 24 24' aria-hidden='true'>"+(WX_ICONS[name]||WX_ICONS.cloud)+"</svg>";
 }
-function todoRows(todos){
-  return todos.map(function(r,i){
-    return "<div class='mtodo"+(i===2?" done":"")+"'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+esc(r[0])+"</span>"+chip(r[1])+"</div>";
-  }).join("");
+function todoRow(r, done){
+  return "<div class='mtodo"+(done?" done":"")+"'><span class='mcheck'>"+CHECK+"</span>"
+    + "<span class='tt'>"+esc(r[0])
+    + (r[2] ? "<span class='due"+(r[3]?" over":"")+"'>"+esc(r[2])+"</span>" : "")
+    + "</span>"+chip(r[1])+"</div>";
 }
 function familyHtml(d){
-  var p = d.panels.family;
-  var today = p.rows.slice(0,3), tomorrow = p.rows.slice(3);
+  var f = d.panels.family;
+  var days = f.days.map(function(day){
+    var evs = day.events.map(function(e){
+      return "<div class='mev'><span class='t'>"+esc(e[0])+"</span><span class='w'>"+esc(e[1])
+        + (e[2] ? "<span class='loc'>"+esc(e[2])+"</span>" : "") + "</span></div>";
+    }).join("");
+    return "<div class='mday"+(day.today?" today":"")+"'><div><span class='dname'>"+esc(day.name)
+      + "</span><span class='dsub'>"+esc(day.sub)+"</span></div><div>"+evs+"</div></div>";
+  }).join("");
   var counts = {mum:0,dad:0,any:0};
-  p.todos.forEach(function(r){ if (counts[r[1]] != null) counts[r[1]]++; });
+  f.todos.forEach(function(r){ if (counts[r[1]] != null) counts[r[1]]++; });
   var load = ["mum","dad","any"].map(function(k){
     return "<span class='pill' style='--c:"+OWNER[k][1]+"'>"+OWNER[k][0]+" <b>"+counts[k]+"</b></span>";
   }).join("");
+  var owners = ["mum","dad","any"].map(function(k){
+    return "<span class='msel"+(k==="any"?" sel":"")+"' style='--c:"+OWNER[k][1]+"'>"+OWNER[k][0]+"</span>";
+  }).join("");
   return "<div class='mock-cols'>"
-    + "<section class='mock-panel'><div class='phead'><h3>Next 7 days</h3></div>"
-    + "<div class='mday today'><div class='dhead'><div class='dname'>Today</div><div class='dsub'>"+esc(d.day.slice(d.day.indexOf(" ")+1))+"</div></div><div>"+evRows(today)+"</div></div>"
-    + "<div class='mday'><div class='dhead'><div class='dname'>Tomorrow</div></div><div>"+evRows(tomorrow)+"</div></div>"
-    + "</section>"
+    + "<section class='mock-panel'><div class='phead'><h3>Next 7 days</h3>"
+    + "<span class='meta'>Updated 07:35</span></div>" + days + "</section>"
     + "<section class='mock-panel'><div class='phead'><h3>To do</h3></div>"
-    + "<div class='load'>"+load+"</div>"+todoRows(p.todos)
+    + "<div class='load'>"+load+"</div>"
+    + f.todos.map(function(r){ return todoRow(r,false); }).join("")
+    + "<div class='msub'>Done recently</div>" + todoRow(f.done,true)
+    + "<div class='madd' aria-hidden='true'><div class='minput'>Type a to-do, or paste a message</div>"
+    + "<div class='mowners'>"+owners+"<span class='mdue'>Due</span></div></div>"
     + "</section></div>";
 }
-function panelHtml(d){
-  var p = d.panels[activeTab];
-  var html = "<section class='mock-panel'><div class='phead'><h3>"+esc(p.title)+"</h3>"
-    + (activeTab==="weather" ? "<span class='meta'>"+esc(d.weather)+"</span>" : "")
-    + "</div>"
-    + p.rows.map(function(r){
-        return "<div class='mtodo'><span class='mcheck'>"+CHECK+"</span><span class='tt'><b>"+esc(r[0])+"</b> · "+esc(r[1])+"</span>"+chip(r[2])+"</div>";
-      }).join("");
-  if (p.todos){
-    html += "<div class='msub'>"+esc(p.todoHead || d.todoHead)+"</div>" + todoRows(p.todos);
-  }
-  return html + "</section>";
+function weatherHtml(d){
+  var w = d.panels.weather;
+  var facts = w.facts.map(function(s){ return "<span class='fact'>"+esc(s)+"</span>"; }).join("");
+  var hours = w.hours.map(function(h){
+    return "<div class='wxhour'><span class='hl'>"+esc(h[0])+"</span>"+wxIcon(h[3])
+      + "<b>"+esc(h[1])+"</b><span class='rain"+(parseInt(h[2],10)>=40?" wet":"")+"'>"+esc(h[2])+"</span></div>";
+  }).join("");
+  var wear = w.wear.map(function(item){
+    return "<li><svg viewBox='0 0 24 24' aria-hidden='true'>"+WEAR_ICONS[item[0]]+"</svg>"+esc(item[1])+"</li>";
+  }).join("");
+  return "<div class='mock-cols'>"
+    + "<section class='mock-panel'><div class='phead'><h3>"+esc(w.title)+"</h3>"
+    + "<span class='meta'>"+esc(w.meta)+"</span></div>"
+    + "<div class='wxnow'>"+wxIcon("rain")+"<div><div class='wxtemp'>"+esc(w.temp)+"</div>"
+    + "<div class='wxdesc'>"+esc(w.desc)+"</div><div class='wxsub'>"+esc(w.sub)+"</div></div></div>"
+    + "<div class='wxfacts'>"+facts+"</div><div class='wxhours'>"+hours+"</div></section>"
+    + "<section class='mock-panel'><div class='phead'><h3>"+esc(w.wearTitle)+"</h3></div>"
+    + "<div class='wearhead'>"+esc(w.wearHead)+"</div><ul class='wear'>"+wear+"</ul></section></div>";
+}
+function schoolHtml(d){
+  var p = d.panels.school;
+  var rows = p.rows.map(function(r){
+    return "<div class='mrow'><span class='rl'>"+esc(r[0])+"</span><span class='rt'>"+esc(r[1])+"</span></div>";
+  }).join("");
+  return "<div class='mock-cols single'><section class='mock-panel'>"
+    + "<div class='phead'><h3>"+esc(p.title)+"</h3></div>" + rows + "</section></div>";
+}
+function kidsHtml(d){
+  var p = d.panels.kids, kids = [], byKid = {};
+  p.rows.forEach(function(r){
+    if (!byKid[r[0]]){ byKid[r[0]] = []; kids.push(r[0]); }
+    byKid[r[0]].push(r[1]);
+  });
+  var panels = kids.map(function(name){
+    var bal = "";
+    p.todos.forEach(function(t){
+      if (t[0].indexOf(name+":") === 0) bal = t[0].slice(name.length+1).trim();
+    });
+    var pills = bal ? bal.split("·").map(function(s,i){
+      return "<span class='pill' style='--c:"+(i?"var(--either)":"var(--dad)")+"'>"+esc(s.trim())+"</span>";
+    }).join("") : "";
+    var chores = byKid[name].map(function(c){
+      var parts = c.split(" — ");
+      return "<div class='mtodo'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+esc(parts[0])
+        + (parts[1] ? "<span class='due'>"+esc(parts[1])+"</span>" : "") + "</span></div>";
+    }).join("");
+    return "<section class='mock-panel'><div class='phead'><h3 class='kidname'>"+esc(name)+"</h3>"
+      + "<span class='bal'>"+pills+"</span></div>" + chores + "</section>";
+  }).join("");
+  return "<div class='mock-cols even'>"+panels+"</div>";
+}
+function foodHtml(d){
+  var p = d.panels.food;
+  var shop = p.todos.map(function(t){
+    return "<div class='mtodo'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+esc(t[0])+"</span></div>";
+  }).join("");
+  var meals = p.rows.map(function(r){
+    return "<div class='mrow'><span class='rl'>"+esc(r[0])+"</span><span class='rt'>"+esc(r[1])+"</span></div>";
+  }).join("");
+  return "<div class='mock-cols even'>"
+    + "<section class='mock-panel'><div class='phead'><h3>Shopping list</h3></div>"
+    + "<div class='mnote'>"+esc(p.todoHead)+"</div>" + shop
+    + "<div class='madd' aria-hidden='true'><div class='minput'>Add an item</div></div></section>"
+    + "<section class='mock-panel'><div class='phead'><h3>Meals this week</h3></div>"
+    + "<div class='mnote'>"+esc(p.title)+"</div>" + meals + "</section></div>";
 }
 function renderDash(){
   var d = I18N[lang].dash;
@@ -1449,13 +1554,12 @@ function renderDash(){
     return "<button type='button' role='tab' data-tab='"+t[0]+"' aria-selected='"+(t[0]===activeTab)+"'>"
       + "<svg viewBox='0 0 24 24' aria-hidden='true'>"+t[2]+"</svg><span>"+t[1]+"</span></button>";
   }).join("");
+  var view = {family:familyHtml, weather:weatherHtml, school:schoolHtml, kids:kidsHtml, food:foodHtml}[activeTab];
   document.getElementById("dashScreen").innerHTML =
     "<nav class='mock-tabs' role='tablist' aria-label='Kitchen Wall'>"+tabs+"</nav>"
-    + "<div class='mock-main'>"
     + "<div class='mock-top'><div class='mock-date'>"+esc(dow)+"<small>"+esc(dmy)+"</small></div>"
     + "<div class='mock-clock' aria-hidden='true'>07:42</div></div>"
-    + (activeTab==="family" ? familyHtml(d) : panelHtml(d))
-    + "</div>";
+    + view(d);
   var btns = document.querySelectorAll(".mock-tabs button");
   for (var i=0;i<btns.length;i++){
     btns[i].addEventListener("click", function(){ activeTab = this.getAttribute("data-tab"); renderDash(); });
