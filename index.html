@@ -409,6 +409,39 @@ header{
 .wear li{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-top:1px solid var(--line);font-size:1.3em;font-weight:600}
 .wear li:first-child{border-top:0}
 .wear svg{width:1.9em;height:1.9em;flex:none;color:var(--accent)}
+/* school timetable and food, drawn like the app: coloured timetable grid, shopping list, meal pills */
+.ttpick{display:flex;gap:.4em}
+.ttpick button{min-height:0;line-height:1.2;white-space:nowrap;border:1.5px solid var(--accent);background:var(--field);color:var(--ink);font:inherit;font-weight:700;font-size:.85em;padding:.25em .95em;border-radius:999px;cursor:pointer}
+.ttpick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mtt-wrap{overflow-x:auto;margin-top:.2em}
+.mtt{width:100%;min-width:30em;border-collapse:separate;border-spacing:.25em;table-layout:fixed;font-size:.82em}
+.mtt th,.mtt td{padding:.32em .3em;border-radius:.9em;text-align:center;vertical-align:middle;line-height:1.15}
+.mtt thead th{font-weight:700}
+.mtt thead th.today{background:var(--accent);color:var(--accent-ink)}
+.mtt .time{width:6.6em;text-align:left;font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.85em;white-space:nowrap}
+.mtt td.les{background:var(--field);font-weight:600}
+.mtt td.les small{display:block;font-weight:500;font-size:.8em;color:var(--muted)}
+.mtt td.none{background:transparent}
+.mtt td.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.mtt tr.brk td.les{background:var(--soft);color:var(--muted);font-size:.8em;padding:.12em .3em}
+.mtt td.s-mathe{background:rgba(60,130,255,.22)}
+.mtt td.s-deutsch{background:rgba(255,90,90,.2)}
+.mtt td.s-sport{background:rgba(40,190,120,.24)}
+.mtt td.s-sach{background:rgba(255,170,40,.26)}
+.mtt td.s-kreativ{background:rgba(170,110,255,.24)}
+.mtt td.s-reli{background:rgba(255,120,200,.2)}
+.mbtn{padding:.3em .95em;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-edge);font-weight:700;font-size:.8em;box-shadow:inset 0 1px 0 var(--glass-edge)}
+.mbtn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-size:.92em;padding:.62em 1.4em;box-shadow:0 4px 14px var(--accent-glow)}
+.mshop .mtodo{font-size:1.12em;min-height:2.7em}
+.mshop .mtodo:first-child{border-top:0}
+.maddrow{display:flex;gap:.5em;align-items:center}
+.maddrow .minput{flex:1 1 auto;min-width:0}
+.mmeal{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.2em .8em;align-items:center;padding:.28em 0;border-top:1px solid var(--line)}
+.phead+.mmeal{border-top:0}
+.mmeal .dn{font-weight:700}
+.mslots{display:flex;gap:.45em;min-width:0}
+.mslots .minput{flex:1 1 0;min-width:0;padding:.48em .85em;color:var(--ink)}
+.mslots .minput.ph{color:var(--muted)}
 /* plain label rows (school, meals) */
 .mrow{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.2em .9em;padding:.7em 0;border-top:1px solid var(--line);align-items:baseline}
 .phead+.mrow,.mnote+.mrow{border-top:0}
@@ -1011,12 +1044,6 @@ de: {
         ["Bibliotheksbücher zurückbringen","any","Fällig Do, 14. Mai"]
       ], done:["Brotdosen für morgen vorbereiten","mum"]},
       weather: {title:"Wetter heute",meta:"Lindenfeld · Stand 07:35 Uhr",temp:"9°",desc:"Regen ab Nachmittag",sub:"Höchstens 12°, mindestens 7°",facts:["Regen: 60 %","Wind: 14 km/h","Regen ab 15 Uhr"],hours:[["9 Uhr","9°","10 %","cloud"],["11 Uhr","10°","10 %","cloud"],["13 Uhr","11°","30 %","cloud"],["15 Uhr","10°","70 %","rain"],["17 Uhr","9°","80 %","rain"],["19 Uhr","8°","60 %","rain"]],wearTitle:"Was ziehe ich heute an?",wearHead:"Kühl, später Regen.",wear:[["jacket","Regenjacke"],["shoe","Feste Schuhe"],["umbrella","Schirm einpacken"]]},
-      school: {title:"Stundenpläne", rows:[
-        ["heute","Mia: Mathe, Deutsch, Sport — Turnbeutel!","kid"],
-        ["heute","Leo: Sachkunde, Kunst, Musik","kid"],
-        ["morgen","Mia: Englisch, Mathe, Schwimmen","kid"],
-        ["morgen","Leo: Deutsch, Mathe, Sport","kid"]
-      ]},
       kids: {title:"Aufgaben & Guthaben", todoHead:"Guthaben — einlösen oder auszahlen", rows:[
         ["Mia","Zimmer aufräumen — +15 Min. Bildschirmzeit","kid"],
         ["Leo","Tisch decken — +50 Cent Taschengeld","kid"],
@@ -1025,14 +1052,6 @@ de: {
       ], todos:[
         ["Mia: 45 Min. Bildschirmzeit · 2,50 €","kid"],
         ["Leo: 20 Min. Bildschirmzeit · 1,00 €","kid"]
-      ]},
-      food: {title:"Essensplan: Mittag & Abend, sieben Tage", todoHead:"Einkaufsliste — getrennt, Vorschläge aus eurer Historie", rows:[
-        ["heute Mittag","Salat & Brot","any"],
-        ["heute Abend","Suppe (Idee aus eurer Historie)","any"],
-        ["morgen Mittag","Pasta mit Tomatensauce","mum"],
-        ["morgen Abend","Reis, Gemüse, Hähnchen","dad"]
-      ], todos:[
-        ["Tomaten, Mozzarella, Basilikum — oft gekauft","any"]
       ]}
     }
   }
@@ -1185,12 +1204,6 @@ it: {
         ["Restituire i libri in biblioteca","any","Scadenza gio 14 mag"]
       ], done:["Preparare le merende per domani","mum"]},
       weather: {title:"Meteo oggi",meta:"Lindenfeld · Aggiornato 07:35",temp:"9°",desc:"Pioggia dal pomeriggio",sub:"Massima 12°, minima 7°",facts:["Pioggia: 60 %","Vento: 14 km/h","Pioggia dalle 15"],hours:[["9","9°","10 %","cloud"],["11","10°","10 %","cloud"],["13","11°","30 %","cloud"],["15","10°","70 %","rain"],["17","9°","80 %","rain"],["19","8°","60 %","rain"]],wearTitle:"Cosa mi metto oggi?",wearHead:"Fresco, poi pioggia.",wear:[["jacket","Giacca impermeabile"],["shoe","Scarpe robuste"],["umbrella","Prendi l’ombrello"]]},
-      school: {title:"Orari scolastici", rows:[
-        ["oggi","Mia: matematica, tedesco, sport — sacca da ginnastica!","kid"],
-        ["oggi","Leo: scienze, arte, musica","kid"],
-        ["domani","Mia: inglese, matematica, nuoto","kid"],
-        ["domani","Leo: tedesco, matematica, sport","kid"]
-      ]},
       kids: {title:"Compiti e saldi", todoHead:"Saldi — riscattare o farsi pagare", rows:[
         ["Mia","Riordinare la camera — +15 min. di tempo-schermo","kid"],
         ["Leo","Apparecchiare la tavola — +50 cent di paghetta","kid"],
@@ -1199,14 +1212,6 @@ it: {
       ], todos:[
         ["Mia: 45 min. di tempo-schermo · 2,50 €","kid"],
         ["Leo: 20 min. di tempo-schermo · 1,00 €","kid"]
-      ]},
-      food: {title:"Menu: pranzo e cena, sette giorni", todoHead:"Lista della spesa — separata, proposte dalla vostra storia", rows:[
-        ["oggi pranzo","Insalata e pane","any"],
-        ["stasera","Zuppa (idea dalla vostra storia)","any"],
-        ["domani pranzo","Pasta al pomodoro","mum"],
-        ["domani sera","Riso, verdure, pollo","dad"]
-      ], todos:[
-        ["Pomodori, mozzarella, basilico — comprati spesso","any"]
       ]}
     }
   }
@@ -1359,12 +1364,6 @@ en: {
         ["Return library books","any","Due Thu 14 May"]
       ], done:["Prepare lunch boxes for tomorrow","mum"]},
       weather: {title:"Weather today",meta:"Lindenfeld · Updated 7:35 am",temp:"9°",desc:"Rain from mid-afternoon",sub:"High 12°, low 7°",facts:["Rain: 60%","Wind: 14 km/h","Rain from 3 pm"],hours:[["9 am","9°","10%","cloud"],["11 am","10°","10%","cloud"],["1 pm","11°","30%","cloud"],["3 pm","10°","70%","rain"],["5 pm","9°","80%","rain"],["7 pm","8°","60%","rain"]],wearTitle:"What do I wear today?",wearHead:"Cool, rain later.",wear:[["jacket","Rain jacket"],["shoe","Sturdy shoes"],["umbrella","Take an umbrella"]]},
-      school: {title:"School timetables", rows:[
-        ["today","Mia: maths, German, PE — gym bag!","kid"],
-        ["today","Leo: science, art, music","kid"],
-        ["tomorrow","Mia: English, maths, swimming","kid"],
-        ["tomorrow","Leo: German, maths, PE","kid"]
-      ]},
       kids: {title:"Chores & balances", todoHead:"Balances — redeem or pay out", rows:[
         ["Mia","Tidy room — +15 min. screen time","kid"],
         ["Leo","Set the table — +50 cents pocket money","kid"],
@@ -1373,14 +1372,6 @@ en: {
       ], todos:[
         ["Mia: 45 min. screen time · €2.50","kid"],
         ["Leo: 20 min. screen time · €1.00","kid"]
-      ]},
-      food: {title:"Meal plan: lunch & dinner, seven days", todoHead:"Shopping list — separate, suggestions from your history", rows:[
-        ["today lunch","Salad & bread","any"],
-        ["today dinner","Soup (idea from your history)","any"],
-        ["tomorrow lunch","Pasta with tomato sauce","mum"],
-        ["tomorrow dinner","Rice, vegetables, chicken","dad"]
-      ], todos:[
-        ["Tomatoes, mozzarella, basil — bought often","any"]
       ]}
     }
   }
@@ -1533,12 +1524,6 @@ fr: {
         ["Rendre les livres à la bibliothèque","any","Échéance jeu. 14 mai"]
       ], done:["Préparer les boîtes repas pour demain","mum"]},
       weather: {title:"Météo aujourd’hui",meta:"Lindenfeld · À jour 07 h 35",temp:"9°",desc:"Pluie dès l’après-midi",sub:"Max. 12°, min. 7°",facts:["Pluie : 60 %","Vent : 14 km/h","Pluie dès 15 h"],hours:[["9 h","9°","10 %","cloud"],["11 h","10°","10 %","cloud"],["13 h","11°","30 %","cloud"],["15 h","10°","70 %","rain"],["17 h","9°","80 %","rain"],["19 h","8°","60 %","rain"]],wearTitle:"Qu’est-ce que je mets aujourd’hui ?",wearHead:"Frais, pluie plus tard.",wear:[["jacket","Veste de pluie"],["shoe","Chaussures solides"],["umbrella","Prendre un parapluie"]]},
-      school: {title:"Emplois du temps", rows:[
-        ["auj.","Mia : maths, allemand, sport — sac de sport !","kid"],
-        ["auj.","Leo : sciences, arts, musique","kid"],
-        ["demain","Mia : anglais, maths, natation","kid"],
-        ["demain","Leo : allemand, maths, sport","kid"]
-      ]},
       kids: {title:"Tâches et soldes", todoHead:"Soldes — échanger ou se faire payer", rows:[
         ["Mia","Ranger sa chambre — +15 min. de temps d’écran","kid"],
         ["Leo","Mettre la table — +50 centimes d’argent de poche","kid"],
@@ -1547,14 +1532,6 @@ fr: {
       ], todos:[
         ["Mia : 45 min. de temps d’écran · 2,50 €","kid"],
         ["Leo : 20 min. de temps d’écran · 1,00 €","kid"]
-      ]},
-      food: {title:"Menu : midi et soir, sept jours", todoHead:"Liste de courses — séparée, propositions de votre historique", rows:[
-        ["ce midi","Salade et pain","any"],
-        ["ce soir","Soupe (idée de votre historique)","any"],
-        ["demain midi","Pâtes sauce tomate","mum"],
-        ["demain soir","Riz, légumes, poulet","dad"]
-      ], todos:[
-        ["Tomates, mozzarella, basilic — souvent achetés","any"]
       ]}
     }
   }
@@ -1650,13 +1627,50 @@ function weatherHtml(d){
     + "<section class='mock-panel'><div class='phead'><h3>"+esc(w.wearTitle)+"</h3></div>"
     + "<div class='wearhead'>"+esc(w.wearHead)+"</div><ul class='wear'>"+wear+"</ul></section></div>";
 }
-function schoolHtml(d){
-  var p = d.panels.school;
-  var rows = p.rows.map(function(r){
-    return "<div class='mrow'><span class='rl'>"+esc(r[0])+"</span><span class='rt'>"+esc(r[1])+"</span></div>";
+var TT_DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"], TT_TODAY = 1;
+var TT = {
+  Mia: [["08:00–08:45","Mathe","Deutsch","Sport","Deutsch","Mathe"],
+        ["08:50–09:35","Deutsch","Mathe","Mathe","Sport","Deutsch"],
+        ["09:35–09:55","Pause"],
+        ["09:55–10:40","Sachunterricht","Kunst","Deutsch","Musik","Sachunterricht"],
+        ["10:45–11:30","Englisch","Sachunterricht","Kunst (Material mitbringen)","Mathe","Religion"],
+        ["11:30–12:15","Musik","Englisch","","Deutsch",""]],
+  Leo: [["08:00–08:45","Deutsch","Mathe","Deutsch","Sachunterricht","Sport"],
+        ["08:50–09:35","Mathe","Deutsch","Sachunterricht","Mathe","Sport"],
+        ["09:35–09:55","Pause"],
+        ["09:55–10:40","Musik","Englisch","Kunst","Deutsch","Religion"],
+        ["10:45–11:30","Sachunterricht","Sport","","Englisch",""]]
+};
+var ttKid = "Mia";
+function subjectClass(t){
+  t = String(t).toLowerCase();
+  if (t.indexOf("mathe")===0) return "s-mathe";
+  if (t.indexOf("deutsch")===0) return "s-deutsch";
+  if (t.indexOf("sport")===0) return "s-sport";
+  if (t.indexOf("sach")===0) return "s-sach";
+  if (t.indexOf("musik")===0 || t.indexOf("kunst")===0) return "s-kreativ";
+  if (t.indexOf("religion")===0) return "s-reli";
+  return "";
+}
+function schoolHtml(){
+  var pick = Object.keys(TT).map(function(n){
+    return "<button type='button' data-kid='"+n+"' aria-pressed='"+(n===ttKid)+"'>"+n+"</button>";
+  }).join("");
+  var head = "<th class='time'></th>"+TT_DAYS.map(function(dn,i){return "<th"+(i===TT_TODAY?" class='today'":"")+">"+dn+"</th>";}).join("");
+  var rows = TT[ttKid].map(function(r){
+    if (r.length === 2) return "<tr class='brk'><td class='time'>"+r[0]+"</td><td class='les' colspan='5'>"+r[1]+"</td></tr>";
+    var cells = r.slice(1).map(function(text,i){
+      var t = text.trim(), td = i===TT_TODAY ? " today" : "";
+      if (!t) return "<td class='none"+td+"'></td>";
+      var cut = t.indexOf(" ("), main = cut>0 ? t.slice(0,cut) : t, note = cut>0 ? t.slice(cut+1) : "";
+      return "<td class='les "+subjectClass(main)+td+"'>"+esc(main)+(note?"<small>"+esc(note)+"</small>":"")+"</td>";
+    }).join("");
+    return "<tr><td class='time'>"+r[0]+"</td>"+cells+"</tr>";
   }).join("");
   return "<div class='mock-cols single'><section class='mock-panel'>"
-    + "<div class='phead'><h3>"+esc(p.title)+"</h3></div>" + rows + "</section></div>";
+    + "<div class='phead'><h3>Stundenplan von "+ttKid+"</h3><div class='ttpick' role='group' aria-label='Kind auswählen'>"+pick+"</div></div>"
+    + "<div class='mtt-wrap'><table class='mtt' lang='de'><thead><tr>"+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>"
+    + "</section></div>";
 }
 function kidsHtml(d){
   var p = d.panels.kids, kids = [], byKid = {};
@@ -1682,20 +1696,24 @@ function kidsHtml(d){
   }).join("");
   return "<div class='mock-cols even'>"+panels+"</div>";
 }
-function foodHtml(d){
-  var p = d.panels.food;
-  var shop = p.todos.map(function(t){
-    return "<div class='mtodo'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+esc(t[0])+"</span></div>";
+function foodHtml(){
+  var items = [["Milk",0],["Apples",0],["Pasta",0],["Tomatoes",0],["Cheese",1]];
+  var shop = items.map(function(x){
+    return "<div class='mtodo"+(x[1]?" done":"")+"'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+x[0]+"</span></div>";
   }).join("");
-  var meals = p.rows.map(function(r){
-    return "<div class='mrow'><span class='rl'>"+esc(r[0])+"</span><span class='rt'>"+esc(r[1])+"</span></div>";
+  var days = [["Today",0,"Pasta al forno"],["Tomorrow",0,"Chili sin carne"],["Thursday",0,"Fish fingers, mashed potato"],["Friday",0,"Pizza"],
+              ["Saturday",1,"Vegetable curry","Pancakes"],["Sunday",1,"Maultaschen",""],["Monday",0,"Pumpkin soup"]];
+  var meals = days.map(function(r){
+    var f = "";
+    if (r[1]) f += "<span class='minput"+(r[3]?"":" ph")+"'>"+(r[3]||"Lunch")+"</span>";
+    f += "<span class='minput'>"+r[2]+"</span>";
+    return "<div class='mmeal'><span class='dn'>"+r[0]+"</span><div class='mslots'>"+f+"</div></div>";
   }).join("");
   return "<div class='mock-cols even'>"
-    + "<section class='mock-panel'><div class='phead'><h3>Shopping list</h3></div>"
-    + "<div class='mnote'>"+esc(p.todoHead)+"</div>" + shop
-    + "<div class='madd' aria-hidden='true'><div class='minput'>Add an item</div></div></section>"
-    + "<section class='mock-panel'><div class='phead'><h3>Meals this week</h3></div>"
-    + "<div class='mnote'>"+esc(p.title)+"</div>" + meals + "</section></div>";
+    + "<section class='mock-panel'><div class='phead'><h3>Shopping list</h3><span class='mbtn'>Clear ticked</span></div>"
+    + "<div class='mshop'>"+shop+"</div>"
+    + "<div class='madd' aria-hidden='true'><div class='maddrow'><div class='minput'>Add an item</div><span class='mbtn pri'>Add</span></div></div></section>"
+    + "<section class='mock-panel'><div class='phead'><h3>Meals this week</h3></div>"+meals+"</section></div>";
 }
 function renderDash(){
   var d = I18N[lang].dash;
@@ -1715,6 +1733,10 @@ function renderDash(){
   var btns = document.querySelectorAll(".mock-tabs button");
   for (var i=0;i<btns.length;i++){
     btns[i].addEventListener("click", function(){ activeTab = this.getAttribute("data-tab"); renderDash(); });
+  }
+  var kb = document.querySelectorAll(".ttpick button");
+  for (var j=0;j<kb.length;j++){
+    kb[j].addEventListener("click", function(){ ttKid = this.getAttribute("data-kid"); renderDash(); });
   }
 }
 function selectedInterest(){
