@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>Kitchen Wall — Familienkalender für euer Tablet</title>
-<meta name="description" content="Kitchen Wall: family calendar in any browser — PC, phone and tablet (kiosk mode for a wall tablet). Its heart: an AI assistant you already use reads your Gmail and proposes to-dos and events for one-tap approval. €39 launch / €49 one-time, no subscription. In development — join the waitlist." />
+<meta name="description" content="Kitchen Wall: family calendar in any browser — PC, phone and tablet (kiosk mode for a wall tablet). Its heart: an AI assistant you already use reads your Gmail and proposes to-dos and events for one-tap approval. €59 one-time (€49 for waitlist members), no subscription. In development — join the waitlist." />
 <style>
 /* Kitchen Wall base design, as in the app: Liquid Glass panels over a soft
    drifting colour field. Same variables, same owner colours. */
@@ -273,7 +273,7 @@ header{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
 }
 .mock-tabs{
-  grid-row:1/3;align-self:center;display:flex;flex-direction:column;gap:.25em;padding:.3em;
+  grid-column:1;grid-row:2;align-self:stretch;display:flex;flex-direction:column;gap:.25em;padding:.3em;
   border-radius:1.6em;background:var(--glass);border:1px solid var(--glass-edge);
   box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--glass-shadow);
   -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
@@ -283,6 +283,11 @@ header{
   font:inherit;font-size:.72em;font-weight:700;text-align:center;line-height:1.2;
   padding:.7em .55em;min-width:4.6em;min-height:0;border-radius:1.3em;
 }
+.mt-list{display:flex;flex-direction:column;gap:.25em}
+.mt-cfg{margin-top:auto;border-top:1px solid var(--line);border-radius:0 0 1.3em 1.3em;padding:.75em .55em .55em;min-width:4.6em;
+  color:var(--muted);opacity:.85;font-size:.72em;font-weight:700;text-align:center;line-height:1.2}
+.mt-cfg svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
+.mt-cfg span{display:block}
 .mock-tabs button svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
 .mock-tabs button span{display:block}
 .mock-tabs button[aria-selected="true"]{
@@ -290,11 +295,11 @@ header{
   color:var(--accent-ink);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
 }
-.mock-top{grid-column:2;display:flex;justify-content:space-between;align-items:flex-end;gap:.5em 1em;padding-inline:.3em}
+.mock-top{grid-column:1/span 2;grid-row:1;display:flex;justify-content:space-between;align-items:flex-end;gap:.5em 1em;padding-inline:.3em}
 .mock-date{font-weight:700;font-size:2.3em;line-height:1.02;letter-spacing:-.025em}
 .mock-date small{display:block;margin-top:.2em;font-size:.45em;font-weight:600;color:var(--muted);letter-spacing:0}
 .mock-clock{font-weight:300;font-size:3.4em;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mock-cols{grid-column:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9em;min-height:0}
+.mock-cols{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9em;min-height:0}
 .mock-cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .mock-cols.single{grid-template-columns:minmax(0,1fr)}
 .mock-panel{
@@ -409,6 +414,39 @@ header{
 .wear li{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-top:1px solid var(--line);font-size:1.3em;font-weight:600}
 .wear li:first-child{border-top:0}
 .wear svg{width:1.9em;height:1.9em;flex:none;color:var(--accent)}
+/* school timetable and food, drawn like the app: coloured timetable grid, shopping list, meal pills */
+.ttpick{display:flex;gap:.4em}
+.ttpick button{min-height:0;line-height:1.2;white-space:nowrap;border:1.5px solid var(--accent);background:var(--field);color:var(--ink);font:inherit;font-weight:700;font-size:.85em;padding:.25em .95em;border-radius:999px;cursor:pointer}
+.ttpick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mtt-wrap{overflow-x:auto;margin-top:.2em}
+.mtt{width:100%;min-width:30em;border-collapse:separate;border-spacing:.25em;table-layout:fixed;font-size:.82em}
+.mtt th,.mtt td{padding:.32em .3em;border-radius:.9em;text-align:center;vertical-align:middle;line-height:1.15}
+.mtt thead th{font-weight:700}
+.mtt thead th.today{background:var(--accent);color:var(--accent-ink)}
+.mtt .time{width:6.6em;text-align:left;font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.85em;white-space:nowrap}
+.mtt td.les{background:var(--field);font-weight:600}
+.mtt td.les small{display:block;font-weight:500;font-size:.8em;color:var(--muted)}
+.mtt td.none{background:transparent}
+.mtt td.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.mtt tr.brk td.les{background:var(--soft);color:var(--muted);font-size:.8em;padding:.12em .3em}
+.mtt td.s-mathe{background:rgba(60,130,255,.22)}
+.mtt td.s-deutsch{background:rgba(255,90,90,.2)}
+.mtt td.s-sport{background:rgba(40,190,120,.24)}
+.mtt td.s-sach{background:rgba(255,170,40,.26)}
+.mtt td.s-kreativ{background:rgba(170,110,255,.24)}
+.mtt td.s-reli{background:rgba(255,120,200,.2)}
+.mbtn{padding:.3em .95em;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-edge);font-weight:700;font-size:.8em;box-shadow:inset 0 1px 0 var(--glass-edge)}
+.mbtn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-size:.92em;padding:.62em 1.4em;box-shadow:0 4px 14px var(--accent-glow)}
+.mshop .mtodo{font-size:1.12em;min-height:2.7em}
+.mshop .mtodo:first-child{border-top:0}
+.maddrow{display:flex;gap:.5em;align-items:center}
+.maddrow .minput{flex:1 1 auto;min-width:0}
+.mmeal{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.2em .8em;align-items:center;padding:.28em 0;border-top:1px solid var(--line)}
+.phead+.mmeal{border-top:0}
+.mmeal .dn{font-weight:700}
+.mslots{display:flex;gap:.45em;min-width:0}
+.mslots .minput{flex:1 1 0;min-width:0;padding:.48em .85em;color:var(--ink)}
+.mslots .minput.ph{color:var(--muted)}
 /* plain label rows (school, meals) */
 .mrow{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.2em .9em;padding:.7em 0;border-top:1px solid var(--line);align-items:baseline}
 .phead+.mrow,.mnote+.mrow{border-top:0}
@@ -418,7 +456,13 @@ header{
 /* phone widths: the 16:10 frame would shrink the type past reading, so the
    panels stack at a readable size and the screen grows as tall as it needs */
 @container (max-width:540px){
-  .screen{aspect-ratio:auto;font-size:13px;font-size:clamp(12px,3.6cqw,14px);grid-template-rows:auto auto}
+  .screen{aspect-ratio:auto;font-size:13px;font-size:clamp(12px,3.6cqw,14px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .mock-top{grid-column:1}
+  .mock-cols,.mock-cols.even{grid-column:1}
+  .mock-tabs{grid-column:1;grid-row:3;align-self:auto;justify-self:center;flex-direction:row;padding:.35em}
+  .mt-list{flex-direction:row;gap:.15em}
+  .mock-tabs button{min-width:0;padding:.6em .5em}
+  .mt-cfg{margin-top:0;border-top:0;border-left:1px solid var(--line);border-radius:0 1.3em 1.3em 0;min-width:0;padding:.6em .5em .6em .7em;margin-left:.1em}
   .mock-cols,.mock-cols.even{grid-template-columns:minmax(0,1fr)}
   .mday{grid-template-columns:5em minmax(0,1fr)}
   .mrow{grid-template-columns:4.6em minmax(0,1fr)}
@@ -537,6 +581,9 @@ header{
 .wl-form{margin-top:26px}
 .wl-options{border:0;margin:0 0 20px;padding:0;min-width:0}
 .wl-options legend{font-weight:700;font-size:17.5px;padding:0;margin-bottom:12px}
+.wl-skins-details summary{cursor:pointer;font-weight:700;font-size:17.5px;margin-bottom:12px}
+.wl-skins-details summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wl-skins-details[open] summary{margin-bottom:6px}
 .wl-option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .wl-option{
   display:flex;gap:12px;align-items:flex-start;cursor:pointer;
@@ -652,8 +699,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
         <h1 data-i18n-html="h1"></h1>
         <p class="lede" data-i18n="heroSub"></p>
         <div class="price-line">
-          <span class="price-now">39&nbsp;€</span>
-          <span class="price-was">49&nbsp;€</span>
+          <span class="price-now">59&nbsp;€</span>
           <span class="price-note" data-i18n="priceNote"></span>
         </div>
         <div class="hero-cta">
@@ -661,11 +707,6 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
           <a class="btn ghost" href="#how" data-i18n="ctaHow"></a>
         </div>
         <p class="hero-note" data-i18n="heroNote"></p>
-        <ul class="chips">
-          <li data-i18n="chip1"></li>
-          <li data-i18n="chip2"></li>
-          <li data-i18n="chip3"></li>
-        </ul>
       </div>
 
       <div>
@@ -688,6 +729,18 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
       </div>
     </div>
   </div>
+
+  <!-- NEED -->
+  <section class="need" style="padding:40px 0 0">
+    <div class="wrap">
+      <h2 data-i18n="needTitle"></h2>
+      <div class="steps">
+        <article class="step"><h3 data-i18n="need1T"></h3><p data-i18n="need1"></p></article>
+        <article class="step"><h3 data-i18n="need2T"></h3><p data-i18n="need2"></p></article>
+        <article class="step"><h3 data-i18n="need3T"></h3><p data-i18n="need3"></p></article>
+      </div>
+    </div>
+  </section>
 
   <!-- HOW -->
   <section id="how">
@@ -727,8 +780,7 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
       <div class="pricing">
         <div class="plan">
           <div class="price-line" style="margin-top:0">
-            <span class="price-now">39&nbsp;€</span>
-            <span class="price-was">49&nbsp;€</span>
+            <span class="price-now">59&nbsp;€</span>
             <span class="price-note" data-i18n="priceNote"></span>
           </div>
           <ul id="planList"></ul>
@@ -737,12 +789,12 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
         <div class="setup">
           <h3 data-i18n="setupT"></h3>
           <div class="setup-option">
-            <div class="setup-option-head"><b data-i18n="setupStandaloneT"></b><span class="p-price">+79&nbsp;€</span></div>
+            <div class="setup-option-head"><b data-i18n="setupStandaloneT"></b><span class="p-price">79&nbsp;€</span></div>
             <p data-i18n="setupText"></p>
-            <a class="btn ghost small interest-link" href="#waitlist" data-interest="setup" data-i18n="interestSetup"></a>
+            <a class="btn ghost small interest-link" href="#waitlist" data-interest="plus" data-i18n="interestSetup"></a>
           </div>
           <div class="setup-option bundle">
-            <div class="setup-option-head"><b><span data-i18n="bundleT"></span><span class="bundle-badge" data-i18n="bundleBadge"></span></b><span class="p-price">99&nbsp;€</span></div>
+            <div class="setup-option-head"><b><span data-i18n="bundleT"></span><span class="bundle-badge" data-i18n="bundleBadge"></span></b><span class="p-price">129&nbsp;€</span></div>
             <p data-i18n="bundleText"></p>
             <a class="btn ghost small interest-link" href="#waitlist" data-interest="bundle" data-i18n="interestBundle"></a>
           </div>
@@ -795,25 +847,24 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
               <label class="wl-option selected">
                 <input type="radio" name="interest" value="kit" checked>
                 <span class="wl-option-copy"><b data-i18n="wlOptKitT"></b><span data-i18n="wlOptKitD"></span></span>
-                <span class="wl-option-price">39&nbsp;€<small data-i18n="wlOptKitPriceNote"></small></span>
+                <span class="wl-option-price">59&nbsp;€<small data-i18n="wlOptKitPriceNote"></small></span>
               </label>
               <label class="wl-option">
-                <input type="radio" name="interest" value="setup">
+                <input type="radio" name="interest" value="plus">
                 <span class="wl-option-copy"><b data-i18n="wlOptSetupT"></b><span data-i18n="wlOptSetupD"></span></span>
-                <span class="wl-option-price">39&nbsp;+&nbsp;79&nbsp;€<small data-i18n="wlOnce"></small></span>
+                <span class="wl-option-price">79&nbsp;€<small data-i18n="wlOptPlusPriceNote"></small></span>
               </label>
               <label class="wl-option">
                 <input type="radio" name="interest" value="bundle">
                 <span class="wl-option-copy"><b data-i18n="wlOptBundleT"></b><span data-i18n="wlOptBundleD"></span></span>
-                <span class="wl-option-price">99&nbsp;€<small data-i18n="wlOnce"></small></span>
+                <span class="wl-option-price">129&nbsp;€<small data-i18n="wlOptBundlePriceNote"></small></span>
               </label>
             </div>
           </fieldset>
           <fieldset class="wl-options">
-            <legend data-i18n="wlSkinsLegend"></legend>
-            <p class="wl-skins-hint" data-i18n="wlSkinsHint"></p>
-            <div class="wl-skin-group">
-              <h3 class="wl-skin-group-title" data-i18n="wlGroupPermanent"></h3>
+            <details class="wl-skins-details">
+              <summary data-i18n="wlSkinsLegend"></summary>
+              <p class="wl-skins-hint" data-i18n="wlSkinsHint"></p>
               <div class="wl-skin-grid">
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-window" value="window"><span>Window</span></label>
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-hytte" value="hytte"><span>Hytte</span></label>
@@ -822,24 +873,10 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-riviera" value="riviera"><span>Riviera</span></label>
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-komorebi" value="komorebi"><span>Komorebi</span></label>
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-celadon" value="celadon"><span>Celadon</span></label>
-              </div>
-            </div>
-            <div class="wl-skin-group">
-              <h3 class="wl-skin-group-title" data-i18n="wlGroupSeasons"></h3>
-              <div class="wl-skin-grid">
-              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-spring" value="spring"><span data-i18n="skinSpringLabel"></span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-summer" value="summer"><span data-i18n="skinSummerLabel"></span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-autumn" value="autumn"><span data-i18n="skinAutumnLabel"></span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-winter" value="winter"><span data-i18n="skinWinterLabel"></span></label>
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-seasons-pass" value="seasons-pass"><span data-i18n="seasonsPassLabel"></span></label>
-              </div>
-            </div>
-            <div class="wl-skin-group">
-              <h3 class="wl-skin-group-title" data-i18n="wlGroupPlus"></h3>
-              <div class="wl-skin-grid">
               <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-kitchen-wall-plus" value="kitchen-wall-plus"><span data-i18n="plusLabel"></span></label>
               </div>
-            </div>
+            </details>
           </fieldset>
           <div class="wl-email-row">
             <label class="wl-email-label" for="wlEmail" data-i18n="wlLabel"></label>
@@ -874,8 +911,8 @@ de: {
   title: "Kitchen Wall — Familienkalender im Browser: PC, Handy & Tablet",
   badge: "In Entwicklung · Testphase — noch nicht im Verkauf",
   h1: "Der Familienkalender an der Küchenwand. <span class='serif'>Ohne neues Gerät. Ohne Abo.</span>",
-  heroSub: "Kitchen Wall ist eine Web-App: Sie öffnet sich im Browser auf PC, Handy, Tablet und allem, was einen Browser hat — über einen geheimen Link, ohne Installation. An der Wand verwandelt sie ein Tablet, das ihr schon habt, in die Familienzentrale: Termine der nächsten 7 Tage, To-dos mit Zuständigkeit, Wetter, Schule, Kinder und Essen. Und das Herzstück, der Grund, warum es Kitchen Wall gibt: Ein KI-Assistent, den ihr schon nutzt, liest nach Zeitplan euer Gmail, zieht To-dos und Termine heraus und schlägt sie an der Wand zur Freigabe mit einem Tipp vor — ohne euer OK wird nichts eingetragen.",
-  priceNote: "einmalig · kein Abo",
+  heroSub: "Kitchen Wall ist eine Web-App: Sie macht aus einem Tablet, das ihr schon habt, die Familienzentrale an der Küchenwand — die nächsten 7 Tage, To-dos mit Zuständigkeit, Wetter, Schule, Kinderaufgaben und Essen — und öffnet sich auch auf Handy und PC. Ihr Herzstück: Ein KI-Assistent, den ihr schon nutzt, liest euer Gmail und schlägt To-dos und Termine an der Wand zur Freigabe mit einem Tipp vor. Ohne euer OK wird nichts eingetragen.",
+  priceNote: "einmalig · kein Abo · 49 € für Wartelisten-Mitglieder",
   cta: "Auf die Warteliste",
   ctaShort: "Warteliste",
   ctaHow: "So funktioniert es",
@@ -883,37 +920,42 @@ de: {
   chip1: "PC, Handy & Tablet — im Browser, ohne Installation",
   chip2: "Google-Konto + KI-Assistent mit geplanten Aufgaben",
   chip3: "Geführte Einrichtung, ca. 15 Min.",
-  caption: "Die echte Basisansicht der App, mit erfundenen Daten. Wetter und Schule auf Deutsch, Family, Kids und Food auf Englisch — die Sprache stellt ihr pro Bereich ein, wie sie in mehrsprachigen Familien wirklich gelebt wird.",
+  caption: "Die echte Basisansicht der App, mit erfundenen Daten. Wetter und Schule auf Deutsch, Family, Kids und Food auf Englisch — jeder Tab hat seine Sprache, und jedes Gerät kann es anders einstellen, wie es in mehrsprachigen Familien wirklich gelebt wird.",
   mockLight: "Hell", mockDark: "Dunkel", mockThemeLabel: "Ansicht der App: hell oder dunkel",
   howTitle: "So funktioniert es",
-  howSub: "Kein neues Gerät kaufen, kein Abo bei uns abschließen, nichts installieren. Ihr braucht: einen Browser — auf PC, Handy oder Tablet —, ein Google-Konto, WLAN, ca. 15 Minuten für die geführte Einrichtung und für den E-Mail-Reader im Zentrum einen KI-Assistenten, der geplante Aufgaben mit Zugriff auf euer Gmail ausführen kann (z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt). Der Kiosk-Modus ist für das Tablet an der Wand.",
-  step1T: "Link öffnen — überall, Kiosk an der Wand",
-  step1: "Kitchen Wall läuft im Browser: Derselbe geheime Link öffnet die App auf PC, Handy, Tablet und allem mit Browser — ohne Installation. Für die Wand reicht ein altes iPad oder Android-Tablet (eine abgespeckte Ansicht hält auch alte iPads flott); unsere Anleitung zeigt, wie dieses Wand-Tablet im Kiosk-Modus dauerhaft die Übersicht anzeigt — in der Küche, im Flur, wo ihr wollt.",
+  howSub: "Drei Schritte, ca. 15 Minuten, ohne Programmieren.",
+  needTitle: "Was ihr braucht",
+  need1T: "Einen Browser und ein Tablet für die Wand",
+  need1: "PC, Handy oder Tablet mit Browser. Für die Wand ein iPad oder Android-Tablet — alt darf es sein (Fire-Tablets noch nicht).",
+  need2T: "Ein Google-Konto",
+  need2: "Mit Google Kalender und Gmail, dazu WLAN und ca. 15 Minuten für die geführte Einrichtung.",
+  need3T: "Einen KI-Assistenten mit geplanten Aufgaben",
+  need3: "Einen, der euer Gmail nach Zeitplan lesen kann (z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt). Er ist Voraussetzung für den E-Mail-Reader, das Herzstück der App. Prüft bitte vor dem Eintragen, ob euer Assistent das kann.",
+  step1T: "Link überall öffnen",
+  step1: "Ein geheimer Link öffnet die App auf PC, Handy und Tablet — ohne Installation. An der Wand reicht ein altes iPad oder Android-Tablet im Kiosk-Modus.",
   step2T: "In eurem Google-Konto einrichten",
-  step2: "Ihr kopiert die Kitchen-Wall-Vorlage in euer eigenes Google-Konto, wählt eure Kalender, stellt Namen und Farben ein und richtet die geplante Reader-Aufgabe in eurem KI-Assistenten ein — mit der fertigen Reader-Anleitung und dem Prompt aus dem Kit. Schritt für Schritt erklärt, ohne Programmieren.",
+  step2: "Vorlage in euer Google-Konto kopieren, Kalender, Namen und Farben wählen und den fertigen Reader-Prompt in euren KI-Assistenten einfügen. Geführt, Schritt für Schritt.",
   step3T: "Jeden Morgen im Blick",
-  step3: "Beim Frühstück sehen alle: Wer muss wann wo sein, wer übernimmt was, wie wird das Wetter, was gibt es zu essen. Die Vorschläge aus euren E-Mails warten an der Wand: ein Tipp zum Freigeben, ein Tipp zum Verwerfen — ohne eure Freigabe landet nichts im Kalender oder auf der To-do-Liste. Kein „Hast du daran gedacht?“ mehr.",
-  featTitle: "Was Kitchen Wall zeigt — und warum es existiert",
+  step3: "Wer muss wann wo sein, wer übernimmt was, das Wetter, was es zu essen gibt — und die Vorschläge aus eurem Postfach: ein Tipp zum Freigeben, ein Tipp zum Verwerfen.",
+  featTitle: "Was Kitchen Wall kann",
   features: [
-    ["Familie: 7 Tage auf einen Blick", "Alle Termine der Familie aus euren Google-Kalendern — auch aus mehreren Kalendern — farblich pro Person: heute groß, die nächsten 7 Tage dahinter."],
-    ["Das Herzstück: Euer Postfach füllt die To-do-Liste", "Dafür wurde Kitchen Wall gebaut. Mehrmals am Tag liest eine geplante Aufgabe in eurem eigenen KI-Assistenten (z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt) euer Gmail, zieht To-dos und Termine heraus — Schulbrief, Zahnarzt-Erinnerung, Formular bis Freitag —, weist Mama, Papa oder „Wer kann“ zu und schlägt sie an der Wand vor. Ein Tipp gibt frei, ein Tipp verwirft; nichts wird ohne eure Freigabe automatisch in Kalender oder Liste eingetragen. Das Kit enthält die fertige Reader-Anleitung samt Prompt und die Einrichtungsanleitung für die geplante Aufgabe. Von Hand könnt ihr To-dos jederzeit zusätzlich eintragen."],
-    ["Wetter: heute & morgen, stündlich", "Stündliche Vorhersage für heute und morgen (06–20 Uhr, Daten von Open-Meteo) für euren einstellbaren Ort. Keine Wochenvorhersage — dafür genau die Stunden, die für Schulweg und Nachmittag zählen."],
-    ["Schule: Stundenpläne pro Kind", "Der Stundenplan jedes Kindes in einer eigenen Ansicht — was heute und diese Woche in der Schule ansteht, ohne Zettelwirtschaft."],
-    ["Kinder: Aufgaben & Belohnungen", "Kinder erledigen Aufgaben und verdienen damit Bildschirmzeit-Minuten und/oder Taschengeld. Jedes Kind hat sein eigenes Guthaben an der Wand — Bildschirmzeit einlösen oder Taschengeld auszahlen lassen, transparent für alle."],
-    ["Essen: Essensplan für sieben Tage", "Essensplan für sieben Tage mit Mittag- und Abendessen-Slots. Plus Ideen aus eurer Essensgeschichte. Die Einkaufsliste ist getrennt davon (sie wird nicht automatisch aus dem Essensplan erstellt) und schlägt Artikel aus eurer Einkaufshistorie vor, sortiert nach Häufigkeit."],
-    ["Im Browser überall: PC, Handy & Tablet", "Web-App ohne Installation: Der geheime Link öffnet Kitchen Wall auf PC, Handy, Tablet und allem, was einen Browser hat. Der Kiosk-Modus ist speziell für ein Tablet an der Wand. Zugang über einen geheimen Link; eine abgespeckte Ansicht hält auch alte iPads flott. Kitchen Wall läuft in eurem Google-Konto — keine zentrale Datenbank von uns, und wir sehen eure E-Mails und Termine nicht."],
-    ["Sprache pro Bereich — gemischt wie zu Hause", "Wetter und Schule auf Deutsch für die Kinder, Family, Kids und Food auf Englisch für die Eltern: Jede Ansicht spricht die Sprache, die bei euch für sie gilt. Für mehrsprachige Familien gebaut, nicht nachträglich übersetzt."],
-    ["Gerätemodi: Wand, Laptop & Handy", "Kitchen Wall erkennt pro Gerät automatisch, ob es an der Wand, auf dem Laptop oder auf dem Handy läuft, und passt die Ansicht entsprechend an."],
-    ["Designs live ansehen, pro Gerät wählen", "Jedes der elf Designs könnt ihr in der App live ansehen, bevor ihr es kauft. Das gewählte Design gilt pro Gerät — die Lizenz gilt für die ganze Familie."],
-    ["Einstellungen sichern & wiederherstellen", "Sichert eure Einstellungen und stellt sie bei Bedarf wieder her, statt alles neu einzurichten."],
-    ["Selbst gehostete Schriften, Daten bei euch", "Die Schriften werden selbst gehostet, ohne Font-CDN. Eure Daten bleiben in eurem Google-Konto."],
-    ["Geplant nach Version 1 (Roadmap)", "Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen — geplant, nicht Teil von Version 1."],
-    ["Updates inklusive", "12 Monate Updates sind im Preis enthalten, falls Google etwas ändert. Danach läuft eure Version einfach weiter."]
+    ["Familie: 7 Tage auf einen Blick", "Termine aus mehreren Google-Kalendern, farblich pro Person: heute groß, die nächsten 7 Tage dahinter."],
+    ["Euer Postfach füllt die To-do-Liste", "Euer eigener KI-Assistent liest mehrmals am Tag euer Gmail, zieht Schulbrief oder Zahnarzt-Erinnerung heraus, weist Mama, Papa oder „Wer kann“ zu und schlägt es an der Wand vor. Ein Tipp gibt frei, ein Tipp verwirft; ohne euer OK wird nichts eingetragen."],
+    ["Auch mit WhatsApp (optional)", "Fügt eine WhatsApp-Nachricht oder beliebigen Text an der Wand ein, und daraus wird ein Vorschlag. Kann euer KI-Assistent WhatsApp Web öffnen, liest er zusätzlich die Klassen- oder Kita-Gruppen, die ihr nennt, nur lesend; sonst wird in WhatsApp nichts angefasst."],
+    ["Wand, Laptop und Handy", "Die App erkennt das Gerät: groß und ohne Scrollen an der Wand, kompakt auf dem Laptop, eine Spalte auf dem Handy."],
+    ["Geburtstage", "Countdowns auf der Familien-Seite; am Tag selbst feiert der kostenlose Geburtstagsmodus mit."],
+    ["Wetter: heute & morgen, stündlich", "06–20 Uhr für euren Ort, genau die Stunden, die für Schulweg und Nachmittag zählen."],
+    ["Schule: Stundenplan pro Kind", "Was heute und diese Woche ansteht, ohne Zettelwirtschaft."],
+    ["Kinder: Aufgaben & Belohnungen", "Aufgaben bringen Bildschirmzeit-Minuten und/oder Taschengeld, mit Guthaben pro Kind."],
+    ["Essen: Essensplan für sieben Tage", "Mittag- und Abendessen-Slots mit Ideen aus eurer Historie, dazu eine getrennte Einkaufsliste."],
+    ["Jeder Tab in seiner eigenen Sprache", "Wählt für jeden Tab einzeln Deutsch, Italienisch, Englisch oder Französisch, für die ganze Familie oder nur für ein einzelnes Gerät. Zum Beispiel Deutsch für Wetter und Schule auf dem Tablet der Kinder, Englisch auf dem Handy der Eltern. Auch die Einrichtung startet in der Sprache des Geräts. Für mehrsprachige Familien gebaut."],
+    ["Eure Daten bleiben bei euch", "Alles läuft in eurem eigenen Google-Konto, und eure Einstellungen werden in eurer eigenen Tabelle gesichert. Wir haben keinen Server und sehen eure E-Mails, Chats und Termine nie."],
+    ["Später (nicht in Version 1)", "Schulferien-Countdown, Fire-Tablet-Unterstützung, Essensplan mit Einkaufsliste verknüpft."]
   ],
   cmpTitle: "Warum nicht einfach ein fertiges Gerät kaufen?",
   cmpSub: "Könnt ihr — die gibt es, sie sind nur teuer, oft mit Abo, und die bekanntesten werden hier gar nicht verkauft.",
   products: [
-    {name:"Kitchen Wall", price:"39 €", sub:"Einführungspreis, danach 49 € · einmalig", tag:"Dieses Projekt", items:["Kein Abo, keine monatlichen Kosten","Öffnet sich im Browser: PC, Handy & Tablet (Kiosk-Modus fürs Wand-Tablet)","Daten bleiben in euren Konten","E-Mail-Reader inklusive: Vorschläge an der Wand, Freigabe mit einem Tipp","Deutsch, Italienisch, Englisch, Französisch","Einrichtung optional +79 € · Bundle inkl. Kitchen Wall Plus 99 €"]},
+    {name:"Kitchen Wall", price:"59 €", sub:"einmalig · 49 € für Wartelisten-Mitglieder", tag:"Dieses Projekt", items:["Kein Abo, keine monatlichen Kosten","Öffnet sich im Browser; Kiosk-Modus fürs Wand-Tablet","E-Mail-Reader inklusive, Freigabe mit einem Tipp","Deutsch, Italienisch, Englisch, Französisch"]},
     {name:"Zenframe", price:"229–329 €", sub:"Gerät inkl. Display · 1 Jahr Abo inklusive", items:["Danach 8,99 € pro Monat","Eigenes Display, nichts wiederverwendet","Deutsche App, Schulferien nach Bundesland"]},
     {name:"Dæly", price:"299 €", sub:"Gerät inkl. 15,6-Zoll-Display", items:["Kein Abo (laut Herstellervergleich)","Eigenes Display, nichts wiederverwendet","Aus Österreich, für den DACH-Raum"]},
     {name:"Skylight", price:"ab 149,99 $", sub:"Gerät · Plus-Abo 79 $ pro Jahr", items:["In Deutschland und Italien nicht erhältlich","Viele Funktionen nur im Abo","Konto und Daten beim Anbieter in den USA"]}
@@ -921,74 +963,61 @@ de: {
   cmpFoot: "Preise der Mitbewerber: Stand Dezember 2026, Angaben der Hersteller bzw. deren Vergleichsseiten, ohne Gewähr. Kitchen Wall ist noch in Entwicklung — der Vergleich zeigt, wogegen wir antreten, nicht ein fertiges Produkt.",
   priceTitle: "Ein Preis, einmalig",
   plan: [
-    "Kitchen-Wall-Vorlage für euer Google-Konto (alle fünf Bereiche)",
-    "Familie (7 Tage, mehrere Kalender), Wetter heute & morgen stündlich, Stundenpläne pro Kind",
-    "Kinderaufgaben mit Belohnungen: Bildschirmzeit und/oder Taschengeld, Guthaben pro Kind",
-    "Essensplan für sieben Tage mit Mittag- und Abendessen-Slots und getrennte Einkaufsliste mit Vorschlägen aus eurer Historie",
-    "Schritt-für-Schritt-Anleitung, inkl. Kiosk-Modus fürs Wand-Tablet, geheimem Link (öffnet auf PC, Handy & Tablet) und Ansicht für alte iPads",
-    "Namen, Farben und Kalender frei einstellbar · 12 Monate Updates inklusive",
+    "Vorlage für euer Google-Konto: Familie, Wetter, Schule, Kinder, Essen",
     "E-Mail-Reader inklusive — Vorschläge an der Wand, Freigabe mit einem Tipp",
-    "Barrierefreiheit inklusive: große Schrift und hoher Kontrast als Einstellung — nie ein kostenpflichtiges Extra",
-    "Kein Abo — danach läuft eure Version einfach weiter"
+    "Schritt-für-Schritt-Anleitung inkl. Kiosk-Modus und Ansicht für alte iPads",
+    "Namen, Farben und Kalender frei einstellbar · 12 Monate Updates",
+    "Barrierefreiheit inklusive: große Schrift und hoher Kontrast, nie ein Extra"
   ],
-  setupT: "Lieber machen lassen?",
-  setupStandaloneT: "Einrichtung allein dazubuchen",
-  setupText: "Optionaler Videoanruf (ca. 45 Minuten): Wir gehen die Installation gemeinsam durch, bis alles an eurer Wand läuft — zum Kit dazu, einmalig.",
-  bundleT: "Alles zusammen: Bundle",
-  bundleBadge: "Spart am meisten",
-  bundleText: "Kit + Einrichtungs-Videoanruf + Kitchen Wall Plus (alle elf Designs und künftige inklusive, die vier Jahreszeiten schalten automatisch um, pro Gerät abschaltbar; Plus allein 19 € zum Launch, danach 24,90 €), einmalig 99 € insgesamt statt Kit, Einrichtung und Plus einzeln.",
+  setupT: "Mehr als das Kit?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Jedes Design — alle elf und jedes künftige — mit automatisch wechselnden Jahreszeiten. Ihr richtet es selbst mit der Anleitung ein.",
+  bundleT: "Gemeinsam eingerichtet",
+  bundleBadge: "Persönliche Einrichtung",
+  bundleText: "Kit + Plus + ein 45-minütiger Videoanruf, bei dem wir alles gemeinsam einrichten, bis es an eurer Wand läuft.",
   setupNote: "Nur wenige Einrichtungsplätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
   skinsBadge: "11 Designs · live in der App ansehen",
   skinsTitle: "Designs („Skins“) — fertig",
-  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Hell/Dunkel nach Systemeinstellung und Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung und funktionieren mit jedem Design, nie als kostenpflichtiges Extra. Dazu kommen elf fertige, optionale Designs — sieben dauerhafte und vier saisonale — rein optisch, mit exakt denselben Funktionen. Jedes Design könnt ihr in der App live ansehen, bevor ihr es kauft. Einzelne Designs kosten 4,90 € einmalig, Window 6,90 € einmalig; die vier Jahreszeiten gibt es nur zusammen im Seasons Pass für 9,90 € einmalig. Dazu ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo.",
+  skinsText: "Das Basisdesign ist im Preis enthalten. Dazu elf optionale Designs — rein optisch, gleiche Funktionen —, die ihr vor dem Kauf live in der App ansehen könnt. Alles einmalig, kein Abo.",
   skins: [
-    ["Basisdesign + Barrierefreiheit", "inklusive", "das Glas-Design oben, mit großer Schrift und hohem Kontrast als Einstellung — Barrierefreiheit gehört zur Basis, nicht hinter eine Bezahlschranke"],
-    ["Window", "6,90 €", "Glas über dem Himmel von heute; Regen, Schnee, Sonnenaufgang und Nacht inklusive — das Schaustück, es folgt dem echten Himmel"],
-    ["Hytte", "4,90 €", "norwegische Hüttenruhe, Fjordblau und Wollwärme"],
-    ["Kids’ Room", "4,90 €", "Konfetti und Pastellfarben, eine Farbe pro Bereich, Nachtlicht-Dunkelmodus"],
-    ["Paper", "4,90 €", "eine gedruckte Seite: Tintenlinien, Antworten in Serifenschrift, fast keine Farbe"],
-    ["Riviera", "4,90 €", "Kalkputz, Terracotta und Kobalt, ein Küchentisch im Süden"],
-    ["Komorebi", "4,90 €", "Sonnenlicht durch Blätter, das über papierweiße Karten driftet"],
-    ["Celadon", "4,90 €", "glänzende Jadeglasur auf Porzellan"],
-    ["Frühling", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — nur zusammen im Seasons Pass"],
-    ["Sommer", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — nur zusammen im Seasons Pass"],
-    ["Herbst", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — nur zusammen im Seasons Pass"],
-    ["Winter", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — mit Adventsgirlande und Countdown, nur zusammen im Seasons Pass"],
-    ["Geburtstagsmodus", "gratis", "Luftballons und Konfetti am Geburtstag eines Kindes, automatisch aus dem Geburtstags-Countdown — ein Geschenk, kein Produkt"]
+    ["Basisdesign + Barrierefreiheit", "inklusive", "das Glas-Design oben, mit Hell/Dunkel sowie großer Schrift und hohem Kontrast als Einstellung"],
+    ["Window", "6,90 €", "Glas über dem Himmel von heute: Regen, Schnee, Sonnenaufgang und Nacht — das Schaustück"],
+    ["Sechs weitere Designs", "je 4,90 €", "Hytte (nordische Ruhe), Kids’ Room (Konfetti und Pastell), Paper (eine gedruckte Seite), Riviera (Kalkputz und Kobalt), Komorebi (Licht durch Blätter), Celadon (Jadeglasur)"],
+    ["Vier Jahreszeiten", "9,90 € im Set", "Frühling, Sommer, Herbst und Winter, die von selbst umschalten"],
+    ["Geburtstagsmodus", "gratis", "Luftballons und Konfetti am Geburtstag eines Kindes"]
   ],
   faqTitle: "Ehrliche Antworten",
   faq: [
-    ["Was genau brauche ich? Und wo läuft es?", "Ehrlich und vollständig: einen Browser (Kitchen Wall ist eine Web-App und öffnet sich über einen geheimen Link auf PC, Handy, Tablet und allem, was einen Browser hat — ohne Installation; für die Wand empfiehlt sich ein iPad oder Android-Tablet, alt darf es sein, Fire-Tablets werden in Version 1 noch nicht unterstützt, im Kiosk-Modus, mit abgespeckter Ansicht für alte iPads); ein Google-Konto mit Google Kalender und Gmail; WLAN; ca. 15 Minuten geführte Einrichtung, Schritt für Schritt mit Screenshots; und einen KI-Assistenten, der geplante Aufgaben mit Zugriff auf euer Gmail ausführen kann — z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt. Der KI-Assistent ist keine Option, sondern Voraussetzung für den E-Mail-Reader, das Herzstück der App. Kein neues Gerät und kein Abo bei uns; euer KI-Tarif ist nicht im Kit enthalten."],
-    ["Muss ich programmieren können?", "Nein. Ihr kopiert eine fertige Vorlage in euer Google-Konto, fügt die fertige Reader-Anleitung samt Prompt aus dem Kit ein und folgt der Anleitung. Ehrlich dazu gehört: Es sind ein paar Klicks in Google-Oberflächen, die man sonst nie öffnet. Wer darauf keine Lust hat, kann die Einrichtung dazubuchen."],
-    ["Was kostet die Einrichtung durch euch — und was ist das Bundle?", "Die Einrichtung allein kostet einmalig 79 € zusätzlich zum Kit: ein Videoanruf (ca. 45 Minuten), bei dem wir alles gemeinsam einrichten, bis es an eurer Wand läuft. Oder ihr nehmt das Bundle für einmalig 99 € insgesamt: Kit, Einrichtungs-Videoanruf und Kitchen Wall Plus zusammen: alle elf Designs und künftige inklusive, die vier Jahreszeiten schalten automatisch um, pro Gerät abschaltbar; Plus allein kostet 19 € zum Launch, danach 24,90 €. Kein Abo in beiden Fällen."],
-    ["Liest Kitchen Wall meine E-Mails? Wer genau?", "Euer eigener KI-Assistent tut es — nicht wir. Das ist der Grund, warum es diese App gibt: Eine geplante Aufgabe in eurem KI-Assistenten (z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt) liest mehrmals am Tag euer Gmail, zieht To-dos und Termine heraus und schlägt sie an der Wand vor. Ihr gebt mit einem Tipp frei oder verwerft sie; ohne eure Freigabe wird nichts automatisch in Kalender oder To-do-Liste eingetragen. Eure E-Mails bleiben in euren Konten; wir betreiben keinen Server damit und sehen sie nie. Das Kit enthält die fertige Reader-Anleitung samt Prompt; die Einrichtung ist Teil der geführten ca. 15 Minuten. Prüft bitte vor dem Eintragen, ob euer Assistent das kann."],
-    ["Was enthält Version 1 — und was nicht?", "Enthalten: die fünf Bereiche — Familie mit Terminen der nächsten 7 Tage aus euren Google-Kalendern (mehrere Kalender möglich), To-dos mit Zuständigkeit und der E-Mail-Reader im Zentrum (Vorschläge an der Wand, Freigabe mit einem Tipp, nichts ohne Freigabe); Wetter heute und morgen stündlich (Open-Meteo, Ort einstellbar, keine Wochenvorhersage); Schule mit Stundenplänen pro Kind; Kinder mit Aufgaben, die Bildschirmzeit-Minuten und/oder Taschengeld verdienen, Guthaben pro Kind, Einlösen/Auszahlen; Essen mit Essensplan für sieben Tage mit Mittag- und Abendessen-Slots (Ideen aus eurer Historie) und getrennter Einkaufsliste mit Vorschlägen aus eurer Einkaufshistorie (nicht aus dem Essensplan erzeugt). Zugang über geheimen Link, abgespeckte Ansicht für alte iPads. Nicht enthalten, aber als Roadmap geplant: Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen."],
-    ["Wo liegen unsere Familiendaten?", "In euren eigenen Konten: Termine und To-dos in eurem Google-Konto, eure E-Mails in eurem Gmail. Kitchen Wall ist eine Vorlage, die bei euch läuft — wir betreiben keinen Server mit euren E-Mails oder Terminen und sehen sie auch nicht."],
-    ["Können verschiedene Geräte verschiedene Designs zeigen?", "Ja. Das Design wird pro Gerät gewählt, die Lizenz gilt für die ganze Familie — die Wand kann also anders aussehen als das Handy. Jedes Design könnt ihr vor dem Kauf live in der App ansehen. Mit Kitchen Wall Plus schalten die vier Jahreszeiten automatisch um; pro Gerät lässt sich das abschalten."],
-    ["Wann kann ich es kaufen?", "Das entscheidet diese Testphase. Wenn sich in den nächsten Wochen genug Familien auf die Warteliste setzen, bauen wir die erste Version und melden uns bei allen Eingetragenen. Wenn nicht, gibt es eine ehrliche Absage statt eines halbfertigen Produkts. Jetzt zahlt ihr nichts."],
-    ["Was, wenn Google etwas ändert?", "12 Monate Updates sind inklusive. Danach läuft eure installierte Version weiter, solange Google die Grundlagen nicht abschaltet — eine Garantie für immer kann bei einem Einmalpreis niemand ehrlich geben, und ein Abo wollen wir euch nicht verkaufen."]
+    ["Muss ich programmieren können?", "Nein. Ihr kopiert eine fertige Vorlage in euer Google-Konto und folgt der Anleitung — ein paar Klicks in Google-Oberflächen, die man sonst nie öffnet. Wer darauf keine Lust hat, wählt „Gemeinsam eingerichtet“ (129 €)."],
+    ["Wer liest meine E-Mails, und wo liegen unsere Daten?", "Euer eigener KI-Assistent liest sie (und nur, wenn ihr es einrichtet, die WhatsApp-Gruppen, die ihr nennt), nicht wir. Alles liegt in eurem Google-Konto; wir betreiben keinen Server mit euren E-Mails oder Terminen und sehen sie nie. Ohne eure Freigabe wird nichts in Kalender oder Liste eingetragen."],
+    ["Können verschiedene Geräte verschiedene Designs zeigen?", "Ja. Das Design wird pro Gerät gewählt, die Lizenz gilt für die ganze Familie — die Wand kann also anders aussehen als das Handy."],
+    ["Wann kann ich es kaufen?", "Das entscheidet diese Testphase. Wenn sich in den nächsten Wochen genug Familien auf die Warteliste setzen, bauen wir die erste Version und melden uns bei allen Eingetragenen. Wenn nicht, gibt es eine ehrliche Absage. Jetzt zahlt ihr nichts."],
+    ["Was, wenn Google etwas ändert?", "12 Monate Updates sind inklusive. Danach läuft eure Version weiter, solange Google die Grundlagen nicht abschaltet — für immer kann bei einem Einmalpreis niemand ehrlich garantieren."]
   ],
   wlTitle: "Auf die Warteliste",
-  wlText: "Tragt euch ein und wählt unten, wofür ihr euch interessiert — nur das Kit, Kit mit Einrichtung oder das Bundle. Unverbindlich und kostenlos: Genau dieses Signal entscheidet, ob und was wir bauen — kreuzt gleich auch die Designs an, die euch interessieren.",
+  wlText: "Hinterlasst eure E-Mail-Adresse und sagt uns, wofür ihr euch interessiert. Unverbindlich und kostenlos — dieses Signal entscheidet, ob und was wir bauen.",
   wlLabel: "Eure E-Mail-Adresse",
   wlButton: "Per E-Mail eintragen",
   wlNote: "Der Button öffnet euer E-Mail-Programm mit fertiger Nachricht an",
   wlPlaceholder: "name@beispiel.de",
-  interestSetup: "Interesse an Kit + Einrichtung",
-  interestBundle: "Interesse am Bundle",
+  interestSetup: "Interesse an Kit + Plus",
+  interestBundle: "Interesse an „Gemeinsam eingerichtet“",
   wlInterestLegend: "Wofür interessiert ihr euch?",
   wlOptKitT: "Nur das Kit",
   wlOptKitD: "Ihr richtet es mit der geführten Anleitung selbst ein.",
-  wlOptKitPriceNote: "danach 49 €",
-  wlOptSetupT: "Kit + Einrichtung",
-  wlOptSetupD: "Kit plus Videoanruf, bei dem wir die Einrichtung gemeinsam machen.",
-  wlOptBundleT: "Bundle: alles zusammen",
-  wlOptBundleD: "Kit, Einrichtungs-Videoanruf und Kitchen Wall Plus (alle elf Designs, künftige inklusive, vier Jahreszeiten schalten automatisch um; Plus allein 19 € zum Launch, danach 24,90 €).",
+  wlOptKitPriceNote: "Warteliste: 49 €",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "Dazu jedes Design, selbst eingerichtet.",
+  wlOptBundleT: "Gemeinsam eingerichtet",
+  wlOptBundleD: "Kit, Plus und ein Einrichtungs-Videoanruf.",
   wlOnce: "einmalig",
-  skinsBundleTitle: "Kitchen Wall Plus — alle Designs für 19 € zum Launch, danach 24,90 €",
-  skinsBundleText: "Plus schaltet jedes Design frei — alle elf, die vier Jahreszeiten und alle künftigen Designs — für 19 € einmalig zum Launch, danach 24,90 € einmalig. Die Jahreszeiten schalten dann von selbst um; pro Gerät lässt sich das abschalten. Die einzelnen Designs plus Seasons Pass würden zusammen ca. 46 € kosten — Plus kostet also etwa die Hälfte. Der Geburtstagsmodus ist gratis, Hell/Dunkel nach System und Barrierefreiheit sind im Basisdesign inklusive. Das 99-€-Bundle oben enthält Plus bereits, zusammen mit Kit und Einrichtung.",
-  wlSkinsLegend: "Welche Designs interessieren euch?",
-  wlSkinsHint: "Mehrfachauswahl möglich, ganz unverbindlich — einzelne Designs 4,90 € einmalig, Window 6,90 € einmalig, Seasons Pass mit allen vier Jahreszeiten 9,90 € einmalig (eine einzelne Jahreszeit wäre nur drei Monate nutzbar, deshalb nur im Set), oder alles mit Kitchen Wall Plus für 19 € zum Launch, danach 24,90 €. Eure Auswahl wird in die Wartelisten-E-Mail übernommen.",
+  mailOptPlus: "Kit + Plus (79 €; 69 € für Wartelisten-Mitglieder)",
+  wlOptBundlePriceNote: "Warteliste: 119 €",
+  wlOptPlusPriceNote: "Warteliste: 69 €",
+  skinsBundleTitle: "Kitchen Wall Plus — alle Designs, 19 € zum Launch, danach 24,90 €",
+  skinsBundleText: "Alle elf Designs und jedes künftige, die Jahreszeiten schalten automatisch um (pro Gerät abschaltbar). Etwa halb so teuer wie einzeln. In den beiden größeren Paketen oben enthalten.",
+  wlSkinsLegend: "Welche Designs interessieren euch? (optional)",
+  wlSkinsHint: "Beliebig ankreuzen, unverbindlich — die Auswahl kommt in die Wartelisten-E-Mail.",
   wlGroupPermanent: "Dauerhafte Designs",
   wlGroupSeasons: "Jahreszeiten",
   wlGroupPlus: "Alles zusammen",
@@ -996,12 +1025,11 @@ de: {
   skinSummerLabel: "Sommer",
   skinAutumnLabel: "Herbst",
   skinWinterLabel: "Winter",
-  seasonsPassLabel: "Seasons Pass — alle vier Jahreszeiten im Set (9,90 € einmalig)",
-  plusLabel: "Kitchen Wall Plus — alle Designs inkl. Jahreszeiten und künftiger Designs (19 € zum Launch, danach 24,90 €, einmalig)",
+  seasonsPassLabel: "Vier Jahreszeiten (Set)",
+  plusLabel: "Kitchen Wall Plus (alle Designs)",
   mailSkinsNone: "noch keine Auswahl (Basisdesign reicht erst mal)",
-  mailOptKit: "Nur das Kit (39 € Einführungspreis, danach 49 €)",
-  mailOptSetup: "Kit + Einrichtung (39 € + 79 €)",
-  mailOptBundle: "Bundle (99 €, inkl. Einrichtung und Kitchen Wall Plus)",
+  mailOptKit: "Nur das Kit (59 €; 49 € für Wartelisten-Mitglieder)",
+  mailOptBundle: "Gemeinsam eingerichtet: Kit, Plus und Einrichtungsanruf (129 €; 119 € für Wartelisten-Mitglieder)",
   footText: "Kitchen Wall — ein Familienprojekt in Entwicklung, noch kein fertiges Produkt.",
   impressum: "Impressum",
   privacy: "Datenschutz",
@@ -1027,12 +1055,6 @@ de: {
         ["Bibliotheksbücher zurückbringen","any","Fällig Do, 14. Mai"]
       ], done:["Brotdosen für morgen vorbereiten","mum"]},
       weather: {title:"Wetter heute",meta:"Lindenfeld · Stand 07:35 Uhr",temp:"9°",desc:"Regen ab Nachmittag",sub:"Höchstens 12°, mindestens 7°",facts:["Regen: 60 %","Wind: 14 km/h","Regen ab 15 Uhr"],hours:[["9 Uhr","9°","10 %","cloud"],["11 Uhr","10°","10 %","cloud"],["13 Uhr","11°","30 %","cloud"],["15 Uhr","10°","70 %","rain"],["17 Uhr","9°","80 %","rain"],["19 Uhr","8°","60 %","rain"]],wearTitle:"Was ziehe ich heute an?",wearHead:"Kühl, später Regen.",wear:[["jacket","Regenjacke"],["shoe","Feste Schuhe"],["umbrella","Schirm einpacken"]]},
-      school: {title:"Stundenpläne", rows:[
-        ["heute","Mia: Mathe, Deutsch, Sport — Turnbeutel!","kid"],
-        ["heute","Leo: Sachkunde, Kunst, Musik","kid"],
-        ["morgen","Mia: Englisch, Mathe, Schwimmen","kid"],
-        ["morgen","Leo: Deutsch, Mathe, Sport","kid"]
-      ]},
       kids: {title:"Aufgaben & Guthaben", todoHead:"Guthaben — einlösen oder auszahlen", rows:[
         ["Mia","Zimmer aufräumen — +15 Min. Bildschirmzeit","kid"],
         ["Leo","Tisch decken — +50 Cent Taschengeld","kid"],
@@ -1041,14 +1063,6 @@ de: {
       ], todos:[
         ["Mia: 45 Min. Bildschirmzeit · 2,50 €","kid"],
         ["Leo: 20 Min. Bildschirmzeit · 1,00 €","kid"]
-      ]},
-      food: {title:"Essensplan: Mittag & Abend, sieben Tage", todoHead:"Einkaufsliste — getrennt, Vorschläge aus eurer Historie", rows:[
-        ["heute Mittag","Salat & Brot","any"],
-        ["heute Abend","Suppe (Idee aus eurer Historie)","any"],
-        ["morgen Mittag","Pasta mit Tomatensauce","mum"],
-        ["morgen Abend","Reis, Gemüse, Hähnchen","dad"]
-      ], todos:[
-        ["Tomaten, Mozzarella, Basilikum — oft gekauft","any"]
       ]}
     }
   }
@@ -1057,8 +1071,8 @@ it: {
   title: "Kitchen Wall — Calendario di famiglia nel browser: PC, telefono e tablet",
   badge: "In sviluppo · Fase di test — non ancora in vendita",
   h1: "Il calendario di famiglia sul muro della cucina. <span class='serif'>Senza un nuovo dispositivo. Senza abbonamento.</span>",
-  heroSub: "Kitchen Wall è una web app: si apre nel browser su PC, telefono, tablet e tutto ciò che ha un browser — tramite un link segreto, senza installazione. Sul muro trasforma un tablet che avete già nella centrale della famiglia: impegni dei prossimi 7 giorni, cose da fare con un responsabile, meteo, scuola, compiti dei bambini con ricompense e pasti. E il cuore, il motivo per cui Kitchen Wall esiste: un assistente IA che già usate legge il vostro Gmail a orari pianificati, ne estrae cose da fare e impegni e li propone sul muro per l’approvazione con un tocco — senza il vostro OK non viene inserito nulla.",
-  priceNote: "una tantum · nessun abbonamento",
+  heroSub: "Kitchen Wall è una web app: trasforma un tablet che avete già nella centrale della famiglia sul muro della cucina — i prossimi 7 giorni, cose da fare con un responsabile, meteo, scuola, compiti dei bambini e cibo — e si apre anche su telefono e PC. Il suo cuore: un assistente IA che già usate legge il vostro Gmail e propone sul muro cose da fare e impegni, da approvare con un tocco. Senza il vostro OK non viene aggiunto nulla.",
+  priceNote: "una tantum · nessun abbonamento · 49 € per gli iscritti alla lista d’attesa",
   cta: "Iscrivetevi alla lista d’attesa",
   ctaShort: "Lista d’attesa",
   ctaHow: "Come funziona",
@@ -1066,37 +1080,42 @@ it: {
   chip1: "PC, telefono e tablet — nel browser, senza installazione",
   chip2: "Account Google + assistente IA con attività pianificate",
   chip3: "Installazione guidata, circa 15 min.",
-  caption: "La vera vista di base dell’app, con dati inventati. Wetter e Schule in tedesco, Family, Kids e Food in inglese — la lingua si imposta per sezione, come si vive davvero nelle famiglie multilingue.",
+  caption: "La vera vista di base dell’app, con dati inventati. Wetter e Schule in tedesco, Family, Kids e Food in inglese — ogni scheda ha la sua lingua e ogni dispositivo può sceglierla diversamente, come si vive davvero nelle famiglie multilingue.",
   mockLight: "Chiaro", mockDark: "Scuro", mockThemeLabel: "Vista dell’app: chiara o scura",
   howTitle: "Come funziona",
-  howSub: "Niente nuovo dispositivo da comprare, niente abbonamento con noi, niente da installare. Vi servono: un browser — su PC, telefono o tablet —, un account Google, il Wi-Fi, circa 15 minuti per l’installazione guidata e, per il lettore e-mail al centro dell’app, un assistente IA in grado di eseguire attività pianificate con accesso al vostro Gmail (ad es. le attività pianificate di Muse o un agente simile che già usate). La modalità kiosk è per il tablet sul muro.",
-  step1T: "Aprite il link ovunque — kiosk sul muro",
-  step1: "Kitchen Wall gira nel browser: lo stesso link segreto apre l’app su PC, telefono, tablet e tutto ciò che ha un browser — senza installazione. Per il muro basta un vecchio iPad o un tablet Android (una vista alleggerita mantiene fluidi anche i vecchi iPad); la nostra guida spiega come far funzionare quel tablet da muro in modalità kiosk, sempre acceso con la panoramica — in cucina, in corridoio, dove volete.",
+  howSub: "Tre passi, circa 15 minuti, senza programmare.",
+  needTitle: "Cosa vi serve",
+  need1T: "Un browser e un tablet per il muro",
+  need1: "PC, telefono o tablet con browser. Per il muro un iPad o tablet Android — anche vecchio (tablet Fire non ancora).",
+  need2T: "Un account Google",
+  need2: "Con Google Calendar e Gmail, più Wi-Fi e circa 15 minuti per l’installazione guidata.",
+  need3T: "Un assistente IA con attività pianificate",
+  need3: "Uno che possa leggere il vostro Gmail a orari pianificati (ad es. le attività pianificate di Muse o un agente simile che già usate). È indispensabile per il lettore e-mail, il cuore dell’app. Verificate che il vostro lo permetta prima di iscrivervi.",
+  step1T: "Aprite il link ovunque",
+  step1: "Un unico link segreto apre l’app su PC, telefono e tablet — senza installazione. Sul muro basta un vecchio iPad o tablet Android in modalità kiosk.",
   step2T: "Installazione nel vostro account Google",
-  step2: "Copiate il modello Kitchen Wall nel vostro account Google, scegliete i calendari, impostate nomi e colori e create l’attività pianificata del lettore nel vostro assistente IA — con le istruzioni e il prompt già pronti inclusi nel kit. Spiegato passo dopo passo, senza programmare.",
+  step2: "Copiate il modello nel vostro account Google, scegliete calendari, nomi e colori e inserite il prompt del lettore, già pronto, nel vostro assistente IA. Guidato, passo dopo passo.",
   step3T: "Tutto sott’occhio ogni mattina",
-  step3: "A colazione tutti vedono: chi deve essere dove e quando, chi si occupa di cosa, che tempo farà, cosa si mangia. Le proposte dalle vostre e-mail aspettano sul muro: un tocco per approvare, un tocco per scartare — senza la vostra approvazione nulla finisce nel calendario o nella lista. Basta con «te l’eri ricordato?».",
-  featTitle: "Cosa mostra Kitchen Wall — e perché esiste",
+  step3: "Chi deve essere dove, chi fa cosa, il meteo, cosa c’è per cena — e i suggerimenti dalla vostra posta: un tocco per approvare, un tocco per scartare.",
+  featTitle: "Cosa fa Kitchen Wall",
   features: [
-    ["Famiglia: 7 giorni a colpo d’occhio", "Tutti gli impegni della famiglia dai vostri calendari Google — anche da più calendari — con un colore per persona: oggi in grande, i prossimi 7 giorni dietro."],
-    ["Il cuore: la vostra casella e-mail riempie la lista", "Kitchen Wall è nato per questo. Più volte al giorno, un’attività pianificata nel vostro assistente IA (ad es. le attività pianificate di Muse o un agente simile che già usate) legge il vostro Gmail, ne estrae cose da fare e impegni — lettera della scuola, promemoria del dentista, modulo entro venerdì —, assegna Mamma, Papà o «Chi può» e li propone sul muro. Un tocco approva, un tocco scarta; nulla viene inserito automaticamente nel calendario o nella lista senza la vostra approvazione. Il kit include le istruzioni e il prompt già pronti per il lettore e la guida per creare l’attività pianificata. A mano potete comunque aggiungere cose da fare in qualsiasi momento."],
-    ["Meteo: oggi e domani, ora per ora", "Previsioni orarie per oggi e domani (06–20, dati Open-Meteo) per la località che impostate voi. Nessuna previsione settimanale — ma esattamente le ore che contano per la scuola e il pomeriggio."],
-    ["Scuola: orari per ogni bambino", "L’orario scolastico di ogni bambino in una vista dedicata — cosa succede oggi e questa settimana a scuola, senza foglietti volanti."],
-    ["Bambini: compiti e ricompense", "I bambini svolgono compiti e guadagnano minuti di tempo-schermo e/o paghetta. Ogni bambino ha il proprio saldo sul muro — riscattare il tempo-schermo o farsi pagare la paghetta, in modo trasparente per tutti."],
-    ["Pasti: menu per sette giorni", "Menu per sette giorni con slot per pranzo e cena. Più idee dalla vostra storia dei pasti. La lista della spesa è separata (non viene creata automaticamente dal menu) e propone articoli dalla vostra storia degli acquisti, ordinati per frequenza."],
-    ["Nel browser ovunque: PC, telefono e tablet", "Web app senza installazione: il link segreto apre Kitchen Wall su PC, telefono, tablet e tutto ciò che ha un browser. La modalità kiosk è pensata specificamente per un tablet sul muro. Accesso tramite un link segreto; una vista alleggerita mantiene fluidi anche i vecchi iPad. Kitchen Wall gira nel vostro account Google — nessun database centrale nostro, e noi non vediamo le vostre e-mail né i vostri impegni."],
-    ["Lingua per sezione — mista come a casa", "Wetter e Schule in tedesco per i bambini, Family, Kids e Food in inglese per i genitori: ogni vista parla la lingua che vale per lei a casa vostra. Pensato per le famiglie multilingue, non tradotto a posteriori."],
-    ["Modalità dispositivo: muro, laptop e telefono", "Kitchen Wall riconosce automaticamente, per ogni dispositivo, se sta girando sul muro, sul laptop o sul telefono e adatta la vista di conseguenza."],
-    ["Anteprima live dei design, scelta per dispositivo", "Ognuno degli undici design si può vedere in anteprima live nell’app prima di acquistarlo. Il design scelto vale per dispositivo — la licenza vale per tutta la famiglia."],
-    ["Backup e ripristino delle impostazioni", "Salvate le vostre impostazioni e ripristinatele quando serve, invece di rifare tutto da capo."],
-    ["Caratteri auto-ospitati, dati da voi", "I caratteri sono ospitati direttamente, senza CDN di font. I vostri dati restano nel vostro account Google."],
-    ["Pianificato dopo la versione 1 (roadmap)", "Conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni — pianificato, non fa parte della versione 1."],
-    ["Aggiornamenti inclusi", "12 mesi di aggiornamenti sono inclusi nel prezzo, nel caso Google cambi qualcosa. Dopo, la vostra versione continua semplicemente a funzionare."]
+    ["Famiglia: 7 giorni a colpo d’occhio", "Impegni da più calendari Google, colorati per persona: oggi in grande, i prossimi 7 giorni dietro."],
+    ["La vostra posta riempie la lista", "Il vostro assistente IA legge il Gmail più volte al giorno, estrae la lettera della scuola o il promemoria del dentista, assegna a mamma, papà o «Chiunque» e lo propone sul muro. Un tocco approva, un tocco scarta; senza il vostro OK non viene aggiunto nulla."],
+    ["Anche con WhatsApp (facoltativo)", "Incollate un messaggio WhatsApp o un testo qualsiasi sul muro e diventa un suggerimento. Se il vostro assistente IA può aprire WhatsApp Web, legge anche i gruppi della classe o dell’asilo che indicate, in sola lettura; nient’altro in WhatsApp viene toccato."],
+    ["Muro, laptop e telefono", "L’app riconosce il dispositivo: grande e senza scorrimento sul muro, compatta sul laptop, una colonna sul telefono."],
+    ["Compleanni", "Conti alla rovescia nella pagina Famiglia; il giorno stesso festeggia la modalità compleanno gratuita."],
+    ["Meteo: oggi e domani, ora per ora", "Dalle 06:00 alle 20:00 per il vostro luogo, le ore che contano per la scuola e il pomeriggio."],
+    ["Scuola: orario per ogni bambino", "Cosa c’è oggi e questa settimana, senza foglietti sparsi."],
+    ["Bambini: compiti e premi", "I compiti fanno guadagnare minuti di schermo e/o paghetta, con un saldo per bambino."],
+    ["Cibo: piano pasti di sette giorni", "Pranzo e cena con idee dalla vostra storia, più una lista della spesa separata."],
+    ["Ogni scheda nella sua lingua", "Scegliete per ogni scheda separatamente tedesco, italiano, inglese o francese, per tutta la famiglia o solo per un dispositivo. Per esempio tedesco per Wetter e Schule sul tablet dei bambini, inglese sul telefono dei genitori. Anche la configurazione parte nella lingua del dispositivo. Pensato per famiglie plurilingui."],
+    ["I vostri dati restano da voi", "Tutto gira nel vostro account Google e le impostazioni vengono salvate nel vostro foglio. Non abbiamo un server e non vediamo mai le vostre e-mail, chat o impegni."],
+    ["Più avanti (non nella versione 1)", "Conto alla rovescia delle vacanze scolastiche, supporto tablet Fire, piano pasti collegato alla lista della spesa."]
   ],
   cmpTitle: "Perché non comprare semplicemente un dispositivo pronto?",
   cmpSub: "Potete farlo — esistono, solo che costano molto, spesso richiedono un abbonamento, e i più famosi qui non vengono nemmeno venduti.",
   products: [
-    {name:"Kitchen Wall", price:"39 €", sub:"Prezzo di lancio, poi 49 € · una tantum", tag:"Questo progetto", items:["Nessun abbonamento, nessun costo mensile","Si apre nel browser: PC, telefono e tablet (kiosk per il tablet da muro)","I dati restano nei vostri account","Lettore e-mail incluso: proposte sul muro, approvazione con un tocco","Tedesco, italiano, inglese, francese","Installazione facoltativa +79 € · pacchetto con Kitchen Wall Plus incluso 99 €"]},
+    {name:"Kitchen Wall", price:"59 €", sub:"una tantum · 49 € per gli iscritti alla lista d’attesa", tag:"Questo progetto", items:["Niente abbonamento, niente costi mensili","Si apre nel browser; modalità kiosk per il tablet a muro","Lettore e-mail incluso, approvazione con un tocco","Tedesco, italiano, inglese, francese"]},
     {name:"Zenframe", price:"229–329 €", sub:"Dispositivo con display · 1 anno di abbonamento incluso", items:["Poi 8,99 € al mese","Display proprio, niente viene riutilizzato","App in tedesco, vacanze per Land tedesco"]},
     {name:"Dæly", price:"299 €", sub:"Dispositivo con display da 15,6 pollici", items:["Nessun abbonamento (secondo il confronto del produttore)","Display proprio, niente viene riutilizzato","Dall’Austria, per l’area DACH"]},
     {name:"Skylight", price:"da 149,99 $", sub:"Dispositivo · abbonamento Plus 79 $ all’anno", items:["Non in vendita in Germania e in Italia","Molte funzioni solo con l’abbonamento","Account e dati presso il fornitore negli USA"]}
@@ -1104,74 +1123,61 @@ it: {
   cmpFoot: "Prezzi dei concorrenti: dicembre 2026, dati dei produttori o delle loro pagine di confronto, senza garanzia. Kitchen Wall è ancora in sviluppo — il confronto mostra contro cosa ci misuriamo, non un prodotto finito.",
   priceTitle: "Un prezzo, una volta sola",
   plan: [
-    "Modello Kitchen Wall per il vostro account Google (tutte e cinque le aree)",
-    "Famiglia (7 giorni, più calendari), meteo di oggi e domani ora per ora, orari per ogni bambino",
-    "Compiti dei bambini con ricompense: tempo-schermo e/o paghetta, saldo per ogni bambino",
-    "Menu per sette giorni con slot per pranzo e cena e lista della spesa separata con proposte dalla vostra storia",
-    "Guida passo dopo passo, inclusi modalità kiosk per il tablet da muro, link segreto (si apre su PC, telefono e tablet) e vista per vecchi iPad",
-    "Nomi, colori e calendari liberamente impostabili · 12 mesi di aggiornamenti inclusi",
-    "Lettore e-mail incluso — proposte sul muro, approvazione con un tocco",
-    "Accessibilità inclusa: caratteri grandi e alto contrasto come impostazione — mai un extra a pagamento",
-    "Nessun abbonamento — dopo, la vostra versione continua a funzionare"
+    "Modello per il vostro account Google: Famiglia, Meteo, Scuola, Bambini, Cibo",
+    "Lettore e-mail incluso — suggerimenti sul muro, approvazione con un tocco",
+    "Guida passo passo con modalità kiosk e vista per vecchi iPad",
+    "Nomi, colori e calendari liberi · 12 mesi di aggiornamenti",
+    "Accessibilità inclusa: caratteri grandi e alto contrasto, mai un extra a pagamento"
   ],
-  setupT: "Preferite farvelo installare?",
-  setupStandaloneT: "Solo l’installazione assistita",
-  setupText: "Videochiamata facoltativa (circa 45 minuti): facciamo insieme l’installazione, finché tutto funziona sul vostro muro — da aggiungere al kit, una tantum.",
-  bundleT: "Tutto insieme: pacchetto completo",
-  bundleBadge: "Il più conveniente",
-  bundleText: "Kit + videochiamata di installazione + Kitchen Wall Plus (tutti gli undici design e quelli futuri inclusi, le quattro stagioni si attivano da sole, disattivabile per dispositivo; Plus da solo 19 € al lancio, poi 24,90 €), 99 € una tantum in totale invece di kit, installazione e Plus separati.",
+  setupT: "Più del solo kit?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Ogni design — tutti gli undici e ogni design futuro — con le quattro stagioni che cambiano in automatico. L’installazione la fate voi con la guida.",
+  bundleT: "Installato insieme",
+  bundleBadge: "Installazione personale",
+  bundleText: "Kit + Plus + una videochiamata di 45 minuti in cui installiamo tutto insieme, finché funziona sul vostro muro.",
   setupNote: "Solo pochi posti di installazione al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
   skinsBadge: "11 design · anteprima live nell’app",
   skinsTitle: "Design («skin») — pronti",
-  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — chiaro/scuro secondo il sistema e accessibilità compresi: caratteri grandi e alto contrasto sono un’impostazione e funzionano con ogni design, mai come extra a pagamento. In più ci sono undici design facoltativi già pronti — sette permanenti e quattro stagionali — puramente visivi, con esattamente le stesse funzioni. Ogni design si può vedere in anteprima live nell’app prima di acquistarlo. I singoli design costano 4,90 € una tantum, Window 6,90 € una tantum; le quattro stagioni sono disponibili solo insieme nel Seasons Pass a 9,90 € una tantum. In più una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento.",
+  skinsText: "Il design di base è incluso nel prezzo. In più undici design facoltativi — solo estetici, stesse funzioni — che potete vedere dal vivo nell’app prima di comprare. Tutto una tantum, nessun abbonamento.",
   skins: [
-    ["Design di base + accessibilità", "incluso", "il design in vetro qui sopra, con caratteri grandi e alto contrasto come impostazione — l’accessibilità fa parte della base, non sta dietro un paywall"],
-    ["Window", "6,90 €", "vetro sul cielo di oggi; pioggia, neve, alba e notte incluse — il pezzo forte, segue il cielo vero"],
-    ["Hytte", "4,90 €", "la calma di una baita norvegese, blu dei fiordi e calore della lana"],
-    ["Kids’ Room", "4,90 €", "coriandoli e pastelli, un colore per sezione, modalità scura da luce notturna"],
-    ["Paper", "4,90 €", "una pagina stampata: righe d’inchiostro, risposte in carattere serif, quasi nessun colore"],
-    ["Riviera", "4,90 €", "calce, terracotta e cobalto, un tavolo da cucina del Sud"],
-    ["Komorebi", "4,90 €", "luce del sole tra le foglie che scorre su schede bianche come carta"],
-    ["Celadon", "4,90 €", "smalto di giada lucido su porcellana"],
-    ["Primavera", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — solo insieme nel Seasons Pass"],
-    ["Estate", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — solo insieme nel Seasons Pass"],
-    ["Autunno", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — solo insieme nel Seasons Pass"],
-    ["Inverno", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — con ghirlanda dell’Avvento e conto alla rovescia, solo insieme nel Seasons Pass"],
-    ["Modalità compleanno", "gratis", "palloncini e coriandoli il giorno del compleanno di un bambino, in automatico dal conto alla rovescia — un regalo, non un prodotto"]
+    ["Design di base + accessibilità", "incluso", "il design in vetro qui sopra, con chiaro/scuro e caratteri grandi e alto contrasto come impostazione"],
+    ["Window", "6,90 €", "vetro sul cielo di oggi: pioggia, neve, alba e notte — il pezzo forte"],
+    ["Altri sei design", "4,90 € l’uno", "Hytte (calma nordica), Kids’ Room (coriandoli e pastelli), Paper (una pagina stampata), Riviera (calce e cobalto), Komorebi (luce tra le foglie), Celadon (smalto di giada)"],
+    ["Quattro stagioni", "9,90 € in set", "primavera, estate, autunno e inverno, che cambiano da sole"],
+    ["Modalità compleanno", "gratis", "palloncini e coriandoli nel compleanno di un bambino"]
   ],
   faqTitle: "Risposte oneste",
   faq: [
-    ["Cosa mi serve esattamente? E dove funziona?", "Detto onestamente e per intero: un browser (Kitchen Wall è una web app e si apre tramite un link segreto su PC, telefono, tablet e tutto ciò che ha un browser — senza installazione; per il muro consigliamo un iPad o un tablet Android, anche vecchio, i tablet Fire non sono ancora supportati nella versione 1, in modalità kiosk, con vista alleggerita per i vecchi iPad); un account Google con Google Calendar e Gmail; il Wi-Fi; circa 15 minuti di installazione guidata, passo dopo passo con screenshot; e un assistente IA in grado di eseguire attività pianificate con accesso al vostro Gmail — ad es. le attività pianificate di Muse o un agente simile che già usate. L’assistente IA non è un’opzione: è il requisito per il lettore e-mail, il cuore dell’app. Nessun nuovo dispositivo e nessun abbonamento con noi; il vostro piano IA non è incluso nel kit."],
-    ["Devo saper programmare?", "No. Copiate un modello già pronto nel vostro account Google, incollate le istruzioni e il prompt del lettore inclusi nel kit e seguite la guida. Detto onestamente: sono alcuni clic in schermate di Google che di solito non si aprono mai. Chi non ne ha voglia può aggiungere l’installazione assistita."],
-    ["Quanto costa l’installazione assistita — e cos’è il pacchetto completo?", "L’installazione da sola costa 79 € una tantum in più rispetto al kit: una videochiamata (circa 45 minuti) in cui installiamo tutto insieme finché funziona sul vostro muro. Oppure scegliete il pacchetto completo a 99 € una tantum in totale: kit, videochiamata di installazione e Kitchen Wall Plus insieme: tutti gli undici design e quelli futuri inclusi, le quattro stagioni si attivano da sole, disattivabile per dispositivo; Plus da solo costa 19 € al lancio, poi 24,90 €. Nessun abbonamento in entrambi i casi."],
-    ["Kitchen Wall legge le mie e-mail? Chi esattamente?", "Lo fa il vostro assistente IA — non noi. È il motivo per cui questa app esiste: un’attività pianificata nel vostro assistente IA (ad es. le attività pianificate di Muse o un agente simile che già usate) legge il vostro Gmail più volte al giorno, ne estrae cose da fare e impegni e li propone sul muro. Approvate con un tocco o li scartate; senza la vostra approvazione nulla viene inserito automaticamente nel calendario o nella lista. Le vostre e-mail restano nei vostri account; noi non gestiamo nessun server con le vostre e-mail e non le vediamo mai. Il kit include le istruzioni e il prompt già pronti per il lettore; la creazione fa parte dei circa 15 minuti guidati. Verificate prima di iscrivervi che il vostro assistente possa farlo."],
-    ["Cosa include la versione 1 — e cosa no?", "Include: le cinque aree — Famiglia con gli impegni dei prossimi 7 giorni dai vostri calendari Google (più calendari possibili), cose da fare con un responsabile e il lettore e-mail al centro (proposte sul muro, approvazione con un tocco, nulla senza approvazione); Meteo di oggi e domani ora per ora (Open-Meteo, località impostabile, nessuna previsione settimanale); Scuola con gli orari per ogni bambino; Bambini con compiti che fanno guadagnare minuti di tempo-schermo e/o paghetta, saldo per bambino, riscatto/pagamento; Pasti con menu per sette giorni con slot per pranzo e cena (idee dalla vostra storia) e lista della spesa separata con proposte dalla vostra storia degli acquisti (non generata dal menu). Accesso tramite link segreto, vista alleggerita per vecchi iPad. Non incluso, ma pianificato in roadmap: conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni."],
-    ["Dove si trovano i dati della nostra famiglia?", "Nei vostri account: impegni e cose da fare nel vostro account Google, le e-mail nel vostro Gmail. Kitchen Wall è un modello che gira da voi — non gestiamo nessun server con le vostre e-mail o i vostri impegni e non li vediamo."],
-    ["Dispositivi diversi possono mostrare design diversi?", "Sì. Il design si sceglie per dispositivo, la licenza vale per tutta la famiglia — il muro può quindi avere un aspetto diverso dal telefono. Ogni design si può vedere in anteprima live nell’app prima dell’acquisto. Con Kitchen Wall Plus le quattro stagioni si attivano da sole; su ogni dispositivo si può disattivare."],
-    ["Quando potrò comprarlo?", "Lo decide questa fase di test. Se nelle prossime settimane abbastanza famiglie si iscrivono alla lista d’attesa, costruiamo la prima versione e avvisiamo tutti gli iscritti. Altrimenti ci sarà un onesto «non se ne fa niente» invece di un prodotto a metà. Per ora non pagate nulla."],
-    ["E se Google cambia qualcosa?", "12 mesi di aggiornamenti sono inclusi. Dopo, la versione installata continua a funzionare finché Google non spegne le basi tecniche — una garanzia per sempre, a prezzo unico, nessuno può darla onestamente, e un abbonamento non vogliamo vendervelo."]
+    ["Devo saper programmare?", "No. Copiate un modello già pronto nel vostro account Google e seguite la guida — qualche clic in schermate Google che altrimenti non aprireste mai. Se preferite non farlo, scegliete «Installato insieme» (129 €)."],
+    ["Chi legge le mie e-mail e dove stanno i nostri dati?", "Le legge il vostro assistente IA (e, solo se lo configurate, i gruppi WhatsApp che indicate), non noi. Tutto sta nel vostro account Google; non gestiamo alcun server con le vostre e-mail o i vostri impegni e non li vediamo mai. Senza la vostra approvazione non viene aggiunto nulla a calendario o lista."],
+    ["Dispositivi diversi possono mostrare design diversi?", "Sì. Il design si sceglie per dispositivo e la licenza vale per tutta la famiglia, quindi il muro può avere un aspetto diverso dal telefono."],
+    ["Quando posso comprarlo?", "Lo decide questa fase di test. Se nelle prossime settimane si iscrivono abbastanza famiglie, costruiamo la prima versione e avvisiamo tutti gli iscritti. Se no, ci sarà un onesto «non lo costruiamo». Ora non pagate nulla."],
+    ["E se Google cambia qualcosa?", "12 mesi di aggiornamenti sono inclusi. Dopo, la vostra versione continua a funzionare finché Google mantiene le basi — nessuno può promettere «per sempre» a un prezzo una tantum."]
   ],
   wlTitle: "Lista d’attesa",
-  wlText: "Iscrivetevi e scegliete qui sotto che cosa vi interessa: solo il kit, il kit con installazione assistita o il pacchetto completo. Senza impegno e gratuito: è esattamente il segnale che decide se e che cosa costruiamo — indicate anche i design che vi interessano.",
+  wlText: "Lasciate la vostra e-mail e diteci cosa vi interessa. Senza impegno e gratis — è il segnale che decide se e cosa costruiamo.",
   wlLabel: "Il vostro indirizzo e-mail",
   wlButton: "Iscrivetevi via e-mail",
   wlNote: "Il pulsante apre il vostro programma di posta con un messaggio già pronto per",
   wlPlaceholder: "nome@esempio.it",
-  interestSetup: "Mi interessa kit + installazione",
-  interestBundle: "Mi interessa il pacchetto completo",
+  interestSetup: "Mi interessa kit + Plus",
+  interestBundle: "Mi interessa «Installato insieme»",
   wlInterestLegend: "Che cosa vi interessa?",
   wlOptKitT: "Solo il kit",
   wlOptKitD: "Lo installate voi con la guida passo passo.",
-  wlOptKitPriceNote: "poi 49 €",
-  wlOptSetupT: "Kit + installazione assistita",
-  wlOptSetupD: "Kit più videochiamata in cui facciamo insieme l’installazione.",
-  wlOptBundleT: "Pacchetto completo",
-  wlOptBundleD: "Kit, videochiamata di installazione e Kitchen Wall Plus (tutti gli undici design, futuri inclusi, quattro stagioni automatiche; Plus da solo 19 € al lancio, poi 24,90 €).",
+  wlOptKitPriceNote: "lista d’attesa: 49 €",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "In più ogni design, installato da voi.",
+  wlOptBundleT: "Installato insieme",
+  wlOptBundleD: "Kit, Plus e una videochiamata di installazione.",
   wlOnce: "una tantum",
-  skinsBundleTitle: "Kitchen Wall Plus — tutti i design a 19 € al lancio, poi 24,90 €",
-  skinsBundleText: "Plus sblocca ogni design — tutti gli undici, le quattro stagioni e tutti i design futuri — a 19 € una tantum al lancio, poi 24,90 € una tantum. Le stagioni si attivano allora da sole; su ogni dispositivo si può disattivare. I singoli design più il Seasons Pass costerebbero insieme circa 46 € — Plus costa quindi circa la metà. La modalità compleanno è gratuita, chiaro/scuro secondo il sistema e accessibilità sono inclusi nel design di base. Il pacchetto da 99 € qui sopra include già Plus, insieme a kit e installazione.",
-  wlSkinsLegend: "Quali design vi interessano?",
-  wlSkinsHint: "Potete sceglierne più di uno, senza impegno — singoli design 4,90 € una tantum, Window 6,90 € una tantum, Seasons Pass con tutte e quattro le stagioni 9,90 € una tantum (una singola stagione sarebbe utilizzabile solo tre mesi, perciò solo in set), oppure tutto con Kitchen Wall Plus a 19 € al lancio, poi 24,90 €. La vostra scelta finirà nell’e-mail della lista d’attesa.",
+  mailOptPlus: "Kit + Plus (79 €; 69 € per gli iscritti alla lista d’attesa)",
+  wlOptBundlePriceNote: "lista d’attesa: 119 €",
+  wlOptPlusPriceNote: "lista d’attesa: 69 €",
+  skinsBundleTitle: "Kitchen Wall Plus — tutti i design, 19 € al lancio, poi 24,90 €",
+  skinsBundleText: "Tutti gli undici design e ogni design futuro, con le stagioni che cambiano in automatico (disattivabile per dispositivo). Circa la metà del prezzo rispetto all’acquisto separato. Incluso nei due pacchetti più grandi qui sopra.",
+  wlSkinsLegend: "Quali design vi interessano? (facoltativo)",
+  wlSkinsHint: "Selezionate quanti ne volete, senza impegno — finiscono nell’e-mail della lista d’attesa.",
   wlGroupPermanent: "Design permanenti",
   wlGroupSeasons: "Stagioni",
   wlGroupPlus: "Tutto insieme",
@@ -1179,12 +1185,11 @@ it: {
   skinSummerLabel: "Estate",
   skinAutumnLabel: "Autunno",
   skinWinterLabel: "Inverno",
-  seasonsPassLabel: "Seasons Pass — tutte e quattro le stagioni in set (9,90 € una tantum)",
-  plusLabel: "Kitchen Wall Plus — tutti i design, stagioni e design futuri inclusi (19 € al lancio, poi 24,90 €, una tantum)",
+  seasonsPassLabel: "Quattro stagioni (set)",
+  plusLabel: "Kitchen Wall Plus (tutti i design)",
   mailSkinsNone: "nessuna scelta per ora (il design di base basta)",
-  mailOptKit: "Solo il kit (39 € prezzo di lancio, poi 49 €)",
-  mailOptSetup: "Kit + installazione assistita (39 € + 79 €)",
-  mailOptBundle: "Pacchetto completo (99 €, incl. installazione e Kitchen Wall Plus)",
+  mailOptKit: "Solo il kit (59 €; 49 € per gli iscritti alla lista d’attesa)",
+  mailOptBundle: "Installato insieme: kit, Plus e videochiamata (129 €; 119 € per gli iscritti alla lista d’attesa)",
   footText: "Kitchen Wall — un progetto di famiglia in sviluppo, non ancora un prodotto finito.",
   impressum: "Note legali",
   privacy: "Privacy",
@@ -1210,12 +1215,6 @@ it: {
         ["Restituire i libri in biblioteca","any","Scadenza gio 14 mag"]
       ], done:["Preparare le merende per domani","mum"]},
       weather: {title:"Meteo oggi",meta:"Lindenfeld · Aggiornato 07:35",temp:"9°",desc:"Pioggia dal pomeriggio",sub:"Massima 12°, minima 7°",facts:["Pioggia: 60 %","Vento: 14 km/h","Pioggia dalle 15"],hours:[["9","9°","10 %","cloud"],["11","10°","10 %","cloud"],["13","11°","30 %","cloud"],["15","10°","70 %","rain"],["17","9°","80 %","rain"],["19","8°","60 %","rain"]],wearTitle:"Cosa mi metto oggi?",wearHead:"Fresco, poi pioggia.",wear:[["jacket","Giacca impermeabile"],["shoe","Scarpe robuste"],["umbrella","Prendi l’ombrello"]]},
-      school: {title:"Orari scolastici", rows:[
-        ["oggi","Mia: matematica, tedesco, sport — sacca da ginnastica!","kid"],
-        ["oggi","Leo: scienze, arte, musica","kid"],
-        ["domani","Mia: inglese, matematica, nuoto","kid"],
-        ["domani","Leo: tedesco, matematica, sport","kid"]
-      ]},
       kids: {title:"Compiti e saldi", todoHead:"Saldi — riscattare o farsi pagare", rows:[
         ["Mia","Riordinare la camera — +15 min. di tempo-schermo","kid"],
         ["Leo","Apparecchiare la tavola — +50 cent di paghetta","kid"],
@@ -1224,14 +1223,6 @@ it: {
       ], todos:[
         ["Mia: 45 min. di tempo-schermo · 2,50 €","kid"],
         ["Leo: 20 min. di tempo-schermo · 1,00 €","kid"]
-      ]},
-      food: {title:"Menu: pranzo e cena, sette giorni", todoHead:"Lista della spesa — separata, proposte dalla vostra storia", rows:[
-        ["oggi pranzo","Insalata e pane","any"],
-        ["stasera","Zuppa (idea dalla vostra storia)","any"],
-        ["domani pranzo","Pasta al pomodoro","mum"],
-        ["domani sera","Riso, verdure, pollo","dad"]
-      ], todos:[
-        ["Pomodori, mozzarella, basilico — comprati spesso","any"]
       ]}
     }
   }
@@ -1240,8 +1231,8 @@ en: {
   title: "Kitchen Wall — Family calendar in your browser: PC, phone & tablet",
   badge: "In development · Test phase — not on sale yet",
   h1: "The family calendar on your kitchen wall. <span class='serif'>No new device. No subscription.</span>",
-  heroSub: "Kitchen Wall is a web app: it opens in the browser on PC, phone, tablet and anything with a browser — via a secret link, no installation. On the wall it turns a tablet you already own into the family hub: the next 7 days of events, to-dos with an owner, weather, school, kids’ chores with rewards and food. And the heart of it, the reason Kitchen Wall exists: an AI assistant you already use reads your Gmail on a schedule, pulls out to-dos and events, and proposes them on the wall for one-tap approval — nothing is added without your OK.",
-  priceNote: "one-time · no subscription",
+  heroSub: "Kitchen Wall is a web app: it turns a tablet you already own into the family hub on your kitchen wall — the next 7 days, to-dos with an owner, weather, school, kids’ chores and food — and it opens on your phone and PC too. Its heart: an AI assistant you already use reads your Gmail and proposes to-dos and events on the wall for one-tap approval. Nothing is added without your OK.",
+  priceNote: "one-time · no subscription · €49 for waitlist members",
   cta: "Join the waitlist",
   ctaShort: "Waitlist",
   ctaHow: "How it works",
@@ -1249,37 +1240,42 @@ en: {
   chip1: "PC, phone & tablet — in the browser, no installation",
   chip2: "Google account + AI assistant with scheduled tasks",
   chip3: "Guided setup, about 15 min.",
-  caption: "The app’s real base view, with invented data. Wetter and Schule in German, Family, Kids and Food in English — you set the language per section, the way multilingual households actually live.",
+  caption: "The app’s real base view, with invented data. Wetter and Schule in German, Family, Kids and Food in English — every tab has its own language and every device can choose differently, the way multilingual households actually live.",
   mockLight: "Light", mockDark: "Dark", mockThemeLabel: "App view: light or dark",
   howTitle: "How it works",
-  howSub: "No new device to buy, no subscription with us, nothing to install. You need: a browser — on PC, phone or tablet — a Google account, Wi-Fi, about 15 minutes for the guided setup, and, for the email reader at its heart, an AI assistant that can run scheduled tasks with access to your Gmail (e.g. Muse scheduled tasks or a similar agent you already use). Kiosk mode is for the tablet on the wall.",
-  step1T: "Open the link anywhere — kiosk on the wall",
-  step1: "Kitchen Wall runs in the browser: the same secret link opens the app on PC, phone, tablet and anything with a browser — no installation. For the wall, an old iPad or Android tablet is enough (a trimmed view keeps even old iPads snappy); our guide shows how to run that wall tablet in kiosk mode, always showing the overview — in the kitchen, the hallway, wherever you like.",
+  howSub: "Three steps, about 15 minutes, no coding.",
+  needTitle: "What you need",
+  need1T: "A browser and a tablet for the wall",
+  need1: "PC, phone or tablet with a browser. For the wall, an iPad or Android tablet — old is fine (Fire tablets not yet).",
+  need2T: "A Google account",
+  need2: "With Google Calendar and Gmail, plus Wi-Fi and about 15 minutes for the guided setup.",
+  need3T: "An AI assistant with scheduled tasks",
+  need3: "One that can read your Gmail on a schedule (e.g. Muse scheduled tasks or a similar agent you already use). It is required for the email reader, the heart of the app. Please check yours can do this before joining.",
+  step1T: "Open the link anywhere",
+  step1: "One secret link opens the app on PC, phone and tablet — no installation. On the wall, an old iPad or Android tablet in kiosk mode is enough.",
   step2T: "Set up in your Google account",
-  step2: "You copy the Kitchen Wall template into your own Google account, pick your calendars, set names and colours, and set up the scheduled reader task in your AI assistant — using the ready-made reader instructions and prompt in the kit. Explained step by step, no coding.",
+  step2: "Copy the template into your own Google account, pick your calendars, names and colours, and add the ready-made reader prompt to your AI assistant. Guided, step by step.",
   step3T: "In view every morning",
-  step3: "At breakfast everyone can see: who needs to be where and when, who is handling what, what the weather will do, what is for dinner. The suggestions from your emails are waiting on the wall: one tap to approve, one tap to dismiss — nothing lands in your calendar or to-do list without your approval. No more “did you remember?”.",
-  featTitle: "What Kitchen Wall shows — and why it exists",
+  step3: "Who needs to be where, who handles what, the weather, what’s for dinner — and the suggestions from your inbox, one tap to approve or dismiss.",
+  featTitle: "What Kitchen Wall does",
   features: [
-    ["Family: 7 days at a glance", "All family events from your Google calendars — multiple calendars supported — colour-coded per person: today big, the next 7 days behind it."],
-    ["The heart: your inbox fills the to-do list", "This is why Kitchen Wall was built. A few times a day, a scheduled task in your own AI assistant (e.g. Muse scheduled tasks or a similar agent you already use) reads your Gmail, extracts to-dos and events — the school letter, the dentist reminder, the form due Friday — assigns Mum, Dad or “Either”, and proposes them on the wall. One tap approves, one tap dismisses; nothing is auto-added to your calendar or list without your approval. The kit includes the ready-made reader instructions and prompt, plus the setup guide for the scheduled task. You can still add to-dos by hand any time."],
-    ["Weather: today & tomorrow, hourly", "Hourly forecast for today and tomorrow (06:00–20:00, data from Open-Meteo) for your configurable place. No week forecast — instead exactly the hours that matter for the school run and the afternoon."],
-    ["School: timetables per child", "Each child’s school timetable in its own view — what is on today and this week at school, without loose bits of paper."],
-    ["Kids: chores & rewards", "Children do chores and earn screen-time minutes and/or pocket money. Each child has their own balance on the wall — redeem screen time or get pocket money paid out, transparent for everyone."],
-    ["Food: meal plan for seven days", "Meal plan for seven days with lunch and dinner slots. Plus meal ideas from your meal history. The shopping list is separate (it is not generated automatically from the meal plan) and suggests items from your shopping history, sorted by frequency."],
-    ["In the browser anywhere: PC, phone & tablet", "Web app, no installation: the secret link opens Kitchen Wall on PC, phone, tablet and anything with a browser. Kiosk mode is specifically for a tablet on the wall. Access via a secret link; a trimmed view keeps even old iPads snappy. Kitchen Wall runs in your Google account — no central database of ours, and we never see your emails or events."],
-    ["Language per section — mixed, like at home", "Wetter and Schule in German for the kids, Family, Kids and Food in English for the parents: every view speaks the language that applies to it in your house. Built for multilingual households, not translated as an afterthought."],
-    ["Device modes: wall, laptop & phone", "Kitchen Wall auto-detects per device whether it is running on the wall, on a laptop or on a phone, and adapts the view to match."],
-    ["Preview designs live, choose per device", "Preview every one of the eleven designs live in the app before buying. The design you choose applies per device — the licence covers the whole family."],
-    ["Settings backup & restore", "Back up your settings and restore them when needed, instead of setting everything up again."],
-    ["Self-hosted fonts, data stays with you", "Fonts are self-hosted, with no font CDN. Your data stays in your Google account."],
-    ["Planned after version 1 (roadmap)", "School-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions — planned, not part of version 1."],
-    ["Updates included", "12 months of updates are included in the price, in case Google changes something. After that, your version simply keeps running."]
+    ["Family: 7 days at a glance", "Events from several Google calendars, colour-coded per person: today big, the next 7 days behind it."],
+    ["Your inbox fills the to-do list", "Your own AI assistant reads your Gmail a few times a day, pulls out the school letter or the dentist reminder, assigns Mum, Dad or “Either”, and proposes it on the wall. One tap approves, one tap dismisses; nothing is added without your OK."],
+    ["Works with WhatsApp too (optional)", "Paste a WhatsApp message or any text onto the wall and it becomes a suggestion. If your AI assistant can open WhatsApp Web, it can also read the class or kita group chats you name, read-only; nothing else in WhatsApp is touched."],
+    ["Wall, laptop and phone", "The app detects the device: large and scroll-free on the wall, compact on a laptop, one column on the phone."],
+    ["Birthdays", "Countdowns on the Family page; on the day, the free birthday mode celebrates."],
+    ["Weather: today & tomorrow, hourly", "06:00–20:00 for your place, the hours that matter for the school run and the afternoon."],
+    ["School: timetable per child", "What is on today and this week, without loose bits of paper."],
+    ["Kids: chores & rewards", "Chores earn screen-time minutes and/or pocket money, with a balance per child."],
+    ["Food: seven-day meal plan", "Lunch and dinner slots with ideas from your history, plus a separate shopping list."],
+    ["Each tab in its own language", "Choose German, Italian, English or French for every tab separately, for the whole family or just for one device. For example German for Wetter and Schule on the kids’ tablet, English on the parents’ phone. Setup also starts in the device’s own language. Built for multilingual households."],
+    ["Your data stays with you", "Everything runs in your own Google account, and your settings are backed up in your own sheet. We have no server and never see your emails, chats or events."],
+    ["Later (not in version 1)", "School-holiday countdown, Fire tablet support, meal plan linked to the shopping list."]
   ],
   cmpTitle: "Why not just buy a ready-made device?",
   cmpSub: "You can — they exist, they are just expensive, often come with a subscription, and the best-known ones are not even sold here.",
   products: [
-    {name:"Kitchen Wall", price:"€39", sub:"Launch price, then €49 · one-time", tag:"This project", items:["No subscription, no monthly costs","Opens in the browser: PC, phone & tablet (kiosk mode for the wall tablet)","Data stays in your accounts","Email reader included: suggestions on the wall, one-tap approval","German, Italian, English, French","Optional setup +€79 · bundle incl. Kitchen Wall Plus €99"]},
+    {name:"Kitchen Wall", price:"€59", sub:"one-time · €49 for waitlist members", tag:"This project", items:["No subscription, no monthly costs","Opens in the browser; kiosk mode for the wall tablet","Email reader included, one-tap approval","German, Italian, English, French"]},
     {name:"Zenframe", price:"€229–329", sub:"Device incl. display · 1 year subscription included", items:["Then €8.99 per month","Its own display, nothing reused","German app, school holidays by German state"]},
     {name:"Dæly", price:"€299", sub:"Device incl. 15.6-inch display", items:["No subscription (per the maker’s comparison)","Its own display, nothing reused","From Austria, for the DACH region"]},
     {name:"Skylight", price:"from $149.99", sub:"Device · Plus subscription $79 per year", items:["Not sold in Germany or Italy","Many features only in the subscription","Account and data with the provider in the USA"]}
@@ -1287,74 +1283,61 @@ en: {
   cmpFoot: "Competitor prices: as of December 2026, from the makers or their comparison pages, without guarantee. Kitchen Wall is still in development — the comparison shows what we are up against, not a finished product.",
   priceTitle: "One price, once",
   plan: [
-    "Kitchen Wall template for your Google account (all five areas)",
-    "Family (7 days, multiple calendars), hourly weather today & tomorrow, timetables per child",
-    "Kids’ chores with rewards: screen time and/or pocket money, balance per child",
-    "Meal plan for seven days with lunch and dinner slots and a separate shopping list with suggestions from your history",
-    "Step-by-step setup guide, including kiosk mode for the wall tablet, secret link (opens on PC, phone & tablet) and old-iPad view",
-    "Names, colours and calendars freely configurable · 12 months of updates included",
+    "Template for your Google account: Family, Weather, School, Kids, Food",
     "Email reader included — suggestions on the wall, one-tap approval",
-    "Accessibility included: large type and high contrast as a setting — never a paid extra",
-    "No subscription — after that, your version simply keeps running"
+    "Step-by-step setup guide incl. kiosk mode and old-iPad view",
+    "Names, colours and calendars freely configurable · 12 months of updates",
+    "Accessibility included: large type and high contrast, never a paid extra"
   ],
-  setupT: "Rather have it done for you?",
-  setupStandaloneT: "Setup on its own",
-  setupText: "Optional video call (about 45 minutes): we go through the installation together, until everything is running on your wall — added to the kit, one-time.",
-  bundleT: "Everything together: the bundle",
-  bundleBadge: "Best value",
-  bundleText: "Kit + setup video call + Kitchen Wall Plus (all eleven designs and future ones included, the four seasons switch automatically, with per-device opt-out; Plus on its own €19 at launch, then €24.90), €99 one-time in total instead of buying the kit, setup and Plus separately.",
+  setupT: "Want more than the kit?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Every design — all eleven and every future one — with the four seasons switching automatically. You install it yourself with the guide.",
+  bundleT: "Done with you",
+  bundleBadge: "Personal setup",
+  bundleText: "Kit + Plus + a 45-minute video call where we set everything up together, until it is running on your wall.",
   setupNote: "Only a few setup slots per month, because this is personal and does not scale — honestly, that is deliberate.",
   skinsBadge: "11 designs · preview live in the app",
   skinsTitle: "Designs (“skins”) — ready",
-  skinsText: "The base design above is included in the price (€39 launch price, then €49) — light/dark following your system and accessibility included: large type and high contrast are a setting and work with every design, never as a paid extra. On top of that there are eleven finished, optional designs — seven permanent, four seasonal — purely visual, with exactly the same functions. You can preview every design live in the app before buying. Single designs are €4.90 one-time, Window €6.90 one-time; the four seasons come only together in the Seasons pass for €9.90 one-time. Plus a free birthday mode. All one-time purchases, no subscription.",
+  skinsText: "The base design is included. On top, eleven optional designs — purely visual, same functions — which you can preview live in the app before buying. All one-time, no subscription.",
   skins: [
-    ["Base design + accessibility", "included", "the glass design above, with large type and high contrast as a setting — accessibility belongs in the base, not behind a paywall"],
-    ["Window", "€6.90", "glass over today’s sky; rain, snow, sunrise and night included — the showpiece, it follows the real sky"],
-    ["Hytte", "€4.90", "Norwegian cabin calm, fjord blues and wool warmth"],
-    ["Kids’ Room", "€4.90", "confetti and pastels, a colour per section, night-light dark mode"],
-    ["Paper", "€4.90", "a printed page: ink rules, serif answers, almost no colour"],
-    ["Riviera", "€4.90", "limewash, terracotta and cobalt, a southern kitchen table"],
-    ["Komorebi", "€4.90", "sunlight through leaves drifting over paper-white cards"],
-    ["Celadon", "€4.90", "glossy jade glaze on porcelain"],
-    ["Spring", "€9.90 as a set", "one of four seasons that switch themselves — only together in the Seasons pass"],
-    ["Summer", "€9.90 as a set", "one of four seasons that switch themselves — only together in the Seasons pass"],
-    ["Autumn", "€9.90 as a set", "one of four seasons that switch themselves — only together in the Seasons pass"],
-    ["Winter", "€9.90 as a set", "one of four seasons that switch themselves — keeps the Advent garland and countdown, only together in the Seasons pass"],
-    ["Birthday mode", "free", "balloons and confetti on a child’s birthday, switched on automatically from the birthday countdown — a gift, not a product"]
+    ["Base design + accessibility", "included", "the glass design above, with light/dark and large type and high contrast as a setting"],
+    ["Window", "€6.90", "glass over today’s sky: rain, snow, sunrise and night — the showpiece"],
+    ["Six more designs", "€4.90 each", "Hytte (Nordic calm), Kids’ Room (confetti and pastels), Paper (a printed page), Riviera (limewash and cobalt), Komorebi (leaf-dappled light), Celadon (jade glaze)"],
+    ["Four seasons", "€9.90 as a set", "Spring, Summer, Autumn and Winter, switching themselves"],
+    ["Birthday mode", "free", "balloons and confetti on a child’s birthday"]
   ],
   faqTitle: "Honest answers",
   faq: [
-    ["What exactly do I need? And where does it run?", "Honestly and in full: a browser (Kitchen Wall is a web app and opens via a secret link on PC, phone, tablet and anything with a browser — no installation; for the wall we recommend an iPad or Android tablet, old is fine, Fire tablets are not yet supported in version 1, in kiosk mode, with a trimmed view for old iPads); a Google account with Google Calendar and Gmail; Wi-Fi; about 15 minutes of guided setup, step by step with screenshots; and an AI assistant that can run scheduled tasks with access to your Gmail — e.g. Muse scheduled tasks or a similar agent you already use. The AI assistant is not optional: it is a requirement for the email reader, the heart of the app. No new device and no subscription with us; your AI plan is not included in the kit."],
-    ["Do I need to be able to code?", "No. You copy a ready-made template into your Google account, paste in the ready-made reader instructions and prompt from the kit, and follow the guide. To be honest about it: it is a few clicks in Google screens you would otherwise never open. If you would rather not, you can add the done-for-you setup."],
-    ["What does done-for-you setup cost — and what is the bundle?", "Setup on its own is €79 one-time on top of the kit: a video call (about 45 minutes) where we set everything up together until it is running on your wall. Or take the bundle for €99 one-time in total: the kit, the setup video call and Kitchen Wall Plus together: all eleven designs and future ones included, the four seasons switch automatically with per-device opt-out; Plus on its own is €19 at launch, then €24.90. No subscription either way."],
-    ["Does Kitchen Wall read my emails? Who exactly does?", "Your own AI assistant does — not us. That is the reason this app exists: a scheduled task in your AI assistant (e.g. Muse scheduled tasks or a similar agent you already use) reads your Gmail a few times a day, extracts to-dos and events, and proposes them on the wall. You approve with one tap or dismiss them; nothing is auto-added to your calendar or to-do list without your approval. Your mail stays in your accounts; we run no server holding it and never see it. The kit includes the ready-made reader instructions and prompt; setting it up is part of the guided ~15 minutes. Please check your assistant can do this before joining the waitlist."],
-    ["What does version 1 include — and what does it not?", "Included: the five areas — Family with the next 7 days of events from your Google calendars (multiple calendars supported), to-dos with an owner, and the email reader at the centre (suggestions on the wall, one-tap approval, nothing without approval); Weather for today and tomorrow, hourly (Open-Meteo, configurable place, no week forecast); School with timetables per child; Kids with chores that earn screen-time minutes and/or pocket money, a balance per child, redeem/pay out; Food with a meal plan for seven days with lunch and dinner slots (ideas from your history) and a separate shopping list with suggestions from your shopping history (not generated from the meal plan). Access via secret link, trimmed view for old iPads. Not included, but planned on the roadmap: school-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions."],
-    ["Where does our family data live?", "In your own accounts: events and to-dos in your Google account, your mail in your Gmail. Kitchen Wall is a template that runs at your end — we run no server holding your mail or events and we never see them."],
-    ["Can different devices show different designs?", "Yes. The design is chosen per device, and the licence covers the whole family — so the wall can look different from your phone. You can preview every design live in the app before buying. With Kitchen Wall Plus the four seasons switch automatically; you can opt out per device."],
-    ["When can I buy it?", "This test phase decides. If enough families join the waitlist in the next few weeks, we build the first version and notify everyone who signed up. If not, there will be an honest “we are not building it” instead of a half-finished product. You pay nothing now."],
-    ["What if Google changes something?", "12 months of updates are included. After that, your installed version keeps running as long as Google does not switch off the underlying basics — nobody can honestly guarantee forever at a one-time price, and we do not want to sell you a subscription."]
+    ["Do I need to be able to code?", "No. You copy a ready-made template into your Google account and follow the guide — a few clicks in Google screens you would otherwise never open. If you would rather not, choose the done-with-you option (€129)."],
+    ["Who reads my emails, and where does our data live?", "Your own AI assistant reads them (and, only if you set it up, the WhatsApp groups you name), not us. Everything lives in your Google account; we run no server holding your mail or events and never see them. Nothing is added to your calendar or list without your approval."],
+    ["Can different devices show different designs?", "Yes. The design is chosen per device and the licence covers the whole family, so the wall can look different from your phone."],
+    ["When can I buy it?", "This test phase decides. If enough families join the waitlist in the next few weeks, we build the first version and tell everyone who signed up. If not, you get an honest “we are not building it”. You pay nothing now."],
+    ["What if Google changes something?", "12 months of updates are included. After that your version keeps running as long as Google keeps the basics — nobody can honestly promise forever at a one-time price."]
   ],
   wlTitle: "Join the waitlist",
-  wlText: "Sign up and choose below what you are interested in — the kit only, the kit with setup help, or the bundle. Non-binding and free: it is exactly the signal that decides whether, and what, we build — tick the designs that interest you, too.",
+  wlText: "Leave your email and tell us what you are interested in. Non-binding and free — it is the signal that decides whether, and what, we build.",
   wlLabel: "Your email address",
   wlButton: "Sign up by email",
   wlNote: "The button opens your email app with a ready-made message to",
   wlPlaceholder: "name@example.com",
-  interestSetup: "Interested in kit + setup",
-  interestBundle: "Interested in the bundle",
+  interestSetup: "Interested in kit + Plus",
+  interestBundle: "Interested in done-with-you",
   wlInterestLegend: "What are you interested in?",
   wlOptKitT: "Kit only",
-  wlOptKitD: "You set it up yourselves with the guided instructions.",
-  wlOptKitPriceNote: "then €49",
-  wlOptSetupT: "Kit + setup help",
-  wlOptSetupD: "The kit plus a video call where we do the setup together.",
-  wlOptBundleT: "Bundle: everything together",
-  wlOptBundleD: "Kit, setup video call and Kitchen Wall Plus (all eleven designs, future ones included, four seasons switch automatically; Plus on its own €19 at launch, then €24.90).",
+  wlOptKitD: "You set it up with the guided instructions.",
+  wlOptKitPriceNote: "waitlist: €49",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "Plus every design, installed by yourself.",
+  wlOptBundleT: "Done with you",
+  wlOptBundleD: "Kit, Plus and a setup video call.",
   wlOnce: "one-time",
-  skinsBundleTitle: "Kitchen Wall Plus — every design for €19 at launch, then €24.90",
-  skinsBundleText: "Plus unlocks every design — all eleven, the four seasons and every future design — for €19 one-time at launch, then €24.90 one-time. The seasons then switch themselves; you can opt out per device. The single designs plus the Seasons pass would cost about €46 together — so Plus is about half. Birthday mode is free, and light/dark following your system and accessibility are included in the base design. The €99 bundle above already includes Plus, together with the kit and setup.",
-  wlSkinsLegend: "Which designs interest you?",
-  wlSkinsHint: "Tick as many as you like, no commitment — single designs €4.90 one-time, Window €6.90 one-time, Seasons pass with all four seasons €9.90 one-time (a single season is only usable three months, so the seasons come only as a set), or everything with Kitchen Wall Plus for €19 at launch, then €24.90. Your choices go into the waitlist email.",
+  mailOptPlus: "Kit + Plus (€79; €69 for waitlist members)",
+  wlOptBundlePriceNote: "waitlist: €119",
+  wlOptPlusPriceNote: "waitlist: €69",
+  skinsBundleTitle: "Kitchen Wall Plus — every design, €19 at launch, then €24.90",
+  skinsBundleText: "All eleven designs and every future one, with the seasons switching automatically (opt out per device). About half the price of buying them separately. Included in the two bigger packages above.",
+  wlSkinsLegend: "Which designs interest you? (optional)",
+  wlSkinsHint: "Tick any, no commitment — they go into the waitlist email.",
   wlGroupPermanent: "Permanent designs",
   wlGroupSeasons: "Seasons",
   wlGroupPlus: "Everything together",
@@ -1362,12 +1345,11 @@ en: {
   skinSummerLabel: "Summer",
   skinAutumnLabel: "Autumn",
   skinWinterLabel: "Winter",
-  seasonsPassLabel: "Seasons pass — all four seasons as a set (€9.90 one-time)",
-  plusLabel: "Kitchen Wall Plus — every design incl. seasons and future designs (€19 at launch, then €24.90, one-time)",
+  seasonsPassLabel: "Four seasons (set)",
+  plusLabel: "Kitchen Wall Plus (every design)",
   mailSkinsNone: "no choice yet (the base design is fine for now)",
-  mailOptKit: "Kit only (€39 launch price, then €49)",
-  mailOptSetup: "Kit + setup help (€39 + €79)",
-  mailOptBundle: "Bundle (€99, incl. setup and Kitchen Wall Plus)",
+  mailOptKit: "Kit only (€59; €49 for waitlist members)",
+  mailOptBundle: "Done with you: kit, Plus and setup call (€129; €119 for waitlist members)",
   footText: "Kitchen Wall — a family project in development, not a finished product yet.",
   impressum: "Imprint",
   privacy: "Privacy",
@@ -1393,12 +1375,6 @@ en: {
         ["Return library books","any","Due Thu 14 May"]
       ], done:["Prepare lunch boxes for tomorrow","mum"]},
       weather: {title:"Weather today",meta:"Lindenfeld · Updated 7:35 am",temp:"9°",desc:"Rain from mid-afternoon",sub:"High 12°, low 7°",facts:["Rain: 60%","Wind: 14 km/h","Rain from 3 pm"],hours:[["9 am","9°","10%","cloud"],["11 am","10°","10%","cloud"],["1 pm","11°","30%","cloud"],["3 pm","10°","70%","rain"],["5 pm","9°","80%","rain"],["7 pm","8°","60%","rain"]],wearTitle:"What do I wear today?",wearHead:"Cool, rain later.",wear:[["jacket","Rain jacket"],["shoe","Sturdy shoes"],["umbrella","Take an umbrella"]]},
-      school: {title:"School timetables", rows:[
-        ["today","Mia: maths, German, PE — gym bag!","kid"],
-        ["today","Leo: science, art, music","kid"],
-        ["tomorrow","Mia: English, maths, swimming","kid"],
-        ["tomorrow","Leo: German, maths, PE","kid"]
-      ]},
       kids: {title:"Chores & balances", todoHead:"Balances — redeem or pay out", rows:[
         ["Mia","Tidy room — +15 min. screen time","kid"],
         ["Leo","Set the table — +50 cents pocket money","kid"],
@@ -1407,14 +1383,6 @@ en: {
       ], todos:[
         ["Mia: 45 min. screen time · €2.50","kid"],
         ["Leo: 20 min. screen time · €1.00","kid"]
-      ]},
-      food: {title:"Meal plan: lunch & dinner, seven days", todoHead:"Shopping list — separate, suggestions from your history", rows:[
-        ["today lunch","Salad & bread","any"],
-        ["today dinner","Soup (idea from your history)","any"],
-        ["tomorrow lunch","Pasta with tomato sauce","mum"],
-        ["tomorrow dinner","Rice, vegetables, chicken","dad"]
-      ], todos:[
-        ["Tomatoes, mozzarella, basil — bought often","any"]
       ]}
     }
   }
@@ -1423,8 +1391,8 @@ fr: {
   title: "Kitchen Wall — Calendrier familial dans le navigateur : PC, téléphone et tablette",
   badge: "En développement · Phase de test — pas encore en vente",
   h1: "Le calendrier familial sur le mur de la cuisine. <span class='serif'>Sans nouvel appareil. Sans abonnement.</span>",
-  heroSub: "Kitchen Wall est une application web : elle s’ouvre dans le navigateur sur PC, téléphone, tablette et tout ce qui a un navigateur — via un lien secret, sans installation. Au mur, elle transforme une tablette que vous avez déjà en centre de la famille : les rendez-vous des 7 prochains jours, les tâches avec un responsable, la météo, l’école, les tâches des enfants avec récompenses et les repas. Et le cœur, la raison d’être de Kitchen Wall : un assistant IA que vous utilisez déjà lit votre Gmail selon un planning, en extrait les tâches et les rendez-vous et les propose sur le mur, à valider d’un toucher — sans votre OK, rien n’est ajouté.",
-  priceNote: "paiement unique · sans abonnement",
+  heroSub: "Kitchen Wall est une application web : elle transforme une tablette que vous avez déjà en centre de la famille sur le mur de la cuisine — les 7 prochains jours, les tâches avec un responsable, la météo, l’école, les tâches des enfants et les repas — et s’ouvre aussi sur téléphone et PC. Son cœur : un assistant IA que vous utilisez déjà lit votre Gmail et propose au mur tâches et rendez-vous, à valider d’un geste. Rien n’est ajouté sans votre accord.",
+  priceNote: "paiement unique · sans abonnement · 49 € pour les inscrits sur la liste d’attente",
   cta: "Rejoindre la liste d’attente",
   ctaShort: "Liste d’attente",
   ctaHow: "Comment ça marche",
@@ -1432,37 +1400,42 @@ fr: {
   chip1: "PC, téléphone et tablette — dans le navigateur, sans installation",
   chip2: "Compte Google + assistant IA avec tâches planifiées",
   chip3: "Installation guidée, environ 15 min.",
-  caption: "La vraie vue de base de l’app, avec des données inventées. Wetter et Schule en allemand, Family, Kids et Food en anglais — la langue se règle par rubrique, comme on vit vraiment dans les familles multilingues.",
+  caption: "La vraie vue de base de l’app, avec des données inventées. Wetter et Schule en allemand, Family, Kids et Food en anglais — chaque onglet a sa langue et chaque appareil peut choisir autrement, comme on vit vraiment dans les familles multilingues.",
   mockLight: "Clair", mockDark: "Sombre", mockThemeLabel: "Vue de l’app : claire ou sombre",
   howTitle: "Comment ça marche",
-  howSub: "Aucun nouvel appareil à acheter, aucun abonnement chez nous, rien à installer. Il vous faut : un navigateur — sur PC, téléphone ou tablette —, un compte Google, le Wi-Fi, environ 15 minutes pour l’installation guidée et, pour le lecteur d’e-mails au cœur de l’app, un assistant IA capable d’exécuter des tâches planifiées avec accès à votre Gmail (par ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà). Le mode kiosque est pour la tablette au mur.",
-  step1T: "Ouvrez le lien partout — kiosque au mur",
-  step1: "Kitchen Wall tourne dans le navigateur : le même lien secret ouvre l’application sur PC, téléphone, tablette et tout ce qui a un navigateur — sans installation. Pour le mur, un vieil iPad ou une tablette Android suffit (une vue allégée garde même les vieux iPad fluides) ; notre guide explique comment faire tourner cette tablette murale en mode kiosque, affichant en permanence la vue d’ensemble — dans la cuisine, le couloir, où vous voulez.",
+  howSub: "Trois étapes, environ 15 minutes, sans programmer.",
+  needTitle: "Ce qu’il vous faut",
+  need1T: "Un navigateur et une tablette pour le mur",
+  need1: "PC, téléphone ou tablette avec navigateur. Pour le mur, une iPad ou une tablette Android — même ancienne (tablettes Fire pas encore).",
+  need2T: "Un compte Google",
+  need2: "Avec Google Agenda et Gmail, plus le Wi-Fi et environ 15 minutes pour l’installation guidée.",
+  need3T: "Un assistant IA avec tâches planifiées",
+  need3: "Un assistant capable de lire votre Gmail à intervalles planifiés (p. ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà). Il est indispensable pour le lecteur d’e-mails, le cœur de l’app. Vérifiez que le vôtre en est capable avant de vous inscrire.",
+  step1T: "Ouvrez le lien partout",
+  step1: "Un seul lien secret ouvre l’app sur PC, téléphone et tablette — sans installation. Au mur, une vieille iPad ou tablette Android en mode kiosque suffit.",
   step2T: "Installation dans votre compte Google",
-  step2: "Vous copiez le modèle Kitchen Wall dans votre propre compte Google, choisissez vos calendriers, réglez noms et couleurs et créez la tâche planifiée du lecteur dans votre assistant IA — avec les instructions et le prompt prêts à l’emploi inclus dans le kit. Expliqué étape par étape, sans programmer.",
+  step2: "Copiez le modèle dans votre compte Google, choisissez calendriers, noms et couleurs, et collez le prompt du lecteur, déjà prêt, dans votre assistant IA. Guidé, pas à pas.",
   step3T: "Sous les yeux chaque matin",
-  step3: "Au petit-déjeuner, tout le monde voit : qui doit être où et quand, qui s’occupe de quoi, quel temps il fera, ce qu’on mange. Les propositions issues de vos e-mails attendent sur le mur : un toucher pour valider, un toucher pour écarter — sans votre validation, rien n’atterrit dans l’agenda ni dans la liste. Fini le « tu y avais pensé ? ».",
-  featTitle: "Ce que montre Kitchen Wall — et pourquoi il existe",
+  step3: "Qui doit être où, qui s’occupe de quoi, la météo, ce qu’on mange — et les suggestions de votre boîte mail : un geste pour valider, un geste pour écarter.",
+  featTitle: "Ce que fait Kitchen Wall",
   features: [
-    ["Famille : 7 jours d’un coup d’œil", "Tous les rendez-vous de la famille depuis vos calendriers Google — plusieurs calendriers pris en charge — une couleur par personne : aujourd’hui en grand, les 7 prochains jours derrière."],
-    ["Le cœur : votre boîte mail remplit la liste des tâches", "C’est pour cela que Kitchen Wall a été créé. Plusieurs fois par jour, une tâche planifiée dans votre propre assistant IA (par ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà) lit votre Gmail, en extrait les tâches et les rendez-vous — le courrier de l’école, le rappel du dentiste, le formulaire pour vendredi —, attribue Maman, Papa ou « Qui peut » et les propose sur le mur. Un toucher valide, un toucher écarte ; rien n’est ajouté automatiquement à l’agenda ou à la liste sans votre validation. Le kit contient les instructions et le prompt prêts à l’emploi pour le lecteur, ainsi que le guide d’installation de la tâche planifiée. Vous pouvez toujours ajouter des tâches à la main." ],
-    ["Météo : aujourd’hui et demain, heure par heure", "Prévisions horaires pour aujourd’hui et demain (06 h–20 h, données Open-Meteo) pour le lieu que vous réglez. Pas de prévisions sur la semaine — mais exactement les heures qui comptent pour l’école et l’après-midi."],
-    ["École : emplois du temps par enfant", "L’emploi du temps scolaire de chaque enfant dans une vue dédiée — ce qui se passe aujourd’hui et cette semaine à l’école, sans papiers volants."],
-    ["Enfants : tâches et récompenses", "Les enfants accomplissent des tâches et gagnent des minutes de temps d’écran et/ou de l’argent de poche. Chaque enfant a son propre solde sur le mur — échanger du temps d’écran ou se faire payer l’argent de poche, en toute transparence."],
-    ["Repas : menu pour sept jours", "Menu pour sept jours avec créneaux déjeuner et dîner. Plus des idées issues de votre historique de repas. La liste de courses est séparée (elle n’est pas générée automatiquement à partir du menu) et propose des articles de votre historique d’achats, triés par fréquence."],
-    ["Dans le navigateur partout : PC, téléphone et tablette", "Application web sans installation : le lien secret ouvre Kitchen Wall sur PC, téléphone, tablette et tout ce qui a un navigateur. Le mode kiosque est spécifiquement pour une tablette au mur. Accès par un lien secret ; une vue allégée garde même les vieux iPad fluides. Kitchen Wall tourne dans votre compte Google — aucune base de données centrale chez nous, et nous ne voyons jamais vos e-mails ni vos rendez-vous."],
-    ["La langue par rubrique — mélangée, comme à la maison", "Wetter et Schule en allemand pour les enfants, Family, Kids et Food en anglais pour les parents : chaque vue parle la langue qui vaut pour elle chez vous. Conçu pour les familles multilingues, pas traduit après coup."],
-    ["Modes d’appareil : mur, ordinateur et téléphone", "Kitchen Wall détecte automatiquement, pour chaque appareil, s’il tourne au mur, sur un ordinateur portable ou sur un téléphone, et adapte l’affichage en conséquence."],
-    ["Aperçu des designs en direct, choix par appareil", "Chacun des onze designs peut être prévisualisé en direct dans l’app avant l’achat. Le design choisi vaut par appareil — la licence vaut pour toute la famille."],
-    ["Sauvegarde et restauration des réglages", "Sauvegardez vos réglages et restaurez-les au besoin, au lieu de tout réinstaller."],
-    ["Polices auto-hébergées, données chez vous", "Les polices sont auto-hébergées, sans CDN de polices. Vos données restent dans votre compte Google."],
-    ["Prévu après la version 1 (roadmap)", "Compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions — prévu, pas dans la version 1."],
-    ["Mises à jour incluses", "12 mois de mises à jour sont inclus dans le prix, au cas où Google changerait quelque chose. Ensuite, votre version continue simplement de fonctionner."]
+    ["Famille : 7 jours d’un coup d’œil", "Rendez-vous de plusieurs agendas Google, en couleur par personne : aujourd’hui en grand, les 7 jours suivants derrière."],
+    ["Votre boîte mail remplit la liste", "Votre assistant IA lit votre Gmail plusieurs fois par jour, en tire la lettre de l’école ou le rappel du dentiste, l’attribue à maman, papa ou « Peu importe » et le propose au mur. Un geste valide, un geste écarte ; rien n’est ajouté sans votre accord."],
+    ["Aussi avec WhatsApp (facultatif)", "Collez un message WhatsApp ou n’importe quel texte sur le mur et il devient une suggestion. Si votre assistant IA peut ouvrir WhatsApp Web, il lit aussi les groupes de classe ou de crèche que vous nommez, en lecture seule ; rien d’autre dans WhatsApp n’est touché."],
+    ["Mur, ordinateur portable et téléphone", "L’app reconnaît l’appareil : grande et sans défilement au mur, compacte sur un portable, une colonne sur le téléphone."],
+    ["Anniversaires", "Comptes à rebours sur la page Famille ; le jour même, le mode anniversaire gratuit fait la fête."],
+    ["Météo : aujourd’hui et demain, heure par heure", "De 06 h à 20 h pour votre lieu, les heures qui comptent pour l’école et l’après-midi."],
+    ["École : emploi du temps par enfant", "Ce qui est prévu aujourd’hui et cette semaine, sans petits papiers."],
+    ["Enfants : tâches et récompenses", "Les tâches rapportent des minutes d’écran et/ou de l’argent de poche, avec un solde par enfant."],
+    ["Repas : plan sur sept jours", "Créneaux déjeuner et dîner avec des idées tirées de votre historique, plus une liste de courses séparée."],
+    ["Chaque onglet dans sa langue", "Choisissez séparément pour chaque onglet l’allemand, l’italien, l’anglais ou le français, pour toute la famille ou pour un seul appareil. Par exemple l’allemand pour Wetter et Schule sur la tablette des enfants, l’anglais sur le téléphone des parents. L’installation démarre aussi dans la langue de l’appareil. Pensé pour les familles plurilingues."],
+    ["Vos données restent chez vous", "Tout fonctionne dans votre propre compte Google, et vos réglages sont sauvegardés dans votre propre feuille. Nous n’avons pas de serveur et ne voyons jamais vos e-mails, discussions ni rendez-vous."],
+    ["Plus tard (pas dans la version 1)", "Compte à rebours des vacances scolaires, prise en charge des tablettes Fire, plan de repas relié à la liste de courses."]
   ],
   cmpTitle: "Pourquoi ne pas simplement acheter un appareil tout prêt ?",
   cmpSub: "Vous pouvez — ils existent, ils sont juste chers, souvent avec abonnement, et les plus connus ne sont même pas vendus ici.",
   products: [
-    {name:"Kitchen Wall", price:"39 €", sub:"Prix de lancement, puis 49 € · paiement unique", tag:"Ce projet", items:["Sans abonnement, sans frais mensuels","S’ouvre dans le navigateur : PC, téléphone et tablette (kiosque pour la tablette murale)","Les données restent dans vos comptes","Lecteur d’e-mails inclus : propositions sur le mur, validation d’un toucher","Allemand, italien, anglais, français","Installation en option +79 € · pack avec Kitchen Wall Plus inclus 99 €"]},
+    {name:"Kitchen Wall", price:"59 €", sub:"paiement unique · 49 € pour les inscrits sur la liste d’attente", tag:"Ce projet", items:["Aucun abonnement, aucun coût mensuel","S’ouvre dans le navigateur ; mode kiosque pour la tablette murale","Lecteur d’e-mails inclus, validation d’un geste","Allemand, italien, anglais, français"]},
     {name:"Zenframe", price:"229–329 €", sub:"Appareil avec écran · 1 an d’abonnement inclus", items:["Ensuite 8,99 € par mois","Écran dédié, rien n’est réutilisé","Application en allemand, vacances par Land allemand"]},
     {name:"Dæly", price:"299 €", sub:"Appareil avec écran de 15,6 pouces", items:["Sans abonnement (selon le comparatif du fabricant)","Écran dédié, rien n’est réutilisé","D’Autriche, pour la région DACH"]},
     {name:"Skylight", price:"dès 149,99 $", sub:"Appareil · abonnement Plus 79 $ par an", items:["Non vendu en Allemagne ni en Italie","Beaucoup de fonctions seulement avec l’abonnement","Compte et données chez le fournisseur aux États-Unis"]}
@@ -1470,74 +1443,61 @@ fr: {
   cmpFoot: "Prix des concurrents : décembre 2026, données des fabricants ou de leurs pages comparatives, sans garantie. Kitchen Wall est encore en développement — la comparaison montre à quoi nous nous mesurons, pas un produit fini.",
   priceTitle: "Un prix, une seule fois",
   plan: [
-    "Modèle Kitchen Wall pour votre compte Google (les cinq rubriques)",
-    "Famille (7 jours, plusieurs calendriers), météo heure par heure aujourd’hui et demain, emplois du temps par enfant",
-    "Tâches des enfants avec récompenses : temps d’écran et/ou argent de poche, solde par enfant",
-    "Menu pour sept jours avec créneaux déjeuner et dîner et liste de courses séparée avec propositions issues de votre historique",
-    "Guide d’installation étape par étape, mode kiosque pour la tablette murale, lien secret (s’ouvre sur PC, téléphone et tablette) et vue pour vieux iPad inclus",
-    "Noms, couleurs et calendriers librement réglables · 12 mois de mises à jour inclus",
-    "Lecteur d’e-mails inclus — propositions sur le mur, validation d’un toucher",
-    "Accessibilité incluse : grands caractères et contraste élevé en réglage — jamais un extra payant",
-    "Sans abonnement — ensuite, votre version continue simplement de fonctionner"
+    "Modèle pour votre compte Google : Famille, Météo, École, Enfants, Repas",
+    "Lecteur d’e-mails inclus — suggestions au mur, validation d’un geste",
+    "Guide pas à pas avec mode kiosque et vue pour vieilles iPad",
+    "Noms, couleurs et agendas librement réglables · 12 mois de mises à jour",
+    "Accessibilité incluse : grands caractères et contraste élevé, jamais en option payante"
   ],
-  setupT: "Vous préférez qu’on s’en occupe ?",
-  setupStandaloneT: "L’installation seule, en option",
-  setupText: "Visio facultative (environ 45 minutes) : nous faisons l’installation ensemble, jusqu’à ce que tout fonctionne sur votre mur — en plus du kit, en paiement unique.",
-  bundleT: "Tout ensemble : le pack complet",
-  bundleBadge: "Le plus avantageux",
-  bundleText: "Kit + visio d’installation + Kitchen Wall Plus (les onze designs et les futurs inclus, les quatre saisons s’activent automatiquement, désactivable par appareil ; Plus seul 19 € au lancement, puis 24,90 €), 99 € en paiement unique au total au lieu du kit, de l’installation et de Plus séparément.",
+  setupT: "Plus que le kit ?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Tous les designs — les onze et chaque design futur — avec les quatre saisons qui changent automatiquement. Vous installez vous-mêmes avec le guide.",
+  bundleT: "Installé ensemble",
+  bundleBadge: "Installation personnelle",
+  bundleText: "Kit + Plus + une visio de 45 minutes où nous installons tout ensemble, jusqu’à ce que cela fonctionne sur votre mur.",
   setupNote: "Seulement quelques créneaux d’installation par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
   skinsBadge: "11 designs · aperçu en direct dans l’app",
   skinsTitle: "Designs (« skins ») — prêts",
-  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — clair/sombre selon le système et accessibilité compris : les grands caractères et le contraste élevé sont un réglage et fonctionnent avec chaque design, jamais en extra payant. S’y ajoutent onze designs facultatifs déjà prêts — sept permanents et quatre saisonniers — purement visuels, avec exactement les mêmes fonctions. Chaque design peut être prévisualisé en direct dans l’app avant l’achat. Les designs à l’unité coûtent 4,90 € en paiement unique, Window 6,90 € en paiement unique ; les quatre saisons ne sont disponibles qu’ensemble dans le Seasons Pass à 9,90 € en paiement unique. S’y ajoute un mode anniversaire gratuit. Tout en paiement unique, sans abonnement.",
+  skinsText: "Le design de base est inclus dans le prix. En plus, onze designs facultatifs — purement visuels, mêmes fonctions — que vous pouvez voir en direct dans l’app avant d’acheter. Tout en paiement unique, sans abonnement.",
   skins: [
-    ["Design de base + accessibilité", "inclus", "le design en verre ci-dessus, avec grands caractères et contraste élevé en réglage — l’accessibilité fait partie de la base, pas derrière un paywall"],
-    ["Window", "6,90 €", "du verre sur le ciel d’aujourd’hui ; pluie, neige, lever du soleil et nuit inclus — la pièce maîtresse, elle suit le vrai ciel"],
-    ["Hytte", "4,90 €", "le calme d’un chalet norvégien, bleus de fjord et chaleur de la laine"],
-    ["Kids’ Room", "4,90 €", "confettis et pastels, une couleur par rubrique, mode sombre veilleuse"],
-    ["Paper", "4,90 €", "une page imprimée : filets à l’encre, réponses en serif, presque aucune couleur"],
-    ["Riviera", "4,90 €", "badigeon à la chaux, terracotta et cobalt, une table de cuisine du Sud"],
-    ["Komorebi", "4,90 €", "la lumière du soleil à travers les feuilles, dérivant sur des cartes blanc papier"],
-    ["Celadon", "4,90 €", "émail de jade brillant sur porcelaine"],
-    ["Printemps", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — uniquement ensemble dans le Seasons Pass"],
-    ["Été", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — uniquement ensemble dans le Seasons Pass"],
-    ["Automne", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — uniquement ensemble dans le Seasons Pass"],
-    ["Hiver", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — avec guirlande de l’Avent et compte à rebours, uniquement ensemble dans le Seasons Pass"],
-    ["Mode anniversaire", "gratuit", "ballons et confettis le jour de l’anniversaire d’un enfant, activés automatiquement depuis le compte à rebours — un cadeau, pas un produit"]
+    ["Design de base + accessibilité", "inclus", "le design en verre ci-dessus, avec clair/sombre et grands caractères et contraste élevé en réglage"],
+    ["Window", "6,90 €", "du verre sur le ciel d’aujourd’hui : pluie, neige, lever du soleil et nuit — la pièce maîtresse"],
+    ["Six autres designs", "4,90 € chacun", "Hytte (calme nordique), Kids’ Room (confettis et pastels), Paper (une page imprimée), Riviera (chaux et cobalt), Komorebi (lumière à travers les feuilles), Celadon (émail de jade)"],
+    ["Quatre saisons", "9,90 € en pack", "printemps, été, automne et hiver, qui changent tout seuls"],
+    ["Mode anniversaire", "gratuit", "ballons et confettis pour l’anniversaire d’un enfant"]
   ],
   faqTitle: "Des réponses honnêtes",
   faq: [
-    ["De quoi ai-je besoin exactement ? Et où ça tourne ?", "Honnêtement et en entier : un navigateur (Kitchen Wall est une application web et s’ouvre via un lien secret sur PC, téléphone, tablette et tout ce qui a un navigateur — sans installation ; pour le mur, nous recommandons un iPad ou une tablette Android, ancienne, c’est très bien, les tablettes Fire ne sont pas encore prises en charge dans la version 1, en mode kiosque, avec vue allégée pour vieux iPad) ; un compte Google avec Google Agenda et Gmail ; le Wi-Fi ; environ 15 minutes d’installation guidée, étape par étape avec captures d’écran ; et un assistant IA capable d’exécuter des tâches planifiées avec accès à votre Gmail — par ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà. L’assistant IA n’est pas une option : c’est une condition pour le lecteur d’e-mails, le cœur de l’app. Aucun nouvel appareil et aucun abonnement chez nous ; votre formule IA n’est pas incluse dans le kit."],
-    ["Faut-il savoir programmer ?", "Non. Vous copiez un modèle prêt à l’emploi dans votre compte Google, collez les instructions et le prompt du lecteur inclus dans le kit et suivez le guide. Pour être honnête : ce sont quelques clics dans des écrans Google qu’on n’ouvre sinon jamais. Ceux qui préfèrent éviter peuvent ajouter l’installation assistée."],
-    ["Combien coûte l’installation assistée — et qu’est-ce que le pack complet ?", "L’installation seule coûte 79 € en paiement unique, en plus du kit : une visio (environ 45 minutes) pendant laquelle nous installons tout ensemble jusqu’à ce que ça fonctionne sur votre mur. Ou choisissez le pack complet à 99 € en paiement unique au total : le kit, la visio d’installation et Kitchen Wall Plus ensemble : les onze designs et les futurs inclus, les quatre saisons s’activent automatiquement, désactivable par appareil ; Plus seul coûte 19 € au lancement, puis 24,90 €. Sans abonnement dans les deux cas."],
-    ["Kitchen Wall lit-il mes e-mails ? Qui exactement ?", "C’est votre propre assistant IA qui les lit — pas nous. C’est la raison d’être de cette app : une tâche planifiée dans votre assistant IA (par ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà) lit votre Gmail plusieurs fois par jour, en extrait les tâches et les rendez-vous et les propose sur le mur. Vous validez d’un toucher ou vous les écartez ; sans votre validation, rien n’est ajouté automatiquement à l’agenda ni à la liste. Vos e-mails restent dans vos comptes ; nous n’exploitons aucun serveur qui les héberge et nous ne les voyons jamais. Le kit contient les instructions et le prompt prêts à l’emploi pour le lecteur ; la mise en place fait partie des quelque 15 minutes guidées. Vérifiez avant de vous inscrire que votre assistant peut le faire."],
-    ["Que comprend la version 1 — et que ne comprend-elle pas ?", "Compris : les cinq rubriques — Famille avec les rendez-vous des 7 prochains jours depuis vos calendriers Google (plusieurs calendriers possibles), des tâches avec un responsable et le lecteur d’e-mails au centre (propositions sur le mur, validation d’un toucher, rien sans validation) ; Météo d’aujourd’hui et de demain, heure par heure (Open-Meteo, lieu réglable, pas de prévisions sur la semaine) ; École avec les emplois du temps par enfant ; Enfants avec des tâches qui font gagner des minutes de temps d’écran et/ou de l’argent de poche, un solde par enfant, échange/paiement ; Repas avec un menu pour sept jours avec créneaux déjeuner et dîner (idées issues de votre historique) et une liste de courses séparée avec des propositions issues de votre historique d’achats (non générée à partir du menu). Accès par lien secret, vue allégée pour vieux iPad. Non compris, mais prévu dans la roadmap : compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions."],
-    ["Où se trouvent les données de notre famille ?", "Dans vos propres comptes : rendez-vous et tâches dans votre compte Google, vos e-mails dans votre Gmail. Kitchen Wall est un modèle qui tourne chez vous — nous n’exploitons aucun serveur contenant vos e-mails ou vos rendez-vous et nous ne les voyons jamais."],
-    ["Des appareils différents peuvent-ils afficher des designs différents ?", "Oui. Le design se choisit par appareil, et la licence vaut pour toute la famille — le mur peut donc avoir un autre aspect que le téléphone. Chaque design peut être prévisualisé en direct dans l’app avant l’achat. Avec Kitchen Wall Plus, les quatre saisons s’activent automatiquement ; on peut le désactiver par appareil."],
-    ["Quand pourrai-je l’acheter ?", "Cette phase de test en décidera. Si assez de familles rejoignent la liste d’attente dans les prochaines semaines, nous construisons la première version et prévenons tous les inscrits. Sinon, il y aura un honnête « nous ne le construisons pas » plutôt qu’un produit à moitié fini. Vous ne payez rien maintenant."],
-    ["Et si Google change quelque chose ?", "12 mois de mises à jour sont inclus. Ensuite, votre version installée continue de fonctionner tant que Google ne coupe pas les bases techniques — personne ne peut honnêtement garantir l’éternité pour un paiement unique, et nous ne voulons pas vous vendre d’abonnement."]
+    ["Dois-je savoir programmer ?", "Non. Vous copiez un modèle prêt à l’emploi dans votre compte Google et suivez le guide — quelques clics dans des écrans Google que vous n’ouvririez jamais autrement. Si vous préférez éviter cela, choisissez « Installé ensemble » (129 €)."],
+    ["Qui lit mes e-mails, et où sont nos données ?", "Votre propre assistant IA les lit (et, seulement si vous le configurez, les groupes WhatsApp que vous nommez), pas nous. Tout reste dans votre compte Google ; nous n’exploitons aucun serveur contenant vos e-mails ou rendez-vous et ne les voyons jamais. Sans votre validation, rien n’est ajouté à l’agenda ou à la liste."],
+    ["Des appareils différents peuvent-ils afficher des designs différents ?", "Oui. Le design se choisit par appareil et la licence couvre toute la famille : le mur peut donc avoir un autre aspect que votre téléphone."],
+    ["Quand puis-je l’acheter ?", "Cette phase de test en décide. Si assez de familles s’inscrivent dans les prochaines semaines, nous construisons la première version et prévenons tous les inscrits. Sinon, vous aurez un honnête « nous ne le construisons pas ». Vous ne payez rien maintenant."],
+    ["Et si Google change quelque chose ?", "12 mois de mises à jour sont inclus. Ensuite votre version continue de fonctionner tant que Google maintient les bases — personne ne peut promettre « pour toujours » à prix unique."]
   ],
   wlTitle: "Liste d’attente",
-  wlText: "Inscrivez-vous et choisissez ci-dessous ce qui vous intéresse : le kit seul, le kit avec installation ou le pack complet. Sans engagement et gratuit : c’est exactement le signal qui décidera si nous le construisons, et sous quelle forme — cochez aussi les designs qui vous intéressent.",
+  wlText: "Laissez votre e-mail et dites-nous ce qui vous intéresse. Sans engagement et gratuit — c’est le signal qui décide si, et quoi, nous construisons.",
   wlLabel: "Votre adresse e-mail",
   wlButton: "S’inscrire par e-mail",
   wlNote: "Le bouton ouvre votre messagerie avec un message prêt à envoyer à",
   wlPlaceholder: "nom@exemple.fr",
-  interestSetup: "Le kit avec installation m’intéresse",
-  interestBundle: "Le pack complet m’intéresse",
+  interestSetup: "Kit + Plus m’intéresse",
+  interestBundle: "« Installé ensemble » m’intéresse",
   wlInterestLegend: "Qu’est-ce qui vous intéresse ?",
   wlOptKitT: "Le kit seul",
-  wlOptKitD: "Vous l’installez vous-mêmes avec le guide pas à pas.",
-  wlOptKitPriceNote: "ensuite 49 €",
-  wlOptSetupT: "Kit + installation",
-  wlOptSetupD: "Le kit plus une visio pendant laquelle nous faisons l’installation ensemble.",
-  wlOptBundleT: "Pack complet",
-  wlOptBundleD: "Kit, visio d’installation et Kitchen Wall Plus (les onze designs, futurs inclus, quatre saisons automatiques ; Plus seul 19 € au lancement, puis 24,90 €).",
+  wlOptKitD: "Vous l’installez avec le guide pas à pas.",
+  wlOptKitPriceNote: "liste d’attente : 49 €",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "Plus tous les designs, installés par vous.",
+  wlOptBundleT: "Installé ensemble",
+  wlOptBundleD: "Kit, Plus et une visio d’installation.",
   wlOnce: "paiement unique",
-  skinsBundleTitle: "Kitchen Wall Plus — tous les designs pour 19 € au lancement, puis 24,90 €",
-  skinsBundleText: "Plus débloque chaque design — les onze, les quatre saisons et tous les designs futurs — pour 19 € en paiement unique au lancement, puis 24,90 € en paiement unique. Les saisons s’activent alors toutes seules ; on peut le désactiver par appareil. Les designs à l’unité plus le Seasons Pass coûteraient ensemble environ 46 € — Plus coûte donc environ la moitié. Le mode anniversaire est gratuit, et clair/sombre selon le système et l’accessibilité sont inclus dans le design de base. Le pack à 99 € ci-dessus inclut déjà Plus, avec le kit et l’installation.",
-  wlSkinsLegend: "Quels designs vous intéressent ?",
-  wlSkinsHint: "Plusieurs choix possibles, sans engagement — designs à l’unité 4,90 € en paiement unique, Window 6,90 € en paiement unique, Seasons Pass avec les quatre saisons 9,90 € en paiement unique (une seule saison ne serait utilisable que trois mois, donc uniquement en pack), ou tout avec Kitchen Wall Plus pour 19 € au lancement, puis 24,90 €. Votre sélection sera reprise dans l’e-mail de liste d’attente.",
+  mailOptPlus: "Kit + Plus (79 € ; 69 € pour les inscrits sur la liste d’attente)",
+  wlOptBundlePriceNote: "liste d’attente : 119 €",
+  wlOptPlusPriceNote: "liste d’attente : 69 €",
+  skinsBundleTitle: "Kitchen Wall Plus — tous les designs, 19 € au lancement, puis 24,90 €",
+  skinsBundleText: "Les onze designs et chaque design futur, avec des saisons qui changent automatiquement (désactivable par appareil). Environ la moitié du prix d’un achat séparé. Inclus dans les deux plus grands packs ci-dessus.",
+  wlSkinsLegend: "Quels designs vous intéressent ? (facultatif)",
+  wlSkinsHint: "Cochez-en autant que vous voulez, sans engagement — ils vont dans l’e-mail d’inscription.",
   wlGroupPermanent: "Designs permanents",
   wlGroupSeasons: "Saisons",
   wlGroupPlus: "Tout ensemble",
@@ -1545,12 +1505,11 @@ fr: {
   skinSummerLabel: "Été",
   skinAutumnLabel: "Automne",
   skinWinterLabel: "Hiver",
-  seasonsPassLabel: "Seasons Pass — les quatre saisons en pack (9,90 € en paiement unique)",
-  plusLabel: "Kitchen Wall Plus — tous les designs, saisons et designs futurs inclus (19 € au lancement, puis 24,90 €, paiement unique)",
+  seasonsPassLabel: "Quatre saisons (pack)",
+  plusLabel: "Kitchen Wall Plus (tous les designs)",
   mailSkinsNone: "pas encore de choix (le design de base suffit pour l’instant)",
-  mailOptKit: "Le kit seul (39 € prix de lancement, ensuite 49 €)",
-  mailOptSetup: "Kit + installation (39 € + 79 €)",
-  mailOptBundle: "Pack complet (99 €, installation et Kitchen Wall Plus inclus)",
+  mailOptKit: "Le kit seul (59 € ; 49 € pour les inscrits sur la liste d’attente)",
+  mailOptBundle: "Installé ensemble : kit, Plus et visio d’installation (129 € ; 119 € pour les inscrits sur la liste d’attente)",
   footText: "Kitchen Wall — un projet familial en développement, pas encore un produit fini.",
   impressum: "Mentions légales",
   privacy: "Confidentialité",
@@ -1576,12 +1535,6 @@ fr: {
         ["Rendre les livres à la bibliothèque","any","Échéance jeu. 14 mai"]
       ], done:["Préparer les boîtes repas pour demain","mum"]},
       weather: {title:"Météo aujourd’hui",meta:"Lindenfeld · À jour 07 h 35",temp:"9°",desc:"Pluie dès l’après-midi",sub:"Max. 12°, min. 7°",facts:["Pluie : 60 %","Vent : 14 km/h","Pluie dès 15 h"],hours:[["9 h","9°","10 %","cloud"],["11 h","10°","10 %","cloud"],["13 h","11°","30 %","cloud"],["15 h","10°","70 %","rain"],["17 h","9°","80 %","rain"],["19 h","8°","60 %","rain"]],wearTitle:"Qu’est-ce que je mets aujourd’hui ?",wearHead:"Frais, pluie plus tard.",wear:[["jacket","Veste de pluie"],["shoe","Chaussures solides"],["umbrella","Prendre un parapluie"]]},
-      school: {title:"Emplois du temps", rows:[
-        ["auj.","Mia : maths, allemand, sport — sac de sport !","kid"],
-        ["auj.","Leo : sciences, arts, musique","kid"],
-        ["demain","Mia : anglais, maths, natation","kid"],
-        ["demain","Leo : allemand, maths, sport","kid"]
-      ]},
       kids: {title:"Tâches et soldes", todoHead:"Soldes — échanger ou se faire payer", rows:[
         ["Mia","Ranger sa chambre — +15 min. de temps d’écran","kid"],
         ["Leo","Mettre la table — +50 centimes d’argent de poche","kid"],
@@ -1590,14 +1543,6 @@ fr: {
       ], todos:[
         ["Mia : 45 min. de temps d’écran · 2,50 €","kid"],
         ["Leo : 20 min. de temps d’écran · 1,00 €","kid"]
-      ]},
-      food: {title:"Menu : midi et soir, sept jours", todoHead:"Liste de courses — séparée, propositions de votre historique", rows:[
-        ["ce midi","Salade et pain","any"],
-        ["ce soir","Soupe (idée de votre historique)","any"],
-        ["demain midi","Pâtes sauce tomate","mum"],
-        ["demain soir","Riz, légumes, poulet","dad"]
-      ], todos:[
-        ["Tomates, mozzarella, basilic — souvent achetés","any"]
       ]}
     }
   }
@@ -1614,6 +1559,7 @@ var TABS = [
   ["kids","Kids",'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
   ["food","Food",'<path d="M3 4h2.5l2.2 10.5h10l2-7.5H6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>']
 ];
+var CFG_ICON = '<path d="M3.5 7h8M16.5 7h4M3.5 12h3M11.5 12h9M3.5 17h11M19.5 17h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/>';
 var OWNER = {mum:["Mum","var(--mum)"], dad:["Dad","var(--dad)"], any:["Either","var(--either)"], kid:["Kids","var(--either)"]};
 var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1693,13 +1639,50 @@ function weatherHtml(d){
     + "<section class='mock-panel'><div class='phead'><h3>"+esc(w.wearTitle)+"</h3></div>"
     + "<div class='wearhead'>"+esc(w.wearHead)+"</div><ul class='wear'>"+wear+"</ul></section></div>";
 }
-function schoolHtml(d){
-  var p = d.panels.school;
-  var rows = p.rows.map(function(r){
-    return "<div class='mrow'><span class='rl'>"+esc(r[0])+"</span><span class='rt'>"+esc(r[1])+"</span></div>";
+var TT_DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"], TT_TODAY = 1;
+var TT = {
+  Mia: [["08:00–08:45","Mathe","Deutsch","Sport","Deutsch","Mathe"],
+        ["08:50–09:35","Deutsch","Mathe","Mathe","Sport","Deutsch"],
+        ["09:35–09:55","Pause"],
+        ["09:55–10:40","Sachunterricht","Kunst","Deutsch","Musik","Sachunterricht"],
+        ["10:45–11:30","Englisch","Sachunterricht","Kunst (Material mitbringen)","Mathe","Religion"],
+        ["11:30–12:15","Musik","Englisch","","Deutsch",""]],
+  Leo: [["08:00–08:45","Deutsch","Mathe","Deutsch","Sachunterricht","Sport"],
+        ["08:50–09:35","Mathe","Deutsch","Sachunterricht","Mathe","Sport"],
+        ["09:35–09:55","Pause"],
+        ["09:55–10:40","Musik","Englisch","Kunst","Deutsch","Religion"],
+        ["10:45–11:30","Sachunterricht","Sport","","Englisch",""]]
+};
+var ttKid = "Mia";
+function subjectClass(t){
+  t = String(t).toLowerCase();
+  if (t.indexOf("mathe")===0) return "s-mathe";
+  if (t.indexOf("deutsch")===0) return "s-deutsch";
+  if (t.indexOf("sport")===0) return "s-sport";
+  if (t.indexOf("sach")===0) return "s-sach";
+  if (t.indexOf("musik")===0 || t.indexOf("kunst")===0) return "s-kreativ";
+  if (t.indexOf("religion")===0) return "s-reli";
+  return "";
+}
+function schoolHtml(){
+  var pick = Object.keys(TT).map(function(n){
+    return "<button type='button' data-kid='"+n+"' aria-pressed='"+(n===ttKid)+"'>"+n+"</button>";
+  }).join("");
+  var head = "<th class='time'></th>"+TT_DAYS.map(function(dn,i){return "<th"+(i===TT_TODAY?" class='today'":"")+">"+dn+"</th>";}).join("");
+  var rows = TT[ttKid].map(function(r){
+    if (r.length === 2) return "<tr class='brk'><td class='time'>"+r[0]+"</td><td class='les' colspan='5'>"+r[1]+"</td></tr>";
+    var cells = r.slice(1).map(function(text,i){
+      var t = text.trim(), td = i===TT_TODAY ? " today" : "";
+      if (!t) return "<td class='none"+td+"'></td>";
+      var cut = t.indexOf(" ("), main = cut>0 ? t.slice(0,cut) : t, note = cut>0 ? t.slice(cut+1) : "";
+      return "<td class='les "+subjectClass(main)+td+"'>"+esc(main)+(note?"<small>"+esc(note)+"</small>":"")+"</td>";
+    }).join("");
+    return "<tr><td class='time'>"+r[0]+"</td>"+cells+"</tr>";
   }).join("");
   return "<div class='mock-cols single'><section class='mock-panel'>"
-    + "<div class='phead'><h3>"+esc(p.title)+"</h3></div>" + rows + "</section></div>";
+    + "<div class='phead'><h3>Stundenplan von "+ttKid+"</h3><div class='ttpick' role='group' aria-label='Kind auswählen'>"+pick+"</div></div>"
+    + "<div class='mtt-wrap'><table class='mtt' lang='de'><thead><tr>"+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>"
+    + "</section></div>";
 }
 function kidsHtml(d){
   var p = d.panels.kids, kids = [], byKid = {};
@@ -1725,20 +1708,24 @@ function kidsHtml(d){
   }).join("");
   return "<div class='mock-cols even'>"+panels+"</div>";
 }
-function foodHtml(d){
-  var p = d.panels.food;
-  var shop = p.todos.map(function(t){
-    return "<div class='mtodo'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+esc(t[0])+"</span></div>";
+function foodHtml(){
+  var items = [["Milk",0],["Apples",0],["Pasta",0],["Tomatoes",0],["Cheese",1]];
+  var shop = items.map(function(x){
+    return "<div class='mtodo"+(x[1]?" done":"")+"'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+x[0]+"</span></div>";
   }).join("");
-  var meals = p.rows.map(function(r){
-    return "<div class='mrow'><span class='rl'>"+esc(r[0])+"</span><span class='rt'>"+esc(r[1])+"</span></div>";
+  var days = [["Today",0,"Pasta al forno"],["Tomorrow",0,"Chili sin carne"],["Thursday",0,"Fish fingers, mashed potato"],["Friday",0,"Pizza"],
+              ["Saturday",1,"Vegetable curry","Pancakes"],["Sunday",1,"Maultaschen",""],["Monday",0,"Pumpkin soup"]];
+  var meals = days.map(function(r){
+    var f = "";
+    if (r[1]) f += "<span class='minput"+(r[3]?"":" ph")+"'>"+(r[3]||"Lunch")+"</span>";
+    f += "<span class='minput'>"+r[2]+"</span>";
+    return "<div class='mmeal'><span class='dn'>"+r[0]+"</span><div class='mslots'>"+f+"</div></div>";
   }).join("");
   return "<div class='mock-cols even'>"
-    + "<section class='mock-panel'><div class='phead'><h3>Shopping list</h3></div>"
-    + "<div class='mnote'>"+esc(p.todoHead)+"</div>" + shop
-    + "<div class='madd' aria-hidden='true'><div class='minput'>Add an item</div></div></section>"
-    + "<section class='mock-panel'><div class='phead'><h3>Meals this week</h3></div>"
-    + "<div class='mnote'>"+esc(p.title)+"</div>" + meals + "</section></div>";
+    + "<section class='mock-panel'><div class='phead'><h3>Shopping list</h3><span class='mbtn'>Clear ticked</span></div>"
+    + "<div class='mshop'>"+shop+"</div>"
+    + "<div class='madd' aria-hidden='true'><div class='maddrow'><div class='minput'>Add an item</div><span class='mbtn pri'>Add</span></div></div></section>"
+    + "<section class='mock-panel'><div class='phead'><h3>Meals this week</h3></div>"+meals+"</section></div>";
 }
 function renderDash(){
   var d = I18N[lang].dash;
@@ -1751,13 +1738,18 @@ function renderDash(){
   }).join("");
   var view = {family:familyHtml, weather:weatherHtml, school:schoolHtml, kids:kidsHtml, food:foodHtml}[activeTab];
   document.getElementById("dashScreen").innerHTML =
-    "<nav class='mock-tabs' role='tablist' aria-label='Kitchen Wall'>"+tabs+"</nav>"
+    "<nav class='mock-tabs'><div class='mt-list' role='tablist' aria-label='Kitchen Wall'>"+tabs+"</div>"
+    + "<div class='mt-cfg' aria-hidden='true'><svg viewBox='0 0 24 24'>"+CFG_ICON+"</svg><span>Settings</span></div></nav>"
     + "<div class='mock-top'><div class='mock-date'>"+esc(dow)+"<small>"+esc(dmy)+"</small></div>"
     + "<div class='mock-clock' aria-hidden='true'>07:42</div></div>"
     + view(d);
   var btns = document.querySelectorAll(".mock-tabs button");
   for (var i=0;i<btns.length;i++){
     btns[i].addEventListener("click", function(){ activeTab = this.getAttribute("data-tab"); renderDash(); });
+  }
+  var kb = document.querySelectorAll(".ttpick button");
+  for (var j=0;j<kb.length;j++){
+    kb[j].addEventListener("click", function(){ ttKid = this.getAttribute("data-kid"); renderDash(); });
   }
 }
 function selectedInterest(){
@@ -1775,7 +1767,7 @@ function selectedSkins(){
 }
 function mailto(email){
   var t = I18N[lang];
-  var option = t[{kit:"mailOptKit", setup:"mailOptSetup", bundle:"mailOptBundle"}[selectedInterest()]];
+  var option = t[{kit:"mailOptKit", plus:"mailOptPlus", bundle:"mailOptBundle"}[selectedInterest()]];
   var skins = selectedSkins();
   var subject = t.mailSubject.replace("{option}", option);
   var body = t.mailBody.replace("{option}", option)
