@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20180%20180%27%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20fill%3D%27%23EAF1FF%27%2F%3E%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2717%27%20fill%3D%27%230A5FFF%27%2F%3E%3Crect%20x%3D%2796%27%20y%3D%2728%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2717%27%20fill%3D%27%23C2255C%27%2F%3E%3Crect%20x%3D%2728%27%20y%3D%2796%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2717%27%20fill%3D%27%230B7A8A%27%2F%3E%3Crect%20x%3D%2796%27%20y%3D%2796%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2717%27%20fill%3D%27%235B4FC7%27%2F%3E%3C%2Fsvg%3E" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAwFBMVEX2+//t/f/0+P/v9P/s9P/r9P/u8//u8/7t8//q8f/p8f/q8P7p8P/p8P7p7v3o8P7o7/7n7/7m7/7l7f3c6ffb6ffl5/nh5/ve5vvb6P/Y5/fl5PXNwuKOvd1mlN0ig5cYgpIUfZgMe4sMe4oMeooLeoqGbsQZaP8RZP8MYf8LYP8LX/8KX/8JeYkHeIgBdITHP3HFMmdkWcvDKV/CJl3CJlzCJVzBIlnAG1RdUshcUMdbT8dZTMZPSMcGXf8CV/8ty3mcAAAEhklEQVR42u3afW+iShQH4AHUuisiGJv6MlLi7WJRKyiugop8/291h252b9s4b9Td7Lk5vz87jXlychxw5pAvAEMQjWhEIxrRiEY0ohGNaEQjGtGIRjSiEf3F5kb9Mzrc/Aa07Xm9ttW6Gqvd8zwFeMdxOk1uqtWboj3PIsQccWMSYnme+DMcp2kYzQk31arj3AxteyYZTf25IP50RExRtTuOYUxokmy4SRI6MQylaiugWZWp/1yW5YUbtvjsU1ZtbpmbBk3SLMsO3LDFNKGs2rdAe2Tkl+UqiqIFN2xxVZb+iHDUjjFJsmyfpjtB0nSfZcnEcD6P9gidl1G0XEmyjKJyTq+rHYNusl36fS/J93SXbahcTaTmaXmJVkqJLuX0mpqZs0O6V0p6yORqCbrPzEtFM1Mvmbp/zbzf7RWz28vVRGKm5XKxUs5iWdKPaj2zklqItq3R/BKtNBJd5iPr3c7XaU42Bw0zUx82k2anNrpP/FLLzNSl/77UjpFk6V4raZaISy1Ceya9aJqrWlPTe98cu71mdpIGEaL1C/2j1N6nCi0vNRF29PNloYteXJ7fdDXr6PSgX+lDKuxqIt7utAtdlfrNtld1h3ahq1IL+4PcuDs+9Eet7pD2h6g9zHk99Nz81R5OI9H/HlbfxKRRC2232Ca90Ecv2Fbdsutu0kpbNaIRjWhEIxrRiEY0ohGNaEQjGtGIRjSiQaBBHovBPIAEedQL8lAd5PUFzIsikFdyMC8/QV4zw7zQhzk6AXNIBeY4EMzBK5gjbjCHCYGObQIdkP2rgmhEIxoY+muXk69/dttURnerh0uLk+rh0lUAu67dbnDSrlZviu5Vj3FrcD+4mvtBter1xJ/hug32Xw/csM9ouO7N0F32wjSe+o8BN4/+dMxemLqiKptkSMNwy00Y0iExlaqt8mraYq+mQRzHa27YYsBeTVvcdya3TWiYF0Vx5oYt5iElbfcWaM8c++v4Zcbyz+xqXv/8Eq/9sclRu2QYnotTnudHbtjiqTiHQ+J+Hs1+bgXxbPb0TZKn2SwOOD+3XEK3xTE/SZMfiy2VqxV+2Mbr2TelzNbx1R+2zFycFciv7HMhV8uPEOInRTNTP8VXjhAq80nRzNQnuVpyWGNSDfOrmpr9K+bjSTlHuVqI7t7dB2sNc9Uhwf3du53Pvhtuz/lJI/l5O7yza6P7xI+1zEwdfziAdElYaJmZugjFpRaheyZda5qrWlPzzbPRNelZ01zVmppu3fNp/UL/KLX3qULLSy1Ad61x8KKPfgnG1q+uthvD/HzURR/P+bBh170o0i90Veo32161dWgXuiq1cAMhN+6OD/1Rqzuk/SFsj8d66Mf/2sO16qKtWuhuaxCs66DXwaDV/dnSD1v9lq6aevsgaGpEIxrRiEY0ohGNaEQjGtGIRjSiEY1oRINAgzwWg3kACfKoF+ShOsjrC5gXRSCv5GBefoK8ZoZ5oQ9zdALmkArMcSCYg1cwR9xgDhMCHdsEOiD7VwXRiEY0ohGNaEQjGtGIRjSiEY1oRCP6/4r+F36liSIFPz4oAAAAAElFTkSuQmCC" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kitchen%20Wall%22%2C%22short_name%22%3A%22Kitchen%20Wall%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23EAF1FF%22%2C%22theme_color%22%3A%22%23EAF1FF%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520180%2520180%2527%253E%253Crect%2520width%253D%2527180%2527%2520height%253D%2527180%2527%2520fill%253D%2527%2523EAF1FF%2527%252F%253E%253Crect%2520x%253D%252728%2527%2520y%253D%252728%2527%2520width%253D%252756%2527%2520height%253D%252756%2527%2520rx%253D%252717%2527%2520fill%253D%2527%25230A5FFF%2527%252F%253E%253Crect%2520x%253D%252796%2527%2520y%253D%252728%2527%2520width%253D%252756%2527%2520height%253D%252756%2527%2520rx%253D%252717%2527%2520fill%253D%2527%2523C2255C%2527%252F%253E%253Crect%2520x%253D%252728%2527%2520y%253D%252796%2527%2520width%253D%252756%2527%2520height%253D%252756%2527%2520rx%253D%252717%2527%2520fill%253D%2527%25230B7A8A%2527%252F%253E%253Crect%2520x%253D%252796%2527%2520y%253D%252796%2527%2520width%253D%252756%2527%2520height%253D%252756%2527%2520rx%253D%252717%2527%2520fill%253D%2527%25235B4FC7%2527%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D" />
+<meta name="theme-color" content="#EAF1FF" />
+<meta name="apple-mobile-web-app-title" content="Kitchen Wall" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Kitchen Wall — Familienkalender für euer Tablet</title>
+<meta name="description" content="Kitchen Wall: family calendar in any browser — PC, phone and tablet (kiosk mode for a wall tablet). Its heart: an AI assistant you already use reads your Gmail and proposes to-dos and events for one-tap approval. €59 one-time (€49 for waitlist members), no subscription. In development — join the waitlist." />
+<style>
+/* Kitchen Wall base design, as in the app: Liquid Glass panels over a soft
+   drifting colour field. Same variables, same owner colours. */
+:root{
+  color-scheme: light dark;
+  --bg:#E4ECFB; --ink:#0E1626; --muted:#4A576E;
+  --line:rgba(14,22,38,.11);
+  --glass:rgba(255,255,255,.4); --glass-solid:rgba(246,249,255,.94);
+  --glass-lite:rgba(250,252,255,.72); --glass-strong:rgba(255,255,255,.72);
+  --glass-edge:rgba(255,255,255,.8); --glass-shine:rgba(255,255,255,.55);
+  --glass-shadow:rgba(40,60,140,.18);
+  --field:rgba(255,255,255,.6);
+  --today:rgba(10,96,255,.13); --soft:rgba(10,96,255,.1);
+  --accent:#0A5FFF; --accent-ink:#FFFFFF; --accent-glow:rgba(10,95,255,.35);
+  --mum:#C2255C; --dad:#0B7A8A; --either:#5B4FC7; --chip-ink:#FFFFFF;
+  --warn:#C2281F;
+  --orb1:rgba(110,175,255,.85); --orb2:rgba(196,150,255,.7);
+  --orb3:rgba(255,178,150,.7); --orb4:rgba(120,232,200,.7);
+  --base1:#EAF1FF; --base2:#F5EDFF;
+  --font:"SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A1024; --ink:#EEF3FF; --muted:#A9B6D2;
+    --line:rgba(255,255,255,.12);
+    --glass:rgba(30,40,74,.46); --glass-solid:rgba(24,32,60,.96);
+    --glass-lite:rgba(26,34,64,.8); --glass-strong:rgba(255,255,255,.13);
+    --glass-edge:rgba(255,255,255,.2); --glass-shine:rgba(255,255,255,.16);
+    --glass-shadow:rgba(0,0,0,.45);
+    --field:rgba(255,255,255,.09);
+    --today:rgba(120,170,255,.2); --soft:rgba(120,170,255,.16);
+    --accent:#7AB0FF; --accent-ink:#07122B; --accent-glow:rgba(122,176,255,.35);
+    --mum:#FF8CB8; --dad:#5FD3E3; --either:#B3A8FF; --chip-ink:#0A1024;
+    --warn:#FF938A;
+    --orb1:rgba(40,100,255,.55); --orb2:rgba(140,60,255,.5);
+    --orb3:rgba(255,90,140,.34); --orb4:rgba(0,190,170,.34);
+    --base1:#0A1024; --base2:#170F30;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} body::after,.screen::before{animation:none} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font); font-size:17px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background:linear-gradient(160deg,var(--base1),var(--base2));
+}
+body::after{
+  content:""; position:fixed; top:-12%; right:-12%; bottom:-12%; left:-12%; z-index:-1;
+  background:
+    radial-gradient(38% 34% at 14% 12%,var(--orb1),transparent 70%),
+    radial-gradient(34% 32% at 88% 16%,var(--orb2),transparent 70%),
+    radial-gradient(40% 36% at 84% 92%,var(--orb3),transparent 70%),
+    radial-gradient(36% 34% at 8% 88%,var(--orb4),transparent 70%),
+    radial-gradient(26% 30% at 46% 38%,var(--orb2),transparent 72%),
+    radial-gradient(30% 28% at 62% 72%,var(--orb1),transparent 72%),
+    radial-gradient(24% 26% at 30% 78%,var(--orb3),transparent 72%);
+  animation:drift 120s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes drift{ from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(3%,2.5%,0) scale(1.08)} }
+button,input,summary,a.btn{min-height:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:700}
+h2{font-size:clamp(28px,4.4vw,40px)}
+.lede{color:var(--muted);font-size:19px;max-width:62ch}
+section{padding:56px 0}
+.serif{color:var(--accent)}
+
+/* the glass itself — identical recipe to the app's .panel */
+.glass,.step,.product,.setup,.skins,.legal-panel,.feat,.waitlist,.plan{
+  background:linear-gradient(135deg,var(--glass-shine),rgba(255,255,255,0) 38%),var(--glass);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid var(--glass-edge);
+  border-radius:30px;
+  box-shadow:0 14px 44px var(--glass-shadow),inset 0 1.5px 0 var(--glass-edge),inset 0 -1px 0 rgba(255,255,255,.12);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.step,.product,.setup,.skins,.legal-panel,.feat,.waitlist,.plan{background:var(--glass-solid)}
+}
+@media (prefers-reduced-transparency: reduce){
+  .glass,.step,.product,.setup,.skins,.legal-panel,.feat,.waitlist,.plan{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+  border-bottom:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;margin-right:auto;color:var(--ink);text-decoration:none;padding:6px 0}
+.logo .mark{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
+.logo .mark i{border-radius:7px;display:block;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.logo .mark i:nth-child(1){background:var(--accent)}
+.logo .mark i:nth-child(2){background:var(--mum)}
+.logo .mark i:nth-child(3){background:var(--dad)}
+.logo .mark i:nth-child(4){background:var(--either)}
+.langs{
+  display:flex;gap:2px;padding:3px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.langs button{
+  appearance:none;border:0;background:transparent;color:var(--muted);
+  font:inherit;font-weight:700;font-size:14px;padding:7px 13px;cursor:pointer;min-width:46px;border-radius:999px;
+}
+.langs button[aria-pressed="true"]{
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);font-weight:700;text-decoration:none;
+  padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-size:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px var(--accent-glow);
+  transition:transform .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.small{padding:9px 18px;font-size:15px}
+.btn.ghost{
+  background:var(--glass-strong);color:var(--ink);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 14px var(--glass-shadow);
+}
+
+/* hero */
+.hero{padding:52px 0 64px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;
+  border:1px solid var(--glass-edge);color:var(--ink);border-radius:999px;padding:7px 15px;margin-bottom:22px;
+  background:var(--glass-strong);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 14px var(--glass-shadow);
+}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mum)}
+.hero h1{font-size:clamp(32px,4.4vw,50px);max-width:17ch;hyphens:auto}
+.hero .lede{margin:22px 0 0;font-size:clamp(18px,2.4vw,21px)}
+.hero-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:34px;align-items:center}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 6px}
+.price-now{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.price-was{font-size:22px;color:var(--muted);text-decoration:line-through}
+.price-note{font-weight:700;color:var(--accent)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero-note{color:var(--muted);font-size:15px;margin-top:14px;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;padding:0;list-style:none}
+.chips li{
+  font-size:14px;font-weight:600;border:1px solid var(--glass-edge);
+  background:var(--glass);border-radius:999px;padding:7px 14px;
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+
+/* hero mock: the real app at its own proportions — a 16:10 tablet screen,
+   like the app's 1440×900 reference. Every size is in em off the screen's
+   font-size, which scales with the tablet's width (cqw) so the whole
+   dashboard shrinks or grows as one piece and always fits the 16:10 frame:
+   bold day 2.3em, light clock 3.4em, glass panels with 2em radius that
+   stretch full height, slim tab rail on the left with the selected tab as
+   a light accent pill. */
+.tablet{
+  position:relative;
+  background:#0B1120;border-radius:38px;padding:10px;
+  box-shadow:0 24px 60px -18px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.25);
+  container-type:inline-size;
+}
+/* The mock carries its own palette, independent of the page theme: it
+   defaults to the app's light mode (pastel blue-lavender-peach-mint field,
+   white frosted panels, dark ink — as in the LinkedIn carousel), and the
+   toggle under the mock switches it to the dark screenshot palette. */
+.screen{
+  --ink:#0E1626; --muted:#4A576E;
+  --line:rgba(14,22,38,.11);
+  --glass:rgba(255,255,255,.5); --glass-solid:rgba(246,249,255,.96);
+  --glass-lite:rgba(250,252,255,.78); --glass-strong:rgba(255,255,255,.8);
+  --glass-edge:rgba(255,255,255,.85); --glass-shine:rgba(255,255,255,.6);
+  --glass-shadow:rgba(40,60,140,.18);
+  --field:rgba(255,255,255,.72);
+  --today:rgba(10,96,255,.13); --soft:rgba(10,96,255,.1);
+  --accent:#0A5FFF; --accent-ink:#FFFFFF; --accent-glow:rgba(10,95,255,.35);
+  --mum:#C2255C; --dad:#0B7A8A; --either:#5B4FC7; --chip-ink:#FFFFFF;
+  --warn:#C2281F;
+  --orb1:rgba(110,175,255,.8); --orb2:rgba(196,150,255,.65);
+  --orb3:rgba(255,178,150,.65); --orb4:rgba(120,232,200,.65);
+  --base1:#EAF1FF; --base2:#F3E9FF;
+  color:var(--ink);
+  position:relative;overflow:hidden;border-radius:29px;isolation:isolate;
+  background:linear-gradient(160deg,var(--base1),var(--base2));
+  font-size:11px;font-size:1.48cqw;
+  line-height:1.3;
+  padding:1.15em 1.25em 1.25em 1em;
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  column-gap:.9em;row-gap:.9em;
+  aspect-ratio:16/10;
+}
+.screen::before{
+  content:"";position:absolute;inset:-12%;z-index:-1;
+  background:
+    radial-gradient(38% 34% at 14% 12%,var(--orb1),transparent 70%),
+    radial-gradient(34% 32% at 88% 16%,var(--orb2),transparent 70%),
+    radial-gradient(40% 36% at 84% 92%,var(--orb3),transparent 70%),
+    radial-gradient(36% 34% at 8% 88%,var(--orb4),transparent 70%),
+    radial-gradient(26% 30% at 46% 38%,var(--orb2),transparent 72%),
+    radial-gradient(30% 28% at 62% 72%,var(--orb1),transparent 72%),
+    radial-gradient(24% 26% at 30% 78%,var(--orb3),transparent 72%);
+  animation:drift 120s ease-in-out infinite alternate;
+}
+.screen[data-mock-theme="dark"]{
+  --ink:#EEF3FF; --muted:#A9B6D2;
+  --line:rgba(255,255,255,.12);
+  --glass:rgba(30,40,74,.46); --glass-solid:rgba(24,32,60,.96);
+  --glass-lite:rgba(26,34,64,.8); --glass-strong:rgba(255,255,255,.13);
+  --glass-edge:rgba(255,255,255,.2); --glass-shine:rgba(255,255,255,.16);
+  --glass-shadow:rgba(0,0,0,.45);
+  --field:rgba(255,255,255,.09);
+  --today:rgba(120,170,255,.2); --soft:rgba(120,170,255,.16);
+  --accent:#7AB0FF; --accent-ink:#07122B; --accent-glow:rgba(122,176,255,.35);
+  --mum:#FF8CB8; --dad:#5FD3E3; --either:#B3A8FF; --chip-ink:#0A1024;
+  --warn:#FF938A;
+  --orb1:rgba(30,90,255,.6); --orb2:rgba(130,50,255,.55);
+  --orb3:rgba(255,70,140,.3); --orb4:rgba(0,180,170,.3);
+  --base1:#0A1230; --base2:#1B0F38;
+}
+/* caption row under the tablet: caption left, light/dark switch right.
+   Page UI, not app UI — the mock interior shows only the app itself. */
+.mock-caption-row{
+  display:flex;align-items:flex-start;gap:10px 18px;flex-wrap:wrap;margin-top:16px;
+}
+/* light/dark switch for the mock only, sitting in the caption row */
+.mock-theme{
+  flex:none;margin-left:auto;
+  display:flex;gap:2px;padding:3px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--glass-shadow);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+}
+.mock-theme button{
+  appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font:inherit;font-weight:700;font-size:13px;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;min-height:40px;border-radius:999px;
+}
+.mock-theme button svg{width:15px;height:15px;flex:none}
+.mock-theme button[aria-pressed="true"]{
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.mock-tabs{
+  grid-column:1;grid-row:2;align-self:stretch;display:flex;flex-direction:column;gap:.25em;padding:.3em;
+  border-radius:1.6em;background:var(--glass);border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--glass-shadow);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+}
+.mock-tabs button{
+  appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font:inherit;font-size:.72em;font-weight:700;text-align:center;line-height:1.2;
+  padding:.7em .55em;min-width:4.6em;min-height:0;border-radius:1.3em;
+}
+.mt-list{display:flex;flex-direction:column;gap:.25em}
+.mt-cfg{margin-top:auto;border-top:1px solid var(--line);border-radius:0 0 1.3em 1.3em;padding:.75em .55em .55em;min-width:4.6em;
+  color:var(--muted);opacity:.85;font-size:.72em;font-weight:700;text-align:center;line-height:1.2}
+.mt-cfg svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
+.mt-cfg span{display:block}
+.mock-tabs button svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
+.mock-tabs button span{display:block}
+.mock-tabs button[aria-selected="true"]{
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.mock-top{grid-column:1/span 2;grid-row:1;display:flex;justify-content:space-between;align-items:flex-end;gap:.5em 1em;padding-inline:.3em}
+.mock-date{font-weight:700;font-size:2.3em;line-height:1.02;letter-spacing:-.025em}
+.mock-date small{display:block;margin-top:.2em;font-size:.45em;font-weight:600;color:var(--muted);letter-spacing:0}
+.mock-clock{font-weight:300;font-size:3.4em;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mock-cols{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9em;min-height:0}
+.mock-cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mock-cols.single{grid-template-columns:minmax(0,1fr)}
+.mock-panel{
+  background:linear-gradient(135deg,var(--glass-shine),rgba(255,255,255,0) 38%),var(--glass);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid var(--glass-edge);border-radius:2em;
+  box-shadow:0 14px 44px var(--glass-shadow),inset 0 1.5px 0 var(--glass-edge),inset 0 -1px 0 rgba(255,255,255,.12);
+  padding:1em 1.1em 1.1em;display:flex;flex-direction:column;gap:.5em;min-width:0;min-height:0;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mock-panel,.mock-tabs{background:var(--glass-solid)}
+}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:.8em;flex-wrap:wrap}
+.mock-panel h3{font-size:1.5em;font-weight:700;letter-spacing:-.02em}
+.mock-panel h3.kidname{font-size:1.9em}
+.mock-panel .meta{color:var(--muted);font-size:.8em;font-variant-numeric:tabular-nums}
+.mnote{color:var(--muted);font-size:.85em;margin-top:-.25em}
+/* week: day/date column, blue time column, title + muted location */
+.mday{display:grid;grid-template-columns:5.35em minmax(0,1fr);gap:.2em .7em;padding:.55em 0;border-top:1px solid var(--line)}
+.phead+.mday{border-top:0}
+.mday.today{
+  background:var(--today);border:1px solid var(--glass-edge);border-radius:1.35em;
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--accent-glow);
+  margin-inline:-.55em;padding:.65em .55em;
+}
+.dname{font-weight:700;display:block;white-space:nowrap}
+.dsub{color:var(--muted);font-size:.8em;display:block;margin-top:.1em}
+.mev{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:.7em;align-items:baseline;padding:.14em 0}
+.mev .t{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mev .w{font-weight:600;overflow-wrap:break-word}
+.mev .loc{display:block;color:var(--muted);font-weight:400;font-size:.8em}
+.mev.past{opacity:.5}
+/* to do: count pills, large circles, owner pill, due line */
+/* suggestion banner: the email reader's proposal waiting for Review */
+.msuggest{
+  display:flex;align-items:center;gap:.8em;
+  padding:.65em .8em;border-radius:1.1em;
+  background:linear-gradient(135deg,var(--glass-shine),rgba(255,255,255,0) 38%),var(--today);
+  border:1px solid var(--glass-edge);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 14px var(--glass-shadow);
+}
+.msuggest p{margin:0;font-size:.92em;font-weight:600;line-height:1.35;min-width:0}
+.msuggest .review{
+  flex:none;padding:.42em 1.15em;border-radius:999px;font-weight:700;font-size:.92em;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.load{display:flex;gap:.5em;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:.4em;padding:.18em .8em;border-radius:999px;
+  background:var(--c);color:var(--chip-ink);font-weight:700;font-size:.85em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px var(--glass-shadow);
+}
+.pill b{font-variant-numeric:tabular-nums}
+.mtodo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7em;align-items:center;min-height:3.4em;padding:.35em 0;border-top:1px solid var(--line)}
+.load+.mtodo,.phead+.mtodo,.mnote+.mtodo,.msub+.mtodo,.msuggest+.mtodo{border-top:0}
+.mcheck{
+  width:2em;height:2em;border-radius:50%;border:2px solid var(--muted);
+  background:var(--field);box-shadow:inset 0 1px 2px rgba(0,0,0,.08);
+  display:grid;place-items:center;color:transparent;flex:none;
+}
+.mcheck svg{width:1.15em;height:1.15em}
+.mtodo.done .mcheck{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 12px var(--accent-glow);
+}
+.mtodo .tt{font-weight:600;overflow-wrap:break-word}
+.mtodo .due{display:block;font-size:.8em;color:var(--muted);font-weight:500;margin-top:.15em}
+.mtodo .due.over{color:var(--warn);font-weight:700}
+.mtodo.done .tt{text-decoration:line-through;color:var(--muted)}
+.mtodo.done .chip{opacity:.55}
+.chip{
+  display:inline-flex;align-items:center;padding:.32em .9em;min-height:2.2em;border-radius:999px;
+  background:var(--c);color:var(--chip-ink);font-weight:700;font-size:.85em;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px var(--glass-shadow);
+}
+.msub{margin:.7em 0 .1em;font-size:.8em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.madd{margin-top:auto;padding-top:.9em}
+.minput{
+  padding:.8em 1em;border-radius:999px;border:1px solid var(--glass-edge);font-size:.92em;
+  background:var(--field);color:var(--muted);box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mowners{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;margin-top:.65em}
+.msel{padding:.32em .95em;border-radius:999px;border:1.5px solid var(--c);background:var(--field);font-weight:700;font-size:.85em}
+.msel.sel{background:var(--c);color:var(--chip-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px var(--glass-shadow)}
+.mdue{color:var(--muted);font-weight:600;margin-left:.3em}
+.bal{display:flex;gap:.4em;flex-wrap:wrap}
+.bal .pill{font-size:.9em;padding:.22em .75em}
+/* weather: big light temperature, fact pills, hourly row, clothing hint */
+.wxnow{display:flex;align-items:center;gap:1em;margin-top:.2em}
+.wxnow>svg{width:5.4em;height:5.4em;flex:none;color:var(--accent)}
+.wxtemp{font-size:4.2em;font-weight:300;line-height:1;letter-spacing:-.03em}
+.wxdesc{font-size:1.25em;font-weight:600;margin-top:.15em}
+.wxsub{color:var(--muted)}
+.wxfacts{display:flex;flex-wrap:wrap;gap:.5em;margin:.9em 0 .2em}
+.wxfacts .fact{
+  padding:.3em .9em;border-radius:999px;background:var(--glass-strong);
+  border:1px solid var(--glass-edge);font-weight:600;font-size:.95em;
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.wxhours{display:flex;border-top:1px solid var(--line);padding-top:.8em;margin-top:.4em}
+.wxhour{flex:1 1 0;min-width:0;text-align:center}
+.wxhour .hl{display:block;color:var(--muted);font-size:.85em;white-space:nowrap}
+.wxhour svg{width:2.2em;height:2.2em;display:block;margin:.25em auto;color:var(--accent)}
+.wxhour b{display:block;font-size:1.15em;font-variant-numeric:tabular-nums}
+.wxhour .rain{display:block;color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}
+.wxhour .rain.wet{color:var(--accent);font-weight:700}
+.wearhead{font-size:1.7em;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:.1em 0 .4em}
+.wear{list-style:none;margin:0;padding:0}
+.wear li{display:flex;align-items:center;gap:.7em;padding:.55em 0;border-top:1px solid var(--line);font-size:1.3em;font-weight:600}
+.wear li:first-child{border-top:0}
+.wear svg{width:1.9em;height:1.9em;flex:none;color:var(--accent)}
+/* school timetable and food, drawn like the app: coloured timetable grid, shopping list, meal pills */
+.ttpick{display:flex;gap:.4em}
+.ttpick button{min-height:0;line-height:1.2;white-space:nowrap;border:1.5px solid var(--accent);background:var(--field);color:var(--ink);font:inherit;font-weight:700;font-size:.85em;padding:.25em .95em;border-radius:999px;cursor:pointer}
+.ttpick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mtt-wrap{overflow-x:auto;margin-top:.2em}
+.mtt{width:100%;min-width:30em;border-collapse:separate;border-spacing:.25em;table-layout:fixed;font-size:.82em}
+.mtt th,.mtt td{padding:.32em .3em;border-radius:.9em;text-align:center;vertical-align:middle;line-height:1.15}
+.mtt thead th{font-weight:700}
+.mtt thead th.today{background:var(--accent);color:var(--accent-ink)}
+.mtt .time{width:6.6em;text-align:left;font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.85em;white-space:nowrap}
+.mtt td.les{background:var(--field);font-weight:600}
+.mtt td.les small{display:block;font-weight:500;font-size:.8em;color:var(--muted)}
+.mtt td.none{background:transparent}
+.mtt td.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.mtt tr.brk td.les{background:var(--soft);color:var(--muted);font-size:.8em;padding:.12em .3em}
+.mtt td.s-mathe{background:rgba(60,130,255,.22)}
+.mtt td.s-deutsch{background:rgba(255,90,90,.2)}
+.mtt td.s-sport{background:rgba(40,190,120,.24)}
+.mtt td.s-sach{background:rgba(255,170,40,.26)}
+.mtt td.s-kreativ{background:rgba(170,110,255,.24)}
+.mtt td.s-reli{background:rgba(255,120,200,.2)}
+.mbtn{padding:.3em .95em;border-radius:999px;background:var(--glass-strong);border:1px solid var(--glass-edge);font-weight:700;font-size:.8em;box-shadow:inset 0 1px 0 var(--glass-edge)}
+.mbtn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-size:.92em;padding:.62em 1.4em;box-shadow:0 4px 14px var(--accent-glow)}
+.mshop .mtodo{font-size:1.12em;min-height:2.7em}
+.mshop .mtodo:first-child{border-top:0}
+.maddrow{display:flex;gap:.5em;align-items:center}
+.maddrow .minput{flex:1 1 auto;min-width:0}
+.mmeal{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.2em .8em;align-items:center;padding:.28em 0;border-top:1px solid var(--line)}
+.phead+.mmeal{border-top:0}
+.mmeal .dn{font-weight:700}
+.mslots{display:flex;gap:.45em;min-width:0}
+.mslots .minput{flex:1 1 0;min-width:0;padding:.48em .85em;color:var(--ink)}
+.mslots .minput.ph{color:var(--muted)}
+/* plain label rows (school, meals) */
+.mrow{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.2em .9em;padding:.7em 0;border-top:1px solid var(--line);align-items:baseline}
+.phead+.mrow,.mnote+.mrow{border-top:0}
+.mrow .rl{font-weight:700;color:var(--muted)}
+.mrow .rt{font-weight:600;overflow-wrap:break-word}
+.caption{color:var(--muted);font-size:14px;margin:0;flex:1 1 300px;min-width:0;padding-top:8px}
+/* phone widths: the 16:10 frame would shrink the type past reading, so the
+   panels stack at a readable size and the screen grows as tall as it needs */
+@container (max-width:540px){
+  .screen{aspect-ratio:auto;font-size:13px;font-size:clamp(12px,3.6cqw,14px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .mock-top{grid-column:1}
+  .mock-cols,.mock-cols.even{grid-column:1}
+  .mock-tabs{grid-column:1;grid-row:3;align-self:auto;justify-self:center;flex-direction:row;padding:.35em}
+  .mt-list{flex-direction:row;gap:.15em}
+  .mock-tabs button{min-width:0;padding:.6em .5em}
+  .mt-cfg{margin-top:0;border-top:0;border-left:1px solid var(--line);border-radius:0 1.3em 1.3em 0;min-width:0;padding:.6em .5em .6em .7em;margin-left:.1em}
+  .mock-cols,.mock-cols.even{grid-template-columns:minmax(0,1fr)}
+  .mday{grid-template-columns:5em minmax(0,1fr)}
+  .mrow{grid-template-columns:4.6em minmax(0,1fr)}
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.step{padding:26px}
+.step .num{font-size:44px;font-weight:300;color:var(--accent);line-height:1;letter-spacing:-.03em}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{margin:0;color:var(--muted)}
+
+/* features */
+.feat{margin-top:34px;padding:8px 30px}
+.feat ul{margin:0;padding:0}
+.feat li{
+  list-style:none;display:grid;grid-template-columns:280px 1fr;gap:24px;
+  padding:19px 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.feat li:last-child{border-bottom:0}
+.feat b{font-size:17.5px}
+.feat span{color:var(--muted)}
+
+/* comparison */
+.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;align-items:stretch}
+.product{padding:26px;display:flex;flex-direction:column}
+.product.us{
+  background:linear-gradient(135deg,var(--glass-shine),rgba(255,255,255,0) 38%),linear-gradient(var(--today),var(--today)),var(--glass);
+  box-shadow:0 14px 44px var(--glass-shadow),inset 0 1.5px 0 var(--glass-edge),0 6px 24px var(--accent-glow);
+  position:relative;
+}
+.product .tag{
+  position:absolute;top:-14px;left:20px;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 13px;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.product h3{font-size:19px}
+.product .p-price{font-size:30px;font-weight:700;margin:10px 0 2px;letter-spacing:-.02em}
+.product .p-sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.product ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.product li{display:flex;gap:9px}
+.product li::before{content:"—";color:var(--muted);flex:none}
+.product.us li::before{content:"✓";color:var(--accent);font-weight:700}
+.footnote{color:var(--muted);font-size:14px;margin-top:18px;max-width:78ch}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:34px;align-items:stretch}
+.plan{
+  padding:34px;
+  background:linear-gradient(135deg,var(--glass-shine),rgba(255,255,255,0) 38%),linear-gradient(var(--today),var(--today)),var(--glass);
+}
+.plan ul{margin:20px 0 26px;padding:0;list-style:none;display:grid;gap:11px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--accent);font-weight:700}
+.setup{padding:34px}
+.setup h3{font-size:24px}
+.setup-option{padding-top:20px;margin-top:20px;border-top:1px solid var(--line)}
+.setup-option-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:6px}
+.setup-option-head b{font-size:17.5px}
+.setup .p-price{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:0;white-space:nowrap;line-height:1.1}
+.setup p{color:var(--muted);margin:0}
+.setup-option.bundle{
+  background:var(--soft);border:1px solid var(--glass-edge);border-radius:22px;
+  padding:20px;margin-top:18px;
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.bundle-badge{
+  font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 13px;white-space:nowrap;vertical-align:2px;margin-left:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent);
+  color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
+}
+.setup .setup-note{font-size:14.5px;margin-top:18px}
+.skins{margin-top:18px;padding:34px}
+.skins-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.skins h3{font-size:24px}
+.skins-badge{
+  font-size:12.5px;font-weight:700;border:1px solid var(--glass-edge);color:var(--ink);
+  background:var(--glass-strong);border-radius:999px;padding:4px 13px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.swatches{display:flex;gap:12px;margin-left:auto;flex-wrap:wrap;max-width:100%}
+.swatch{display:flex;gap:3px}
+.swatch i{width:18px;height:18px;border-radius:6px;display:block;border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.skins>p{color:var(--muted);max-width:74ch;margin:14px 0 8px}
+.skins ul{margin:0;padding:0;list-style:none}
+.skins li{display:grid;grid-template-columns:250px 1fr auto;gap:18px;padding:15px 0;border-top:1px solid var(--line);align-items:baseline}
+.skins li b{font-size:16.5px}
+.skins li span{color:var(--muted)}
+.skins .s-price{font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.skins li.base .s-price{color:var(--accent)}
+.skins-bundle{
+  margin-top:22px;padding:20px 22px;border:1px solid var(--glass-edge);
+  background:var(--soft);border-radius:22px;box-shadow:inset 0 1px 0 var(--glass-edge);
+}
+.skins-bundle h4{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.skins-bundle p{color:var(--muted);margin:0;max-width:78ch}
+.skins-bundle b{color:var(--ink)}
+
+/* faq */
+.faq{margin-top:30px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  cursor:pointer;font-weight:700;font-size:18px;padding:19px 36px 19px 4px;position:relative;list-style:none;
+  display:flex;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:8px;font-size:26px;font-weight:300;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 4px 22px;color:var(--muted);max-width:68ch}
+
+/* waitlist */
+#waitlist{scroll-margin-top:96px}
+.waitlist{padding:clamp(30px,5vw,52px);margin:8px 0 0}
+.waitlist p{max-width:60ch;color:var(--muted)}
+.interest-link{margin-top:14px}
+.wl-form{margin-top:26px}
+.wl-options{border:0;margin:0 0 20px;padding:0;min-width:0}
+.wl-options legend{font-weight:700;font-size:17.5px;padding:0;margin-bottom:12px}
+.wl-skins-details summary{cursor:pointer;font-weight:700;font-size:17.5px;margin-bottom:12px}
+.wl-skins-details summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wl-skins-details[open] summary{margin-bottom:6px}
+.wl-option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.wl-option{
+  display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+  padding:16px 18px;border-radius:22px;border:1px solid var(--glass-edge);
+  background:var(--glass-lite);box-shadow:inset 0 1px 0 var(--glass-edge);
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.wl-option.selected,.wl-option:has(input:checked){
+  background:linear-gradient(var(--today),var(--today)),var(--glass-lite);
+  border-color:var(--accent);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--accent-glow);
+}
+.wl-option:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.wl-option input[type="radio"]{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.wl-option-copy{flex:1;min-width:0}
+.wl-option-copy b{display:block;font-size:16.5px;line-height:1.3}
+.wl-option-copy span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.wl-option-price{flex:none;text-align:right;font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.wl-option-price small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:0;margin-top:2px}
+.wl-skins-hint{color:var(--muted);font-size:14.5px;margin:-4px 0 14px;max-width:62ch}
+.wl-skin-group{margin-top:18px}
+.wl-skin-group:first-of-type{margin-top:0}
+.wl-skin-group-title{font-size:15px;margin:0 0 10px;color:var(--muted)}
+.wl-skin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.wl-skin-option{
+  display:flex;gap:11px;align-items:center;cursor:pointer;min-height:52px;
+  padding:13px 16px;border-radius:20px;border:1px solid var(--glass-edge);
+  background:var(--glass-lite);box-shadow:inset 0 1px 0 var(--glass-edge);
+  font-weight:600;font-size:15.5px;line-height:1.3;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.wl-skin-option.selected,.wl-skin-option:has(input:checked){
+  background:linear-gradient(var(--today),var(--today)),var(--glass-lite);
+  border-color:var(--accent);
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--accent-glow);
+}
+.wl-skin-option:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.wl-skin-option input[type="checkbox"]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.wl-email-row{display:flex;gap:12px;flex-wrap:wrap}
+.wl-email-label{position:absolute;left:-9999px}
+.wl-form input[type="email"]{
+  flex:1 1 280px;font:inherit;font-size:16px;padding:14px 22px;border-radius:999px;
+  border:1px solid var(--glass-edge);background:var(--field);color:var(--ink);min-height:52px;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+}
+.wl-form input[type="email"]::placeholder{color:var(--muted)}
+.wl-form .btn{min-height:52px}
+.wl-note{font-size:14.5px;margin-top:16px}
+.wl-note a{font-weight:700}
+
+/* footer */
+footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.foot nav button{
+  appearance:none;border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;padding:8px 10px;
+}
+.legal-panel{display:none;margin-top:20px;padding:28px 30px;color:var(--ink);max-width:860px}
+.legal-panel.show{display:block}
+.legal-panel h3{font-size:22px;margin-bottom:12px}
+.legal-panel h4{font-size:16px;margin:20px 0 6px}
+.legal-panel p{margin:0 0 10px;color:var(--muted)}
+.legal-panel .legal-note{
+  border:1px solid var(--glass-edge);background:var(--soft);border-radius:18px;
+  padding:14px 18px;color:var(--ink);margin-top:18px;
+}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .tablet,.mock-caption-row{max-width:780px;margin-inline:auto}
+  .steps{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr 1fr}
+  .pricing{grid-template-columns:1fr}
+  .skins li{grid-template-columns:1fr auto;gap:4px 16px}
+  .skins li span{grid-column:1/-1}
+  .feat li{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:560px){
+  section{padding:44px 0}
+  .compare{grid-template-columns:1fr}
+  .bar .btn{display:none}
+  .feat{padding:4px 22px}
+  .plan,.setup,.skins{padding:26px 22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Kitchen Wall">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      Kitchen&nbsp;Wall
+    </a>
+    <div class="langs" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn small" href="#waitlist" data-i18n="ctaShort"></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge" data-i18n="badge"></span>
+        <h1 data-i18n-html="h1"></h1>
+        <p class="lede" data-i18n="heroSub"></p>
+        <div class="price-line">
+          <span class="price-now">59&nbsp;€</span>
+          <span class="price-note" data-i18n="priceNote"></span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#waitlist" data-i18n="cta"></a>
+          <a class="btn ghost" href="#how" data-i18n="ctaHow"></a>
+        </div>
+        <p class="hero-note" data-i18n="heroNote"></p>
+      </div>
+
+      <div>
+        <div class="tablet">
+          <div class="screen" id="dashScreen" data-mock-theme="light"></div>
+        </div>
+        <div class="mock-caption-row">
+          <p class="caption" data-i18n="caption"></p>
+          <div class="mock-theme" id="mockThemeToggle" role="group" aria-label="Hell / Dunkel">
+            <button type="button" data-mock-theme-btn="light" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span data-i18n="mockLight"></span>
+            </button>
+            <button type="button" data-mock-theme-btn="dark" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span data-i18n="mockDark"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEED -->
+  <section class="need" style="padding:40px 0 0">
+    <div class="wrap">
+      <h2 data-i18n="needTitle"></h2>
+      <div class="steps">
+        <article class="step"><h3 data-i18n="need1T"></h3><p data-i18n="need1"></p></article>
+        <article class="step"><h3 data-i18n="need2T"></h3><p data-i18n="need2"></p></article>
+        <article class="step"><h3 data-i18n="need3T"></h3><p data-i18n="need3"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <h2 data-i18n="howTitle"></h2>
+      <p class="lede" data-i18n="howSub"></p>
+      <div class="steps">
+        <article class="step"><div class="num">1</div><h3 data-i18n="step1T"></h3><p data-i18n="step1"></p></article>
+        <article class="step"><div class="num">2</div><h3 data-i18n="step2T"></h3><p data-i18n="step2"></p></article>
+        <article class="step"><div class="num">3</div><h3 data-i18n="step3T"></h3><p data-i18n="step3"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="featTitle"></h2>
+      <div class="feat"><ul id="featList"></ul></div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="cmpTitle"></h2>
+      <p class="lede" data-i18n="cmpSub"></p>
+      <div class="compare" id="compareGrid"></div>
+      <p class="footnote" data-i18n="cmpFoot"></p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="priceTitle"></h2>
+      <div class="pricing">
+        <div class="plan">
+          <div class="price-line" style="margin-top:0">
+            <span class="price-now">59&nbsp;€</span>
+            <span class="price-note" data-i18n="priceNote"></span>
+          </div>
+          <ul id="planList"></ul>
+          <a class="btn" href="#waitlist" data-interest="kit" data-i18n="cta"></a>
+        </div>
+        <div class="setup">
+          <h3 data-i18n="setupT"></h3>
+          <div class="setup-option">
+            <div class="setup-option-head"><b data-i18n="setupStandaloneT"></b><span class="p-price">79&nbsp;€</span></div>
+            <p data-i18n="setupText"></p>
+            <a class="btn ghost small interest-link" href="#waitlist" data-interest="plus" data-i18n="interestSetup"></a>
+          </div>
+          <div class="setup-option bundle">
+            <div class="setup-option-head"><b><span data-i18n="bundleT"></span><span class="bundle-badge" data-i18n="bundleBadge"></span></b><span class="p-price">129&nbsp;€</span></div>
+            <p data-i18n="bundleText"></p>
+            <a class="btn ghost small interest-link" href="#waitlist" data-interest="bundle" data-i18n="interestBundle"></a>
+          </div>
+          <p class="setup-note" data-i18n="setupNote"></p>
+        </div>
+      </div>
+      <div class="skins">
+        <div class="skins-head">
+          <h3 data-i18n="skinsTitle"></h3>
+          <span class="skins-badge" data-i18n="skinsBadge"></span>
+          <span class="swatches" aria-hidden="true">
+            <span class="swatch"><i style="background:#BFE3FF"></i><i style="background:#5FA8D3"></i><i style="background:#F7C873"></i></span>
+            <span class="swatch"><i style="background:#E8EEF2"></i><i style="background:#3E6B8A"></i><i style="background:#C9B8A3"></i></span>
+            <span class="swatch"><i style="background:#FFE9F3"></i><i style="background:#FF8FB5"></i><i style="background:#7ED6C5"></i></span>
+            <span class="swatch"><i style="background:#FBF8F1"></i><i style="background:#2B2B2B"></i><i style="background:#D8D2C4"></i></span>
+            <span class="swatch"><i style="background:#F6E3CE"></i><i style="background:#C96F4A"></i><i style="background:#2743A6"></i></span>
+            <span class="swatch"><i style="background:#F4F8EC"></i><i style="background:#8FBF6F"></i><i style="background:#FFF6D8"></i></span>
+            <span class="swatch"><i style="background:#E4F0E8"></i><i style="background:#7FB69E"></i><i style="background:#FFFFFF"></i></span>
+            <span class="swatch"><i style="background:#EAF6E3"></i><i style="background:#F2C14E"></i><i style="background:#D96C4A"></i></span>
+          </span>
+        </div>
+        <p data-i18n="skinsText"></p>
+        <ul id="skinsList"></ul>
+        <div class="skins-bundle">
+          <h4 data-i18n="skinsBundleTitle"></h4>
+          <p data-i18n="skinsBundleText"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="faqTitle"></h2>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" style="padding-top:0">
+    <div class="wrap">
+      <div class="waitlist">
+        <h2 data-i18n="wlTitle"></h2>
+        <p data-i18n="wlText"></p>
+        <form class="wl-form" id="wlForm">
+          <fieldset class="wl-options">
+            <legend data-i18n="wlInterestLegend"></legend>
+            <div class="wl-option-grid">
+              <label class="wl-option selected">
+                <input type="radio" name="interest" value="kit" checked>
+                <span class="wl-option-copy"><b data-i18n="wlOptKitT"></b><span data-i18n="wlOptKitD"></span></span>
+                <span class="wl-option-price">59&nbsp;€<small data-i18n="wlOptKitPriceNote"></small></span>
+              </label>
+              <label class="wl-option">
+                <input type="radio" name="interest" value="plus">
+                <span class="wl-option-copy"><b data-i18n="wlOptSetupT"></b><span data-i18n="wlOptSetupD"></span></span>
+                <span class="wl-option-price">79&nbsp;€<small data-i18n="wlOptPlusPriceNote"></small></span>
+              </label>
+              <label class="wl-option">
+                <input type="radio" name="interest" value="bundle">
+                <span class="wl-option-copy"><b data-i18n="wlOptBundleT"></b><span data-i18n="wlOptBundleD"></span></span>
+                <span class="wl-option-price">129&nbsp;€<small data-i18n="wlOptBundlePriceNote"></small></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="wl-options">
+            <details class="wl-skins-details">
+              <summary data-i18n="wlSkinsLegend"></summary>
+              <p class="wl-skins-hint" data-i18n="wlSkinsHint"></p>
+              <div class="wl-skin-grid">
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-window" value="window"><span>Window</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-hytte" value="hytte"><span>Hytte</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-kids-room" value="kids-room"><span>Kids’ Room</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-paper" value="paper"><span>Paper</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-riviera" value="riviera"><span>Riviera</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-komorebi" value="komorebi"><span>Komorebi</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-celadon" value="celadon"><span>Celadon</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-seasons-pass" value="seasons-pass"><span data-i18n="seasonsPassLabel"></span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-kitchen-wall-plus" value="kitchen-wall-plus"><span data-i18n="plusLabel"></span></label>
+              </div>
+            </details>
+          </fieldset>
+          <div class="wl-email-row">
+            <label class="wl-email-label" for="wlEmail" data-i18n="wlLabel"></label>
+            <input id="wlEmail" type="email" autocomplete="email" placeholder="name@beispiel.de">
+            <button class="btn" type="submit" data-i18n="wlButton"></button>
+          </div>
+        </form>
+        <p class="wl-note"><span data-i18n="wlNote"></span> <a id="wlDirect" href="#">hello@valentinacontini.eu</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span data-i18n="footText"></span>
+      <nav>
+        <button type="button" class="legal-link" data-legal="imprintPanel" aria-expanded="false" data-i18n="impressum"></button>
+        <button type="button" class="legal-link" data-legal="privacyPanel" aria-expanded="false" data-i18n="privacy"></button>
+      </nav>
+    </div>
+    <div class="legal-panel" id="imprintPanel"></div>
+    <div class="legal-panel" id="privacyPanel"></div>
+  </div>
+</footer>
+
+<script>
+var I18N = {
+de: {
+  title: "Kitchen Wall — Familienkalender im Browser: PC, Handy & Tablet",
+  badge: "In Entwicklung · Testphase — noch nicht im Verkauf",
+  h1: "Der Familienkalender an der Küchenwand. <span class='serif'>Ohne neues Gerät. Ohne Abo.</span>",
+  heroSub: "Kitchen Wall ist eine Web-App: Sie macht aus einem Tablet, das ihr schon habt, die Familienzentrale an der Küchenwand — die nächsten 7 Tage, To-dos mit Zuständigkeit, Wetter, Schule, Kinderaufgaben und Essen — und öffnet sich auch auf Handy und PC. Ihr Herzstück: Ein KI-Assistent, den ihr schon nutzt, liest euer Gmail und schlägt To-dos und Termine an der Wand zur Freigabe mit einem Tipp vor. Ohne euer OK wird nichts eingetragen.",
+  priceNote: "einmalig · kein Abo · 49 € für Wartelisten-Mitglieder",
+  cta: "Auf die Warteliste",
+  ctaShort: "Warteliste",
+  ctaHow: "So funktioniert es",
+  heroNote: "Noch keine Zahlung und kein Kauf: Wir sammeln zuerst Interesse. Wenn genug Familien mitmachen, bauen wir die erste Version — wenn nicht, sagen wir ehrlich ab.",
+  chip1: "PC, Handy & Tablet — im Browser, ohne Installation",
+  chip2: "Google-Konto + KI-Assistent mit geplanten Aufgaben",
+  chip3: "Geführte Einrichtung, ca. 15 Min.",
+  caption: "Die echte Basisansicht der App, mit erfundenen Daten. Wetter und Schule auf Deutsch, Family, Kids und Food auf Englisch — jeder Tab hat seine Sprache, und jedes Gerät kann es anders einstellen, wie es in mehrsprachigen Familien wirklich gelebt wird.",
+  mockLight: "Hell", mockDark: "Dunkel", mockThemeLabel: "Ansicht der App: hell oder dunkel",
+  howTitle: "So funktioniert es",
+  howSub: "Drei Schritte, ca. 15 Minuten, ohne Programmieren.",
+  needTitle: "Was ihr braucht",
+  need1T: "Einen Browser und ein Tablet für die Wand",
+  need1: "PC, Handy oder Tablet mit Browser. Für die Wand ein iPad oder Android-Tablet — alt darf es sein (Fire-Tablets noch nicht).",
+  need2T: "Ein Google-Konto",
+  need2: "Mit Google Kalender und Gmail, dazu WLAN und ca. 15 Minuten für die geführte Einrichtung.",
+  need3T: "Einen KI-Assistenten mit geplanten Aufgaben",
+  need3: "Einen, der euer Gmail nach Zeitplan lesen kann (z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt). Er ist Voraussetzung für den E-Mail-Reader, das Herzstück der App. Prüft bitte vor dem Eintragen, ob euer Assistent das kann.",
+  step1T: "Link überall öffnen",
+  step1: "Ein geheimer Link öffnet die App auf PC, Handy und Tablet — ohne Installation. An der Wand reicht ein altes iPad oder Android-Tablet im Kiosk-Modus.",
+  step2T: "In eurem Google-Konto einrichten",
+  step2: "Vorlage in euer Google-Konto kopieren, Kalender, Namen und Farben wählen und den fertigen Reader-Prompt in euren KI-Assistenten einfügen. Geführt, Schritt für Schritt.",
+  step3T: "Jeden Morgen im Blick",
+  step3: "Wer muss wann wo sein, wer übernimmt was, das Wetter, was es zu essen gibt — und die Vorschläge aus eurem Postfach: ein Tipp zum Freigeben, ein Tipp zum Verwerfen.",
+  featTitle: "Was Kitchen Wall kann",
+  features: [
+    ["Familie: 7 Tage auf einen Blick", "Termine aus mehreren Google-Kalendern, farblich pro Person: heute groß, die nächsten 7 Tage dahinter."],
+    ["Euer Postfach füllt die To-do-Liste", "Euer eigener KI-Assistent liest mehrmals am Tag euer Gmail, zieht Schulbrief oder Zahnarzt-Erinnerung heraus, weist Mama, Papa oder „Wer kann“ zu und schlägt es an der Wand vor. Ein Tipp gibt frei, ein Tipp verwirft; ohne euer OK wird nichts eingetragen."],
+    ["Auch mit WhatsApp (optional)", "Fügt eine WhatsApp-Nachricht oder beliebigen Text an der Wand ein, und daraus wird ein Vorschlag. Kann euer KI-Assistent WhatsApp Web öffnen, liest er zusätzlich die Klassen- oder Kita-Gruppen, die ihr nennt, nur lesend; sonst wird in WhatsApp nichts angefasst."],
+    ["Wand, Laptop und Handy", "Die App erkennt das Gerät: groß und ohne Scrollen an der Wand, kompakt auf dem Laptop, eine Spalte auf dem Handy."],
+    ["Geburtstage", "Countdowns auf der Familien-Seite; am Tag selbst feiert der kostenlose Geburtstagsmodus mit."],
+    ["Wetter: heute & morgen, stündlich", "06–20 Uhr für euren Ort, genau die Stunden, die für Schulweg und Nachmittag zählen."],
+    ["Schule: Stundenplan pro Kind", "Was heute und diese Woche ansteht, ohne Zettelwirtschaft."],
+    ["Kinder: Aufgaben & Belohnungen", "Aufgaben bringen Bildschirmzeit-Minuten und/oder Taschengeld, mit Guthaben pro Kind."],
+    ["Essen: Essensplan für sieben Tage", "Mittag- und Abendessen-Slots mit Ideen aus eurer Historie, dazu eine getrennte Einkaufsliste."],
+    ["Jeder Tab in seiner eigenen Sprache", "Wählt für jeden Tab einzeln Deutsch, Italienisch, Englisch oder Französisch, für die ganze Familie oder nur für ein einzelnes Gerät. Zum Beispiel Deutsch für Wetter und Schule auf dem Tablet der Kinder, Englisch auf dem Handy der Eltern. Auch die Einrichtung startet in der Sprache des Geräts. Für mehrsprachige Familien gebaut."],
+    ["Eure Daten bleiben bei euch", "Alles läuft in eurem eigenen Google-Konto, und eure Einstellungen werden in eurer eigenen Tabelle gesichert. Wir haben keinen Server und sehen eure E-Mails, Chats und Termine nie."],
+    ["Später (nicht in Version 1)", "Schulferien-Countdown, Fire-Tablet-Unterstützung, Essensplan mit Einkaufsliste verknüpft."]
+  ],
+  cmpTitle: "Warum nicht einfach ein fertiges Gerät kaufen?",
+  cmpSub: "Könnt ihr — die gibt es, sie sind nur teuer, oft mit Abo, und die bekanntesten werden hier gar nicht verkauft.",
+  products: [
+    {name:"Kitchen Wall", price:"59 €", sub:"einmalig · 49 € für Wartelisten-Mitglieder", tag:"Dieses Projekt", items:["Kein Abo, keine monatlichen Kosten","Öffnet sich im Browser; Kiosk-Modus fürs Wand-Tablet","E-Mail-Reader inklusive, Freigabe mit einem Tipp","Deutsch, Italienisch, Englisch, Französisch"]},
+    {name:"Zenframe", price:"229–329 €", sub:"Gerät inkl. Display · 1 Jahr Abo inklusive", items:["Danach 8,99 € pro Monat","Eigenes Display, nichts wiederverwendet","Deutsche App, Schulferien nach Bundesland"]},
+    {name:"Dæly", price:"299 €", sub:"Gerät inkl. 15,6-Zoll-Display", items:["Kein Abo (laut Herstellervergleich)","Eigenes Display, nichts wiederverwendet","Aus Österreich, für den DACH-Raum"]},
+    {name:"Skylight", price:"ab 149,99 $", sub:"Gerät · Plus-Abo 79 $ pro Jahr", items:["In Deutschland und Italien nicht erhältlich","Viele Funktionen nur im Abo","Konto und Daten beim Anbieter in den USA"]}
+  ],
+  cmpFoot: "Preise der Mitbewerber: Stand Dezember 2026, Angaben der Hersteller bzw. deren Vergleichsseiten, ohne Gewähr. Kitchen Wall ist noch in Entwicklung — der Vergleich zeigt, wogegen wir antreten, nicht ein fertiges Produkt.",
+  priceTitle: "Ein Preis, einmalig",
+  plan: [
+    "Vorlage für euer Google-Konto: Familie, Wetter, Schule, Kinder, Essen",
+    "E-Mail-Reader inklusive — Vorschläge an der Wand, Freigabe mit einem Tipp",
+    "Schritt-für-Schritt-Anleitung inkl. Kiosk-Modus und Ansicht für alte iPads",
+    "Namen, Farben und Kalender frei einstellbar · 12 Monate Updates",
+    "Barrierefreiheit inklusive: große Schrift und hoher Kontrast, nie ein Extra"
+  ],
+  setupT: "Mehr als das Kit?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Jedes Design — alle elf und jedes künftige — mit automatisch wechselnden Jahreszeiten. Ihr richtet es selbst mit der Anleitung ein.",
+  bundleT: "Gemeinsam eingerichtet",
+  bundleBadge: "Persönliche Einrichtung",
+  bundleText: "Kit + Plus + ein 45-minütiger Videoanruf, bei dem wir alles gemeinsam einrichten, bis es an eurer Wand läuft.",
+  setupNote: "Nur wenige Einrichtungsplätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
+  skinsBadge: "11 Designs · live in der App ansehen",
+  skinsTitle: "Designs („Skins“) — fertig",
+  skinsText: "Das Basisdesign ist im Preis enthalten. Dazu elf optionale Designs — rein optisch, gleiche Funktionen —, die ihr vor dem Kauf live in der App ansehen könnt. Alles einmalig, kein Abo.",
+  skins: [
+    ["Basisdesign + Barrierefreiheit", "inklusive", "das Glas-Design oben, mit Hell/Dunkel sowie großer Schrift und hohem Kontrast als Einstellung"],
+    ["Window", "6,90 €", "Glas über dem Himmel von heute: Regen, Schnee, Sonnenaufgang und Nacht — das Schaustück"],
+    ["Sechs weitere Designs", "je 4,90 €", "Hytte (nordische Ruhe), Kids’ Room (Konfetti und Pastell), Paper (eine gedruckte Seite), Riviera (Kalkputz und Kobalt), Komorebi (Licht durch Blätter), Celadon (Jadeglasur)"],
+    ["Vier Jahreszeiten", "9,90 € im Set", "Frühling, Sommer, Herbst und Winter, die von selbst umschalten"],
+    ["Geburtstagsmodus", "gratis", "Luftballons und Konfetti am Geburtstag eines Kindes"]
+  ],
+  faqTitle: "Ehrliche Antworten",
+  faq: [
+    ["Muss ich programmieren können?", "Nein. Ihr kopiert eine fertige Vorlage in euer Google-Konto und folgt der Anleitung — ein paar Klicks in Google-Oberflächen, die man sonst nie öffnet. Wer darauf keine Lust hat, wählt „Gemeinsam eingerichtet“ (129 €)."],
+    ["Wer liest meine E-Mails, und wo liegen unsere Daten?", "Euer eigener KI-Assistent liest sie (und nur, wenn ihr es einrichtet, die WhatsApp-Gruppen, die ihr nennt), nicht wir. Alles liegt in eurem Google-Konto; wir betreiben keinen Server mit euren E-Mails oder Terminen und sehen sie nie. Ohne eure Freigabe wird nichts in Kalender oder Liste eingetragen."],
+    ["Können verschiedene Geräte verschiedene Designs zeigen?", "Ja. Das Design wird pro Gerät gewählt, die Lizenz gilt für die ganze Familie — die Wand kann also anders aussehen als das Handy."],
+    ["Wann kann ich es kaufen?", "Das entscheidet diese Testphase. Wenn sich in den nächsten Wochen genug Familien auf die Warteliste setzen, bauen wir die erste Version und melden uns bei allen Eingetragenen. Wenn nicht, gibt es eine ehrliche Absage. Jetzt zahlt ihr nichts."],
+    ["Was, wenn Google etwas ändert?", "12 Monate Updates sind inklusive. Danach läuft eure Version weiter, solange Google die Grundlagen nicht abschaltet — für immer kann bei einem Einmalpreis niemand ehrlich garantieren."]
+  ],
+  wlTitle: "Auf die Warteliste",
+  wlText: "Hinterlasst eure E-Mail-Adresse und sagt uns, wofür ihr euch interessiert. Unverbindlich und kostenlos — dieses Signal entscheidet, ob und was wir bauen.",
+  wlLabel: "Eure E-Mail-Adresse",
+  wlButton: "Per E-Mail eintragen",
+  wlNote: "Der Button öffnet euer E-Mail-Programm mit fertiger Nachricht an",
+  wlPlaceholder: "name@beispiel.de",
+  interestSetup: "Interesse an Kit + Plus",
+  interestBundle: "Interesse an „Gemeinsam eingerichtet“",
+  wlInterestLegend: "Wofür interessiert ihr euch?",
+  wlOptKitT: "Nur das Kit",
+  wlOptKitD: "Ihr richtet es mit der geführten Anleitung selbst ein.",
+  wlOptKitPriceNote: "Warteliste: 49 €",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "Dazu jedes Design, selbst eingerichtet.",
+  wlOptBundleT: "Gemeinsam eingerichtet",
+  wlOptBundleD: "Kit, Plus und ein Einrichtungs-Videoanruf.",
+  wlOnce: "einmalig",
+  mailOptPlus: "Kit + Plus (79 €; 69 € für Wartelisten-Mitglieder)",
+  wlOptBundlePriceNote: "Warteliste: 119 €",
+  wlOptPlusPriceNote: "Warteliste: 69 €",
+  skinsBundleTitle: "Kitchen Wall Plus — alle Designs, 19 € zum Launch, danach 24,90 €",
+  skinsBundleText: "Alle elf Designs und jedes künftige, die Jahreszeiten schalten automatisch um (pro Gerät abschaltbar). Etwa halb so teuer wie einzeln. In den beiden größeren Paketen oben enthalten.",
+  wlSkinsLegend: "Welche Designs interessieren euch? (optional)",
+  wlSkinsHint: "Beliebig ankreuzen, unverbindlich — die Auswahl kommt in die Wartelisten-E-Mail.",
+  wlGroupPermanent: "Dauerhafte Designs",
+  wlGroupSeasons: "Jahreszeiten",
+  wlGroupPlus: "Alles zusammen",
+  skinSpringLabel: "Frühling",
+  skinSummerLabel: "Sommer",
+  skinAutumnLabel: "Herbst",
+  skinWinterLabel: "Winter",
+  seasonsPassLabel: "Vier Jahreszeiten (Set)",
+  plusLabel: "Kitchen Wall Plus (alle Designs)",
+  mailSkinsNone: "noch keine Auswahl (Basisdesign reicht erst mal)",
+  mailOptKit: "Nur das Kit (59 €; 49 € für Wartelisten-Mitglieder)",
+  mailOptBundle: "Gemeinsam eingerichtet: Kit, Plus und Einrichtungsanruf (129 €; 119 € für Wartelisten-Mitglieder)",
+  footText: "Kitchen Wall — ein Familienprojekt in Entwicklung, noch kein fertiges Produkt.",
+  impressum: "Impressum",
+  privacy: "Datenschutz",
+  imprintHtml: "<h3>Impressum (Entwurf)</h3><p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p><p>Valentina Contini<br>[Straße und Hausnummer eintragen]<br>70806 Kornwestheim<br>Deutschland</p><p>Kontakt: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Verantwortlich für den Inhalt dieser Seite: Valentina Contini, Anschrift wie oben.</p><p>Kitchen Wall befindet sich in der Testphase. Auf dieser Seite findet noch kein Verkauf statt; es können keine Verträge abgeschlossen und keine Zahlungen geleistet werden. Genannte Preise sind geplante Preise für eine mögliche erste Version.</p><p>Umsatzsteuer-Identifikationsnummer: [falls vorhanden eintragen, sonst Zeile streichen]</p><p>Verbraucherstreitbeilegung: [vor Launch festlegen und hier angeben, ob eine Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle erfolgt oder nicht (§ 36 VSBG).]</p><p class='legal-note'>Vor öffentlicher Bewerbung zu vervollständigen: vollständige ladungsfähige Anschrift (kein Postfach), ggf. Umsatzsteuer-ID und Streitbeilegungsangabe. Dieser Entwurf ist keine Rechtsberatung und sollte vor dem Launch rechtlich geprüft werden.</p>",
+  privacyHtml: "<h3>Datenschutzerklärung (Entwurf)</h3><h4>1. Verantwortliche Stelle</h4><p>Valentina Contini, [Straße und Hausnummer eintragen], 70806 Kornwestheim, Deutschland. E-Mail: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Warteliste per E-Mail</h4><p>Der Wartelisten-Button öffnet Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Diese Seite selbst speichert keine Eingaben. Senden Sie die E-Mail ab, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht, um Sie auf die Warteliste zu setzen und Sie über den möglichen Start von Kitchen Wall zu informieren. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können — eine kurze E-Mail genügt. Wir löschen Ihre Daten, sobald die Testphase entschieden ist und der Zweck entfällt, spätestens jedoch nach Widerruf, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Eine Weitergabe zu Werbezwecken an Dritte erfolgt nicht.</p><h4>3. Aufruf dieser Seite / Server-Logs</h4><p>Beim Aufruf dieser Seite kann der Hosting-Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles verarbeiten, um die Seite sicher und stabil bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). [Hosting-Anbieter, Sitz und Speicherdauer der Logs vor Launch eintragen.]</p><h4>4. Schriftarten</h4><p>Diese Seite nutzt ausschließlich die Systemschriften Ihres Geräts und lädt keine Schriftarten von externen Servern. Es werden dafür keine Daten an Dritte übermittelt.</p><h4>5. Keine Cookies, kein Tracking</h4><p>Diese Seite setzt keine Cookies und nutzt keine Analyse-, Tracking- oder Werbedienste.</p><h4>6. Ihre Rechte</h4><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Wenden Sie sich dazu an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p><h4>7. Änderungen</h4><p>Wir passen diese Erklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.</p><p class='legal-note'>Entwurf: Vor öffentlicher Bewerbung Anschrift, Hosting-Anbieter und Speicherdauern eintragen und rechtlich prüfen lassen. Keine Rechtsberatung.</p>",
+  mailSubject: "Kitchen Wall Warteliste — {option}",
+  mailBody: "Hallo,\n\nbitte setzt mich auf die Kitchen-Wall-Warteliste.\n\nIch interessiere mich für: {option}.\n\nDiese Designs interessieren mich: {skins}.\n\nMeine E-Mail: {email}\n\nDanke!",
+  dash: {
+    day: "Dienstag, 12. Mai",
+    weather: "7° · Regen ab 15 Uhr",
+    tabs: {family:"Familie", weather:"Wetter", school:"Schule", kids:"Kinder", food:"Essen"},
+    who: {mum:"Mama", dad:"Papa", kid:"Kind", any:"Wer kann"},
+    todoHead: "To-dos heute",
+    panels: {
+      family: {days:[
+        {name:"Today",sub:"12. Mai",today:true,events:[["All day","Kuchenverkauf","Schulhof"],["07:45","Schulweg — Turnbeutel nicht vergessen",""],["16:30","Fußballtraining","Sportplatz"],["19:00","Elternabend Klasse 3b","Grundschule"]]},
+        {name:"Tomorrow",sub:"13. Mai",events:[["08:20","Zahnarztkontrolle","Zahnarztpraxis"],["17:00","Klavierstunde","Musikschule"]]},
+        {name:"Thursday",sub:"14. Mai",events:[["All day","Klassenausflug — Brotdose einpacken","Zoo"],["18:30","Buchclub","Bei Freunden"]]}
+      ], todos:[
+        ["Anmeldung Schwimmkurs abschicken","dad","Überfällig seit Mo, 11. Mai",1],
+        ["Geschenk für Omas Geburtstag","any","Fällig Mi, 13. Mai"],
+        ["Auto zur Inspektion bringen","mum","Fällig Fr, 15. Mai"],
+        ["Bibliotheksbücher zurückbringen","any","Fällig Do, 14. Mai"]
+      ], done:["Brotdosen für morgen vorbereiten","mum"]},
+      weather: {title:"Wetter heute",meta:"Lindenfeld · Stand 07:35 Uhr",temp:"9°",desc:"Regen ab Nachmittag",sub:"Höchstens 12°, mindestens 7°",facts:["Regen: 60 %","Wind: 14 km/h","Regen ab 15 Uhr"],hours:[["9 Uhr","9°","10 %","cloud"],["11 Uhr","10°","10 %","cloud"],["13 Uhr","11°","30 %","cloud"],["15 Uhr","10°","70 %","rain"],["17 Uhr","9°","80 %","rain"],["19 Uhr","8°","60 %","rain"]],wearTitle:"Was ziehe ich heute an?",wearHead:"Kühl, später Regen.",wear:[["jacket","Regenjacke"],["shoe","Feste Schuhe"],["umbrella","Schirm einpacken"]]},
+      kids: {title:"Aufgaben & Guthaben", todoHead:"Guthaben — einlösen oder auszahlen", rows:[
+        ["Mia","Zimmer aufräumen — +15 Min. Bildschirmzeit","kid"],
+        ["Leo","Tisch decken — +50 Cent Taschengeld","kid"],
+        ["Mia","Müll rausbringen — +10 Min. / +20 Cent","kid"],
+        ["Leo","Schuhe putzen — +10 Min. Bildschirmzeit","kid"]
+      ], todos:[
+        ["Mia: 45 Min. Bildschirmzeit · 2,50 €","kid"],
+        ["Leo: 20 Min. Bildschirmzeit · 1,00 €","kid"]
+      ]}
+    }
+  }
+},
+it: {
+  title: "Kitchen Wall — Calendario di famiglia nel browser: PC, telefono e tablet",
+  badge: "In sviluppo · Fase di test — non ancora in vendita",
+  h1: "Il calendario di famiglia sul muro della cucina. <span class='serif'>Senza un nuovo dispositivo. Senza abbonamento.</span>",
+  heroSub: "Kitchen Wall è una web app: trasforma un tablet che avete già nella centrale della famiglia sul muro della cucina — i prossimi 7 giorni, cose da fare con un responsabile, meteo, scuola, compiti dei bambini e cibo — e si apre anche su telefono e PC. Il suo cuore: un assistente IA che già usate legge il vostro Gmail e propone sul muro cose da fare e impegni, da approvare con un tocco. Senza il vostro OK non viene aggiunto nulla.",
+  priceNote: "una tantum · nessun abbonamento · 49 € per gli iscritti alla lista d’attesa",
+  cta: "Iscrivetevi alla lista d’attesa",
+  ctaShort: "Lista d’attesa",
+  ctaHow: "Come funziona",
+  heroNote: "Nessun pagamento e nessun acquisto per ora: prima raccogliamo l’interesse. Se abbastanza famiglie partecipano, costruiamo la prima versione — altrimenti lo diciamo onestamente.",
+  chip1: "PC, telefono e tablet — nel browser, senza installazione",
+  chip2: "Account Google + assistente IA con attività pianificate",
+  chip3: "Installazione guidata, circa 15 min.",
+  caption: "La vera vista di base dell’app, con dati inventati. Wetter e Schule in tedesco, Family, Kids e Food in inglese — ogni scheda ha la sua lingua e ogni dispositivo può sceglierla diversamente, come si vive davvero nelle famiglie multilingue.",
+  mockLight: "Chiaro", mockDark: "Scuro", mockThemeLabel: "Vista dell’app: chiara o scura",
+  howTitle: "Come funziona",
+  howSub: "Tre passi, circa 15 minuti, senza programmare.",
+  needTitle: "Cosa vi serve",
+  need1T: "Un browser e un tablet per il muro",
+  need1: "PC, telefono o tablet con browser. Per il muro un iPad o tablet Android — anche vecchio (tablet Fire non ancora).",
+  need2T: "Un account Google",
+  need2: "Con Google Calendar e Gmail, più Wi-Fi e circa 15 minuti per l’installazione guidata.",
+  need3T: "Un assistente IA con attività pianificate",
+  need3: "Uno che possa leggere il vostro Gmail a orari pianificati (ad es. le attività pianificate di Muse o un agente simile che già usate). È indispensabile per il lettore e-mail, il cuore dell’app. Verificate che il vostro lo permetta prima di iscrivervi.",
+  step1T: "Aprite il link ovunque",
+  step1: "Un unico link segreto apre l’app su PC, telefono e tablet — senza installazione. Sul muro basta un vecchio iPad o tablet Android in modalità kiosk.",
+  step2T: "Installazione nel vostro account Google",
+  step2: "Copiate il modello nel vostro account Google, scegliete calendari, nomi e colori e inserite il prompt del lettore, già pronto, nel vostro assistente IA. Guidato, passo dopo passo.",
+  step3T: "Tutto sott’occhio ogni mattina",
+  step3: "Chi deve essere dove, chi fa cosa, il meteo, cosa c’è per cena — e i suggerimenti dalla vostra posta: un tocco per approvare, un tocco per scartare.",
+  featTitle: "Cosa fa Kitchen Wall",
+  features: [
+    ["Famiglia: 7 giorni a colpo d’occhio", "Impegni da più calendari Google, colorati per persona: oggi in grande, i prossimi 7 giorni dietro."],
+    ["La vostra posta riempie la lista", "Il vostro assistente IA legge il Gmail più volte al giorno, estrae la lettera della scuola o il promemoria del dentista, assegna a mamma, papà o «Chiunque» e lo propone sul muro. Un tocco approva, un tocco scarta; senza il vostro OK non viene aggiunto nulla."],
+    ["Anche con WhatsApp (facoltativo)", "Incollate un messaggio WhatsApp o un testo qualsiasi sul muro e diventa un suggerimento. Se il vostro assistente IA può aprire WhatsApp Web, legge anche i gruppi della classe o dell’asilo che indicate, in sola lettura; nient’altro in WhatsApp viene toccato."],
+    ["Muro, laptop e telefono", "L’app riconosce il dispositivo: grande e senza scorrimento sul muro, compatta sul laptop, una colonna sul telefono."],
+    ["Compleanni", "Conti alla rovescia nella pagina Famiglia; il giorno stesso festeggia la modalità compleanno gratuita."],
+    ["Meteo: oggi e domani, ora per ora", "Dalle 06:00 alle 20:00 per il vostro luogo, le ore che contano per la scuola e il pomeriggio."],
+    ["Scuola: orario per ogni bambino", "Cosa c’è oggi e questa settimana, senza foglietti sparsi."],
+    ["Bambini: compiti e premi", "I compiti fanno guadagnare minuti di schermo e/o paghetta, con un saldo per bambino."],
+    ["Cibo: piano pasti di sette giorni", "Pranzo e cena con idee dalla vostra storia, più una lista della spesa separata."],
+    ["Ogni scheda nella sua lingua", "Scegliete per ogni scheda separatamente tedesco, italiano, inglese o francese, per tutta la famiglia o solo per un dispositivo. Per esempio tedesco per Wetter e Schule sul tablet dei bambini, inglese sul telefono dei genitori. Anche la configurazione parte nella lingua del dispositivo. Pensato per famiglie plurilingui."],
+    ["I vostri dati restano da voi", "Tutto gira nel vostro account Google e le impostazioni vengono salvate nel vostro foglio. Non abbiamo un server e non vediamo mai le vostre e-mail, chat o impegni."],
+    ["Più avanti (non nella versione 1)", "Conto alla rovescia delle vacanze scolastiche, supporto tablet Fire, piano pasti collegato alla lista della spesa."]
+  ],
+  cmpTitle: "Perché non comprare semplicemente un dispositivo pronto?",
+  cmpSub: "Potete farlo — esistono, solo che costano molto, spesso richiedono un abbonamento, e i più famosi qui non vengono nemmeno venduti.",
+  products: [
+    {name:"Kitchen Wall", price:"59 €", sub:"una tantum · 49 € per gli iscritti alla lista d’attesa", tag:"Questo progetto", items:["Niente abbonamento, niente costi mensili","Si apre nel browser; modalità kiosk per il tablet a muro","Lettore e-mail incluso, approvazione con un tocco","Tedesco, italiano, inglese, francese"]},
+    {name:"Zenframe", price:"229–329 €", sub:"Dispositivo con display · 1 anno di abbonamento incluso", items:["Poi 8,99 € al mese","Display proprio, niente viene riutilizzato","App in tedesco, vacanze per Land tedesco"]},
+    {name:"Dæly", price:"299 €", sub:"Dispositivo con display da 15,6 pollici", items:["Nessun abbonamento (secondo il confronto del produttore)","Display proprio, niente viene riutilizzato","Dall’Austria, per l’area DACH"]},
+    {name:"Skylight", price:"da 149,99 $", sub:"Dispositivo · abbonamento Plus 79 $ all’anno", items:["Non in vendita in Germania e in Italia","Molte funzioni solo con l’abbonamento","Account e dati presso il fornitore negli USA"]}
+  ],
+  cmpFoot: "Prezzi dei concorrenti: dicembre 2026, dati dei produttori o delle loro pagine di confronto, senza garanzia. Kitchen Wall è ancora in sviluppo — il confronto mostra contro cosa ci misuriamo, non un prodotto finito.",
+  priceTitle: "Un prezzo, una volta sola",
+  plan: [
+    "Modello per il vostro account Google: Famiglia, Meteo, Scuola, Bambini, Cibo",
+    "Lettore e-mail incluso — suggerimenti sul muro, approvazione con un tocco",
+    "Guida passo passo con modalità kiosk e vista per vecchi iPad",
+    "Nomi, colori e calendari liberi · 12 mesi di aggiornamenti",
+    "Accessibilità inclusa: caratteri grandi e alto contrasto, mai un extra a pagamento"
+  ],
+  setupT: "Più del solo kit?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Ogni design — tutti gli undici e ogni design futuro — con le quattro stagioni che cambiano in automatico. L’installazione la fate voi con la guida.",
+  bundleT: "Installato insieme",
+  bundleBadge: "Installazione personale",
+  bundleText: "Kit + Plus + una videochiamata di 45 minuti in cui installiamo tutto insieme, finché funziona sul vostro muro.",
+  setupNote: "Solo pochi posti di installazione al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
+  skinsBadge: "11 design · anteprima live nell’app",
+  skinsTitle: "Design («skin») — pronti",
+  skinsText: "Il design di base è incluso nel prezzo. In più undici design facoltativi — solo estetici, stesse funzioni — che potete vedere dal vivo nell’app prima di comprare. Tutto una tantum, nessun abbonamento.",
+  skins: [
+    ["Design di base + accessibilità", "incluso", "il design in vetro qui sopra, con chiaro/scuro e caratteri grandi e alto contrasto come impostazione"],
+    ["Window", "6,90 €", "vetro sul cielo di oggi: pioggia, neve, alba e notte — il pezzo forte"],
+    ["Altri sei design", "4,90 € l’uno", "Hytte (calma nordica), Kids’ Room (coriandoli e pastelli), Paper (una pagina stampata), Riviera (calce e cobalto), Komorebi (luce tra le foglie), Celadon (smalto di giada)"],
+    ["Quattro stagioni", "9,90 € in set", "primavera, estate, autunno e inverno, che cambiano da sole"],
+    ["Modalità compleanno", "gratis", "palloncini e coriandoli nel compleanno di un bambino"]
+  ],
+  faqTitle: "Risposte oneste",
+  faq: [
+    ["Devo saper programmare?", "No. Copiate un modello già pronto nel vostro account Google e seguite la guida — qualche clic in schermate Google che altrimenti non aprireste mai. Se preferite non farlo, scegliete «Installato insieme» (129 €)."],
+    ["Chi legge le mie e-mail e dove stanno i nostri dati?", "Le legge il vostro assistente IA (e, solo se lo configurate, i gruppi WhatsApp che indicate), non noi. Tutto sta nel vostro account Google; non gestiamo alcun server con le vostre e-mail o i vostri impegni e non li vediamo mai. Senza la vostra approvazione non viene aggiunto nulla a calendario o lista."],
+    ["Dispositivi diversi possono mostrare design diversi?", "Sì. Il design si sceglie per dispositivo e la licenza vale per tutta la famiglia, quindi il muro può avere un aspetto diverso dal telefono."],
+    ["Quando posso comprarlo?", "Lo decide questa fase di test. Se nelle prossime settimane si iscrivono abbastanza famiglie, costruiamo la prima versione e avvisiamo tutti gli iscritti. Se no, ci sarà un onesto «non lo costruiamo». Ora non pagate nulla."],
+    ["E se Google cambia qualcosa?", "12 mesi di aggiornamenti sono inclusi. Dopo, la vostra versione continua a funzionare finché Google mantiene le basi — nessuno può promettere «per sempre» a un prezzo una tantum."]
+  ],
+  wlTitle: "Lista d’attesa",
+  wlText: "Lasciate la vostra e-mail e diteci cosa vi interessa. Senza impegno e gratis — è il segnale che decide se e cosa costruiamo.",
+  wlLabel: "Il vostro indirizzo e-mail",
+  wlButton: "Iscrivetevi via e-mail",
+  wlNote: "Il pulsante apre il vostro programma di posta con un messaggio già pronto per",
+  wlPlaceholder: "nome@esempio.it",
+  interestSetup: "Mi interessa kit + Plus",
+  interestBundle: "Mi interessa «Installato insieme»",
+  wlInterestLegend: "Che cosa vi interessa?",
+  wlOptKitT: "Solo il kit",
+  wlOptKitD: "Lo installate voi con la guida passo passo.",
+  wlOptKitPriceNote: "lista d’attesa: 49 €",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "In più ogni design, installato da voi.",
+  wlOptBundleT: "Installato insieme",
+  wlOptBundleD: "Kit, Plus e una videochiamata di installazione.",
+  wlOnce: "una tantum",
+  mailOptPlus: "Kit + Plus (79 €; 69 € per gli iscritti alla lista d’attesa)",
+  wlOptBundlePriceNote: "lista d’attesa: 119 €",
+  wlOptPlusPriceNote: "lista d’attesa: 69 €",
+  skinsBundleTitle: "Kitchen Wall Plus — tutti i design, 19 € al lancio, poi 24,90 €",
+  skinsBundleText: "Tutti gli undici design e ogni design futuro, con le stagioni che cambiano in automatico (disattivabile per dispositivo). Circa la metà del prezzo rispetto all’acquisto separato. Incluso nei due pacchetti più grandi qui sopra.",
+  wlSkinsLegend: "Quali design vi interessano? (facoltativo)",
+  wlSkinsHint: "Selezionate quanti ne volete, senza impegno — finiscono nell’e-mail della lista d’attesa.",
+  wlGroupPermanent: "Design permanenti",
+  wlGroupSeasons: "Stagioni",
+  wlGroupPlus: "Tutto insieme",
+  skinSpringLabel: "Primavera",
+  skinSummerLabel: "Estate",
+  skinAutumnLabel: "Autunno",
+  skinWinterLabel: "Inverno",
+  seasonsPassLabel: "Quattro stagioni (set)",
+  plusLabel: "Kitchen Wall Plus (tutti i design)",
+  mailSkinsNone: "nessuna scelta per ora (il design di base basta)",
+  mailOptKit: "Solo il kit (59 €; 49 € per gli iscritti alla lista d’attesa)",
+  mailOptBundle: "Installato insieme: kit, Plus e videochiamata (129 €; 119 € per gli iscritti alla lista d’attesa)",
+  footText: "Kitchen Wall — un progetto di famiglia in sviluppo, non ancora un prodotto finito.",
+  impressum: "Note legali",
+  privacy: "Privacy",
+  imprintHtml: "<h3>Note legali (bozza)</h3><p>Informazioni ai sensi del § 5 DDG (legge tedesca sui servizi digitali)</p><p>Valentina Contini<br>[inserire via e numero civico]<br>70806 Kornwestheim<br>Germania</p><p>Contatto: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsabile del contenuto di questa pagina: Valentina Contini, indirizzo come sopra.</p><p>Kitchen Wall è in fase di test. Su questa pagina non avviene ancora alcuna vendita; non è possibile concludere contratti né effettuare pagamenti. I prezzi indicati sono prezzi pianificati per un’eventuale prima versione.</p><p>Partita IVA: [inserire se presente, altrimenti eliminare la riga]</p><p>Risoluzione delle controversie dei consumatori: [da definire prima del lancio e indicare qui se si partecipa o meno a una procedura dinanzi a un organismo di conciliazione dei consumatori (§ 36 VSBG).]</p><p class='legal-note'>Da completare prima della promozione pubblica: indirizzo postale completo (non una casella postale), eventuale partita IVA e indicazione sulla risoluzione delle controversie. Questa bozza non è una consulenza legale e va verificata prima del lancio. In caso di divergenze fa fede la versione tedesca.</p>",
+  privacyHtml: "<h3>Informativa sulla privacy (bozza)</h3><h4>1. Titolare del trattamento</h4><p>Valentina Contini, [inserire via e numero civico], 70806 Kornwestheim, Germania. E-mail: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Lista d’attesa via e-mail</h4><p>Il pulsante della lista d’attesa apre il vostro programma di posta con un messaggio già pronto per noi. Questa pagina non salva alcun dato inserito. Se inviate l’e-mail, trattiamo il vostro indirizzo e-mail e il contenuto del messaggio per inserirvi nella lista d’attesa e informarvi sull’eventuale lancio di Kitchen Wall. La base giuridica è il vostro consenso (art. 6, par. 1, lett. a GDPR), revocabile in qualsiasi momento con effetto per il futuro — basta una breve e-mail. Cancelliamo i vostri dati appena la fase di test si conclude e la finalità viene meno, e in ogni caso dopo la revoca, salvo obblighi legali di conservazione. Nessuna cessione a terzi per finalità pubblicitarie.</p><h4>3. Accesso a questa pagina / log del server</h4><p>All’accesso a questa pagina, il fornitore di hosting può trattare dati di accesso tecnicamente necessari (ad es. indirizzo IP, data e ora, pagina richiamata, tipo di browser) nei log del server per fornire la pagina in modo sicuro e stabile (art. 6, par. 1, lett. f GDPR). [Inserire fornitore di hosting, sede e durata di conservazione dei log prima del lancio.]</p><h4>4. Caratteri</h4><p>Questa pagina usa esclusivamente i caratteri di sistema del vostro dispositivo e non carica caratteri da server esterni. A questo scopo non viene trasmesso alcun dato a terzi.</p><h4>5. Nessun cookie, nessun tracciamento</h4><p>Questa pagina non imposta cookie e non usa servizi di analisi, tracciamento o pubblicità.</p><h4>6. I vostri diritti</h4><p>Avete diritto di accesso (art. 15 GDPR), rettifica (art. 16), cancellazione (art. 17), limitazione del trattamento (art. 18), portabilità dei dati (art. 20) e opposizione (art. 21). Scrivete all’indirizzo e-mail sopra indicato. Potete inoltre presentare reclamo a un’autorità di controllo per la protezione dei dati, ad es. il Garante per la protezione dei dati del Baden-Württemberg (LfDI).</p><h4>7. Modifiche</h4><p>Aggiorniamo questa informativa se la pagina o la situazione giuridica cambiano. Vale la versione pubblicata qui.</p><p class='legal-note'>Bozza: prima della promozione pubblica inserire indirizzo, fornitore di hosting e durate di conservazione e far verificare legalmente. Non è una consulenza legale. In caso di divergenze fa fede la versione tedesca.</p>",
+  mailSubject: "Kitchen Wall lista d’attesa — {option}",
+  mailBody: "Ciao,\n\nper favore iscrivetemi alla lista d’attesa di Kitchen Wall.\n\nMi interessa: {option}.\n\nI design che mi interessano: {skins}.\n\nLa mia e-mail: {email}\n\nGrazie!",
+  dash: {
+    day: "Martedì 12 maggio",
+    weather: "7° · Pioggia dalle 15",
+    tabs: {family:"Famiglia", weather:"Meteo", school:"Scuola", kids:"Bambini", food:"Pasti"},
+    who: {mum:"Mamma", dad:"Papà", kid:"Bambino", any:"Chi può"},
+    todoHead: "Da fare oggi",
+    panels: {
+      family: {days:[
+        {name:"Today",sub:"12 mag",today:true,events:[["All day","Vendita di torte","Cortile della scuola"],["07:45","Scuola — non dimenticare la sacca da ginnastica",""],["16:30","Allenamento di calcio","Campo sportivo"],["19:00","Riunione genitori classe 3b","Scuola primaria"]]},
+        {name:"Tomorrow",sub:"13 mag",events:[["08:20","Controllo dal dentista","Studio dentistico"],["17:00","Lezione di pianoforte","Scuola di musica"]]},
+        {name:"Thursday",sub:"14 mag",events:[["All day","Gita di classe — portare il pranzo","Zoo"],["18:30","Club del libro","Da amici"]]}
+      ], todos:[
+        ["Inviare l’iscrizione al corso di nuoto","dad","In ritardo da lun 11 mag",1],
+        ["Regalo per il compleanno della nonna","any","Scadenza mer 13 mag"],
+        ["Portare l’auto alla revisione","mum","Scadenza ven 15 mag"],
+        ["Restituire i libri in biblioteca","any","Scadenza gio 14 mag"]
+      ], done:["Preparare le merende per domani","mum"]},
+      weather: {title:"Meteo oggi",meta:"Lindenfeld · Aggiornato 07:35",temp:"9°",desc:"Pioggia dal pomeriggio",sub:"Massima 12°, minima 7°",facts:["Pioggia: 60 %","Vento: 14 km/h","Pioggia dalle 15"],hours:[["9","9°","10 %","cloud"],["11","10°","10 %","cloud"],["13","11°","30 %","cloud"],["15","10°","70 %","rain"],["17","9°","80 %","rain"],["19","8°","60 %","rain"]],wearTitle:"Cosa mi metto oggi?",wearHead:"Fresco, poi pioggia.",wear:[["jacket","Giacca impermeabile"],["shoe","Scarpe robuste"],["umbrella","Prendi l’ombrello"]]},
+      kids: {title:"Compiti e saldi", todoHead:"Saldi — riscattare o farsi pagare", rows:[
+        ["Mia","Riordinare la camera — +15 min. di tempo-schermo","kid"],
+        ["Leo","Apparecchiare la tavola — +50 cent di paghetta","kid"],
+        ["Mia","Portare fuori la spazzatura — +10 min. / +20 cent","kid"],
+        ["Leo","Pulire le scarpe — +10 min. di tempo-schermo","kid"]
+      ], todos:[
+        ["Mia: 45 min. di tempo-schermo · 2,50 €","kid"],
+        ["Leo: 20 min. di tempo-schermo · 1,00 €","kid"]
+      ]}
+    }
+  }
+},
+en: {
+  title: "Kitchen Wall — Family calendar in your browser: PC, phone & tablet",
+  badge: "In development · Test phase — not on sale yet",
+  h1: "The family calendar on your kitchen wall. <span class='serif'>No new device. No subscription.</span>",
+  heroSub: "Kitchen Wall is a web app: it turns a tablet you already own into the family hub on your kitchen wall — the next 7 days, to-dos with an owner, weather, school, kids’ chores and food — and it opens on your phone and PC too. Its heart: an AI assistant you already use reads your Gmail and proposes to-dos and events on the wall for one-tap approval. Nothing is added without your OK.",
+  priceNote: "one-time · no subscription · €49 for waitlist members",
+  cta: "Join the waitlist",
+  ctaShort: "Waitlist",
+  ctaHow: "How it works",
+  heroNote: "No payment and no purchase yet: first we are collecting interest. If enough families join in, we build the first version — if not, we will honestly say so.",
+  chip1: "PC, phone & tablet — in the browser, no installation",
+  chip2: "Google account + AI assistant with scheduled tasks",
+  chip3: "Guided setup, about 15 min.",
+  caption: "The app’s real base view, with invented data. Wetter and Schule in German, Family, Kids and Food in English — every tab has its own language and every device can choose differently, the way multilingual households actually live.",
+  mockLight: "Light", mockDark: "Dark", mockThemeLabel: "App view: light or dark",
+  howTitle: "How it works",
+  howSub: "Three steps, about 15 minutes, no coding.",
+  needTitle: "What you need",
+  need1T: "A browser and a tablet for the wall",
+  need1: "PC, phone or tablet with a browser. For the wall, an iPad or Android tablet — old is fine (Fire tablets not yet).",
+  need2T: "A Google account",
+  need2: "With Google Calendar and Gmail, plus Wi-Fi and about 15 minutes for the guided setup.",
+  need3T: "An AI assistant with scheduled tasks",
+  need3: "One that can read your Gmail on a schedule (e.g. Muse scheduled tasks or a similar agent you already use). It is required for the email reader, the heart of the app. Please check yours can do this before joining.",
+  step1T: "Open the link anywhere",
+  step1: "One secret link opens the app on PC, phone and tablet — no installation. On the wall, an old iPad or Android tablet in kiosk mode is enough.",
+  step2T: "Set up in your Google account",
+  step2: "Copy the template into your own Google account, pick your calendars, names and colours, and add the ready-made reader prompt to your AI assistant. Guided, step by step.",
+  step3T: "In view every morning",
+  step3: "Who needs to be where, who handles what, the weather, what’s for dinner — and the suggestions from your inbox, one tap to approve or dismiss.",
+  featTitle: "What Kitchen Wall does",
+  features: [
+    ["Family: 7 days at a glance", "Events from several Google calendars, colour-coded per person: today big, the next 7 days behind it."],
+    ["Your inbox fills the to-do list", "Your own AI assistant reads your Gmail a few times a day, pulls out the school letter or the dentist reminder, assigns Mum, Dad or “Either”, and proposes it on the wall. One tap approves, one tap dismisses; nothing is added without your OK."],
+    ["Works with WhatsApp too (optional)", "Paste a WhatsApp message or any text onto the wall and it becomes a suggestion. If your AI assistant can open WhatsApp Web, it can also read the class or kita group chats you name, read-only; nothing else in WhatsApp is touched."],
+    ["Wall, laptop and phone", "The app detects the device: large and scroll-free on the wall, compact on a laptop, one column on the phone."],
+    ["Birthdays", "Countdowns on the Family page; on the day, the free birthday mode celebrates."],
+    ["Weather: today & tomorrow, hourly", "06:00–20:00 for your place, the hours that matter for the school run and the afternoon."],
+    ["School: timetable per child", "What is on today and this week, without loose bits of paper."],
+    ["Kids: chores & rewards", "Chores earn screen-time minutes and/or pocket money, with a balance per child."],
+    ["Food: seven-day meal plan", "Lunch and dinner slots with ideas from your history, plus a separate shopping list."],
+    ["Each tab in its own language", "Choose German, Italian, English or French for every tab separately, for the whole family or just for one device. For example German for Wetter and Schule on the kids’ tablet, English on the parents’ phone. Setup also starts in the device’s own language. Built for multilingual households."],
+    ["Your data stays with you", "Everything runs in your own Google account, and your settings are backed up in your own sheet. We have no server and never see your emails, chats or events."],
+    ["Later (not in version 1)", "School-holiday countdown, Fire tablet support, meal plan linked to the shopping list."]
+  ],
+  cmpTitle: "Why not just buy a ready-made device?",
+  cmpSub: "You can — they exist, they are just expensive, often come with a subscription, and the best-known ones are not even sold here.",
+  products: [
+    {name:"Kitchen Wall", price:"€59", sub:"one-time · €49 for waitlist members", tag:"This project", items:["No subscription, no monthly costs","Opens in the browser; kiosk mode for the wall tablet","Email reader included, one-tap approval","German, Italian, English, French"]},
+    {name:"Zenframe", price:"€229–329", sub:"Device incl. display · 1 year subscription included", items:["Then €8.99 per month","Its own display, nothing reused","German app, school holidays by German state"]},
+    {name:"Dæly", price:"€299", sub:"Device incl. 15.6-inch display", items:["No subscription (per the maker’s comparison)","Its own display, nothing reused","From Austria, for the DACH region"]},
+    {name:"Skylight", price:"from $149.99", sub:"Device · Plus subscription $79 per year", items:["Not sold in Germany or Italy","Many features only in the subscription","Account and data with the provider in the USA"]}
+  ],
+  cmpFoot: "Competitor prices: as of December 2026, from the makers or their comparison pages, without guarantee. Kitchen Wall is still in development — the comparison shows what we are up against, not a finished product.",
+  priceTitle: "One price, once",
+  plan: [
+    "Template for your Google account: Family, Weather, School, Kids, Food",
+    "Email reader included — suggestions on the wall, one-tap approval",
+    "Step-by-step setup guide incl. kiosk mode and old-iPad view",
+    "Names, colours and calendars freely configurable · 12 months of updates",
+    "Accessibility included: large type and high contrast, never a paid extra"
+  ],
+  setupT: "Want more than the kit?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Every design — all eleven and every future one — with the four seasons switching automatically. You install it yourself with the guide.",
+  bundleT: "Done with you",
+  bundleBadge: "Personal setup",
+  bundleText: "Kit + Plus + a 45-minute video call where we set everything up together, until it is running on your wall.",
+  setupNote: "Only a few setup slots per month, because this is personal and does not scale — honestly, that is deliberate.",
+  skinsBadge: "11 designs · preview live in the app",
+  skinsTitle: "Designs (“skins”) — ready",
+  skinsText: "The base design is included. On top, eleven optional designs — purely visual, same functions — which you can preview live in the app before buying. All one-time, no subscription.",
+  skins: [
+    ["Base design + accessibility", "included", "the glass design above, with light/dark and large type and high contrast as a setting"],
+    ["Window", "€6.90", "glass over today’s sky: rain, snow, sunrise and night — the showpiece"],
+    ["Six more designs", "€4.90 each", "Hytte (Nordic calm), Kids’ Room (confetti and pastels), Paper (a printed page), Riviera (limewash and cobalt), Komorebi (leaf-dappled light), Celadon (jade glaze)"],
+    ["Four seasons", "€9.90 as a set", "Spring, Summer, Autumn and Winter, switching themselves"],
+    ["Birthday mode", "free", "balloons and confetti on a child’s birthday"]
+  ],
+  faqTitle: "Honest answers",
+  faq: [
+    ["Do I need to be able to code?", "No. You copy a ready-made template into your Google account and follow the guide — a few clicks in Google screens you would otherwise never open. If you would rather not, choose the done-with-you option (€129)."],
+    ["Who reads my emails, and where does our data live?", "Your own AI assistant reads them (and, only if you set it up, the WhatsApp groups you name), not us. Everything lives in your Google account; we run no server holding your mail or events and never see them. Nothing is added to your calendar or list without your approval."],
+    ["Can different devices show different designs?", "Yes. The design is chosen per device and the licence covers the whole family, so the wall can look different from your phone."],
+    ["When can I buy it?", "This test phase decides. If enough families join the waitlist in the next few weeks, we build the first version and tell everyone who signed up. If not, you get an honest “we are not building it”. You pay nothing now."],
+    ["What if Google changes something?", "12 months of updates are included. After that your version keeps running as long as Google keeps the basics — nobody can honestly promise forever at a one-time price."]
+  ],
+  wlTitle: "Join the waitlist",
+  wlText: "Leave your email and tell us what you are interested in. Non-binding and free — it is the signal that decides whether, and what, we build.",
+  wlLabel: "Your email address",
+  wlButton: "Sign up by email",
+  wlNote: "The button opens your email app with a ready-made message to",
+  wlPlaceholder: "name@example.com",
+  interestSetup: "Interested in kit + Plus",
+  interestBundle: "Interested in done-with-you",
+  wlInterestLegend: "What are you interested in?",
+  wlOptKitT: "Kit only",
+  wlOptKitD: "You set it up with the guided instructions.",
+  wlOptKitPriceNote: "waitlist: €49",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "Plus every design, installed by yourself.",
+  wlOptBundleT: "Done with you",
+  wlOptBundleD: "Kit, Plus and a setup video call.",
+  wlOnce: "one-time",
+  mailOptPlus: "Kit + Plus (€79; €69 for waitlist members)",
+  wlOptBundlePriceNote: "waitlist: €119",
+  wlOptPlusPriceNote: "waitlist: €69",
+  skinsBundleTitle: "Kitchen Wall Plus — every design, €19 at launch, then €24.90",
+  skinsBundleText: "All eleven designs and every future one, with the seasons switching automatically (opt out per device). About half the price of buying them separately. Included in the two bigger packages above.",
+  wlSkinsLegend: "Which designs interest you? (optional)",
+  wlSkinsHint: "Tick any, no commitment — they go into the waitlist email.",
+  wlGroupPermanent: "Permanent designs",
+  wlGroupSeasons: "Seasons",
+  wlGroupPlus: "Everything together",
+  skinSpringLabel: "Spring",
+  skinSummerLabel: "Summer",
+  skinAutumnLabel: "Autumn",
+  skinWinterLabel: "Winter",
+  seasonsPassLabel: "Four seasons (set)",
+  plusLabel: "Kitchen Wall Plus (every design)",
+  mailSkinsNone: "no choice yet (the base design is fine for now)",
+  mailOptKit: "Kit only (€59; €49 for waitlist members)",
+  mailOptBundle: "Done with you: kit, Plus and setup call (€129; €119 for waitlist members)",
+  footText: "Kitchen Wall — a family project in development, not a finished product yet.",
+  impressum: "Imprint",
+  privacy: "Privacy",
+  imprintHtml: "<h3>Imprint (draft)</h3><p>Information pursuant to § 5 DDG (German Digital Services Act)</p><p>Valentina Contini<br>[insert street and house number]<br>70806 Kornwestheim<br>Germany</p><p>Contact: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsible for the content of this page: Valentina Contini, address as above.</p><p>Kitchen Wall is in a test phase. Nothing is sold on this page yet; no contracts can be concluded and no payments made. Prices shown are planned prices for a possible first version.</p><p>VAT identification number: [insert if available, otherwise delete this line]</p><p>Consumer dispute resolution: [decide before launch and state here whether or not we participate in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG).]</p><p class='legal-note'>To complete before public promotion: full postal address (no P.O. box), VAT ID if applicable, and the dispute-resolution statement. This draft is not legal advice and should be legally reviewed before launch. The German version prevails in case of discrepancies.</p>",
+  privacyHtml: "<h3>Privacy policy (draft)</h3><h4>1. Controller</h4><p>Valentina Contini, [insert street and house number], 70806 Kornwestheim, Germany. Email: <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Waitlist by email</h4><p>The waitlist button opens your own email app with a ready-made message to us. This page itself stores no entries. If you send the email, we process your email address and the content of your message to put you on the waitlist and inform you about a possible Kitchen Wall launch. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with effect for the future — a short email is enough. We delete your data once the test phase is decided and the purpose no longer applies, and in any case after withdrawal, unless statutory retention duties require otherwise. We do not pass data to third parties for advertising.</p><h4>3. Visiting this page / server logs</h4><p>When you visit this page, the hosting provider may process technically necessary access data (e.g. IP address, date and time, page accessed, browser type) in server log files to provide the page securely and reliably (Art. 6(1)(f) GDPR). [Insert hosting provider, location and log retention period before launch.]</p><h4>4. Fonts</h4><p>This page uses only your device’s system fonts and loads no fonts from external servers. No data is transmitted to third parties for this.</p><h4>5. No cookies, no tracking</h4><p>This page sets no cookies and uses no analytics, tracking or advertising services.</p><h4>6. Your rights</h4><p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21). Contact the email address above. You may also complain to a data protection supervisory authority, e.g. the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI).</p><h4>7. Changes</h4><p>We update this policy if the page or the legal situation changes. The version published here applies.</p><p class='legal-note'>Draft: before public promotion, insert address, hosting provider and retention periods and have it legally reviewed. Not legal advice. The German version prevails in case of discrepancies.</p>",
+  mailSubject: "Kitchen Wall waitlist — {option}",
+  mailBody: "Hello,\n\nplease put me on the Kitchen Wall waitlist.\n\nI am interested in: {option}.\n\nDesigns I am interested in: {skins}.\n\nMy email: {email}\n\nThank you!",
+  dash: {
+    day: "Tuesday, 12 May",
+    weather: "7° · Rain from 3 pm",
+    tabs: {family:"Family", weather:"Weather", school:"School", kids:"Kids", food:"Food"},
+    who: {mum:"Mum", dad:"Dad", kid:"Kid", any:"Either"},
+    todoHead: "To-dos today",
+    panels: {
+      family: {days:[
+        {name:"Today",sub:"12 May",today:true,events:[["All day","Bake sale","School yard"],["07:45","School run — do not forget the gym bag",""],["16:30","Football training","Sports ground"],["19:00","Parents’ evening, class 3b","Primary school"]]},
+        {name:"Tomorrow",sub:"13 May",events:[["08:20","Dentist check-up","Dental practice"],["17:00","Piano lesson","Music school"]]},
+        {name:"Thursday",sub:"14 May",events:[["All day","Class trip — packed lunch","Zoo"],["18:30","Book club","At a friend’s"]]}
+      ], todos:[
+        ["Send off swimming course sign-up","dad","Overdue since Mon 11 May",1],
+        ["Gift for Grandma’s birthday","any","Due Wed 13 May"],
+        ["Take the car in for its service","mum","Due Fri 15 May"],
+        ["Return library books","any","Due Thu 14 May"]
+      ], done:["Prepare lunch boxes for tomorrow","mum"]},
+      weather: {title:"Weather today",meta:"Lindenfeld · Updated 7:35 am",temp:"9°",desc:"Rain from mid-afternoon",sub:"High 12°, low 7°",facts:["Rain: 60%","Wind: 14 km/h","Rain from 3 pm"],hours:[["9 am","9°","10%","cloud"],["11 am","10°","10%","cloud"],["1 pm","11°","30%","cloud"],["3 pm","10°","70%","rain"],["5 pm","9°","80%","rain"],["7 pm","8°","60%","rain"]],wearTitle:"What do I wear today?",wearHead:"Cool, rain later.",wear:[["jacket","Rain jacket"],["shoe","Sturdy shoes"],["umbrella","Take an umbrella"]]},
+      kids: {title:"Chores & balances", todoHead:"Balances — redeem or pay out", rows:[
+        ["Mia","Tidy room — +15 min. screen time","kid"],
+        ["Leo","Set the table — +50 cents pocket money","kid"],
+        ["Mia","Take out rubbish — +10 min. / +20 cents","kid"],
+        ["Leo","Clean shoes — +10 min. screen time","kid"]
+      ], todos:[
+        ["Mia: 45 min. screen time · €2.50","kid"],
+        ["Leo: 20 min. screen time · €1.00","kid"]
+      ]}
+    }
+  }
+},
+fr: {
+  title: "Kitchen Wall — Calendrier familial dans le navigateur : PC, téléphone et tablette",
+  badge: "En développement · Phase de test — pas encore en vente",
+  h1: "Le calendrier familial sur le mur de la cuisine. <span class='serif'>Sans nouvel appareil. Sans abonnement.</span>",
+  heroSub: "Kitchen Wall est une application web : elle transforme une tablette que vous avez déjà en centre de la famille sur le mur de la cuisine — les 7 prochains jours, les tâches avec un responsable, la météo, l’école, les tâches des enfants et les repas — et s’ouvre aussi sur téléphone et PC. Son cœur : un assistant IA que vous utilisez déjà lit votre Gmail et propose au mur tâches et rendez-vous, à valider d’un geste. Rien n’est ajouté sans votre accord.",
+  priceNote: "paiement unique · sans abonnement · 49 € pour les inscrits sur la liste d’attente",
+  cta: "Rejoindre la liste d’attente",
+  ctaShort: "Liste d’attente",
+  ctaHow: "Comment ça marche",
+  heroNote: "Aucun paiement ni achat pour le moment : nous recueillons d’abord l’intérêt. Si assez de familles participent, nous construisons la première version — sinon, nous le dirons honnêtement.",
+  chip1: "PC, téléphone et tablette — dans le navigateur, sans installation",
+  chip2: "Compte Google + assistant IA avec tâches planifiées",
+  chip3: "Installation guidée, environ 15 min.",
+  caption: "La vraie vue de base de l’app, avec des données inventées. Wetter et Schule en allemand, Family, Kids et Food en anglais — chaque onglet a sa langue et chaque appareil peut choisir autrement, comme on vit vraiment dans les familles multilingues.",
+  mockLight: "Clair", mockDark: "Sombre", mockThemeLabel: "Vue de l’app : claire ou sombre",
+  howTitle: "Comment ça marche",
+  howSub: "Trois étapes, environ 15 minutes, sans programmer.",
+  needTitle: "Ce qu’il vous faut",
+  need1T: "Un navigateur et une tablette pour le mur",
+  need1: "PC, téléphone ou tablette avec navigateur. Pour le mur, une iPad ou une tablette Android — même ancienne (tablettes Fire pas encore).",
+  need2T: "Un compte Google",
+  need2: "Avec Google Agenda et Gmail, plus le Wi-Fi et environ 15 minutes pour l’installation guidée.",
+  need3T: "Un assistant IA avec tâches planifiées",
+  need3: "Un assistant capable de lire votre Gmail à intervalles planifiés (p. ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà). Il est indispensable pour le lecteur d’e-mails, le cœur de l’app. Vérifiez que le vôtre en est capable avant de vous inscrire.",
+  step1T: "Ouvrez le lien partout",
+  step1: "Un seul lien secret ouvre l’app sur PC, téléphone et tablette — sans installation. Au mur, une vieille iPad ou tablette Android en mode kiosque suffit.",
+  step2T: "Installation dans votre compte Google",
+  step2: "Copiez le modèle dans votre compte Google, choisissez calendriers, noms et couleurs, et collez le prompt du lecteur, déjà prêt, dans votre assistant IA. Guidé, pas à pas.",
+  step3T: "Sous les yeux chaque matin",
+  step3: "Qui doit être où, qui s’occupe de quoi, la météo, ce qu’on mange — et les suggestions de votre boîte mail : un geste pour valider, un geste pour écarter.",
+  featTitle: "Ce que fait Kitchen Wall",
+  features: [
+    ["Famille : 7 jours d’un coup d’œil", "Rendez-vous de plusieurs agendas Google, en couleur par personne : aujourd’hui en grand, les 7 jours suivants derrière."],
+    ["Votre boîte mail remplit la liste", "Votre assistant IA lit votre Gmail plusieurs fois par jour, en tire la lettre de l’école ou le rappel du dentiste, l’attribue à maman, papa ou « Peu importe » et le propose au mur. Un geste valide, un geste écarte ; rien n’est ajouté sans votre accord."],
+    ["Aussi avec WhatsApp (facultatif)", "Collez un message WhatsApp ou n’importe quel texte sur le mur et il devient une suggestion. Si votre assistant IA peut ouvrir WhatsApp Web, il lit aussi les groupes de classe ou de crèche que vous nommez, en lecture seule ; rien d’autre dans WhatsApp n’est touché."],
+    ["Mur, ordinateur portable et téléphone", "L’app reconnaît l’appareil : grande et sans défilement au mur, compacte sur un portable, une colonne sur le téléphone."],
+    ["Anniversaires", "Comptes à rebours sur la page Famille ; le jour même, le mode anniversaire gratuit fait la fête."],
+    ["Météo : aujourd’hui et demain, heure par heure", "De 06 h à 20 h pour votre lieu, les heures qui comptent pour l’école et l’après-midi."],
+    ["École : emploi du temps par enfant", "Ce qui est prévu aujourd’hui et cette semaine, sans petits papiers."],
+    ["Enfants : tâches et récompenses", "Les tâches rapportent des minutes d’écran et/ou de l’argent de poche, avec un solde par enfant."],
+    ["Repas : plan sur sept jours", "Créneaux déjeuner et dîner avec des idées tirées de votre historique, plus une liste de courses séparée."],
+    ["Chaque onglet dans sa langue", "Choisissez séparément pour chaque onglet l’allemand, l’italien, l’anglais ou le français, pour toute la famille ou pour un seul appareil. Par exemple l’allemand pour Wetter et Schule sur la tablette des enfants, l’anglais sur le téléphone des parents. L’installation démarre aussi dans la langue de l’appareil. Pensé pour les familles plurilingues."],
+    ["Vos données restent chez vous", "Tout fonctionne dans votre propre compte Google, et vos réglages sont sauvegardés dans votre propre feuille. Nous n’avons pas de serveur et ne voyons jamais vos e-mails, discussions ni rendez-vous."],
+    ["Plus tard (pas dans la version 1)", "Compte à rebours des vacances scolaires, prise en charge des tablettes Fire, plan de repas relié à la liste de courses."]
+  ],
+  cmpTitle: "Pourquoi ne pas simplement acheter un appareil tout prêt ?",
+  cmpSub: "Vous pouvez — ils existent, ils sont juste chers, souvent avec abonnement, et les plus connus ne sont même pas vendus ici.",
+  products: [
+    {name:"Kitchen Wall", price:"59 €", sub:"paiement unique · 49 € pour les inscrits sur la liste d’attente", tag:"Ce projet", items:["Aucun abonnement, aucun coût mensuel","S’ouvre dans le navigateur ; mode kiosque pour la tablette murale","Lecteur d’e-mails inclus, validation d’un geste","Allemand, italien, anglais, français"]},
+    {name:"Zenframe", price:"229–329 €", sub:"Appareil avec écran · 1 an d’abonnement inclus", items:["Ensuite 8,99 € par mois","Écran dédié, rien n’est réutilisé","Application en allemand, vacances par Land allemand"]},
+    {name:"Dæly", price:"299 €", sub:"Appareil avec écran de 15,6 pouces", items:["Sans abonnement (selon le comparatif du fabricant)","Écran dédié, rien n’est réutilisé","D’Autriche, pour la région DACH"]},
+    {name:"Skylight", price:"dès 149,99 $", sub:"Appareil · abonnement Plus 79 $ par an", items:["Non vendu en Allemagne ni en Italie","Beaucoup de fonctions seulement avec l’abonnement","Compte et données chez le fournisseur aux États-Unis"]}
+  ],
+  cmpFoot: "Prix des concurrents : décembre 2026, données des fabricants ou de leurs pages comparatives, sans garantie. Kitchen Wall est encore en développement — la comparaison montre à quoi nous nous mesurons, pas un produit fini.",
+  priceTitle: "Un prix, une seule fois",
+  plan: [
+    "Modèle pour votre compte Google : Famille, Météo, École, Enfants, Repas",
+    "Lecteur d’e-mails inclus — suggestions au mur, validation d’un geste",
+    "Guide pas à pas avec mode kiosque et vue pour vieilles iPad",
+    "Noms, couleurs et agendas librement réglables · 12 mois de mises à jour",
+    "Accessibilité incluse : grands caractères et contraste élevé, jamais en option payante"
+  ],
+  setupT: "Plus que le kit ?",
+  setupStandaloneT: "Kit + Plus",
+  setupText: "Tous les designs — les onze et chaque design futur — avec les quatre saisons qui changent automatiquement. Vous installez vous-mêmes avec le guide.",
+  bundleT: "Installé ensemble",
+  bundleBadge: "Installation personnelle",
+  bundleText: "Kit + Plus + une visio de 45 minutes où nous installons tout ensemble, jusqu’à ce que cela fonctionne sur votre mur.",
+  setupNote: "Seulement quelques créneaux d’installation par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
+  skinsBadge: "11 designs · aperçu en direct dans l’app",
+  skinsTitle: "Designs (« skins ») — prêts",
+  skinsText: "Le design de base est inclus dans le prix. En plus, onze designs facultatifs — purement visuels, mêmes fonctions — que vous pouvez voir en direct dans l’app avant d’acheter. Tout en paiement unique, sans abonnement.",
+  skins: [
+    ["Design de base + accessibilité", "inclus", "le design en verre ci-dessus, avec clair/sombre et grands caractères et contraste élevé en réglage"],
+    ["Window", "6,90 €", "du verre sur le ciel d’aujourd’hui : pluie, neige, lever du soleil et nuit — la pièce maîtresse"],
+    ["Six autres designs", "4,90 € chacun", "Hytte (calme nordique), Kids’ Room (confettis et pastels), Paper (une page imprimée), Riviera (chaux et cobalt), Komorebi (lumière à travers les feuilles), Celadon (émail de jade)"],
+    ["Quatre saisons", "9,90 € en pack", "printemps, été, automne et hiver, qui changent tout seuls"],
+    ["Mode anniversaire", "gratuit", "ballons et confettis pour l’anniversaire d’un enfant"]
+  ],
+  faqTitle: "Des réponses honnêtes",
+  faq: [
+    ["Dois-je savoir programmer ?", "Non. Vous copiez un modèle prêt à l’emploi dans votre compte Google et suivez le guide — quelques clics dans des écrans Google que vous n’ouvririez jamais autrement. Si vous préférez éviter cela, choisissez « Installé ensemble » (129 €)."],
+    ["Qui lit mes e-mails, et où sont nos données ?", "Votre propre assistant IA les lit (et, seulement si vous le configurez, les groupes WhatsApp que vous nommez), pas nous. Tout reste dans votre compte Google ; nous n’exploitons aucun serveur contenant vos e-mails ou rendez-vous et ne les voyons jamais. Sans votre validation, rien n’est ajouté à l’agenda ou à la liste."],
+    ["Des appareils différents peuvent-ils afficher des designs différents ?", "Oui. Le design se choisit par appareil et la licence couvre toute la famille : le mur peut donc avoir un autre aspect que votre téléphone."],
+    ["Quand puis-je l’acheter ?", "Cette phase de test en décide. Si assez de familles s’inscrivent dans les prochaines semaines, nous construisons la première version et prévenons tous les inscrits. Sinon, vous aurez un honnête « nous ne le construisons pas ». Vous ne payez rien maintenant."],
+    ["Et si Google change quelque chose ?", "12 mois de mises à jour sont inclus. Ensuite votre version continue de fonctionner tant que Google maintient les bases — personne ne peut promettre « pour toujours » à prix unique."]
+  ],
+  wlTitle: "Liste d’attente",
+  wlText: "Laissez votre e-mail et dites-nous ce qui vous intéresse. Sans engagement et gratuit — c’est le signal qui décide si, et quoi, nous construisons.",
+  wlLabel: "Votre adresse e-mail",
+  wlButton: "S’inscrire par e-mail",
+  wlNote: "Le bouton ouvre votre messagerie avec un message prêt à envoyer à",
+  wlPlaceholder: "nom@exemple.fr",
+  interestSetup: "Kit + Plus m’intéresse",
+  interestBundle: "« Installé ensemble » m’intéresse",
+  wlInterestLegend: "Qu’est-ce qui vous intéresse ?",
+  wlOptKitT: "Le kit seul",
+  wlOptKitD: "Vous l’installez avec le guide pas à pas.",
+  wlOptKitPriceNote: "liste d’attente : 49 €",
+  wlOptSetupT: "Kit + Plus",
+  wlOptSetupD: "Plus tous les designs, installés par vous.",
+  wlOptBundleT: "Installé ensemble",
+  wlOptBundleD: "Kit, Plus et une visio d’installation.",
+  wlOnce: "paiement unique",
+  mailOptPlus: "Kit + Plus (79 € ; 69 € pour les inscrits sur la liste d’attente)",
+  wlOptBundlePriceNote: "liste d’attente : 119 €",
+  wlOptPlusPriceNote: "liste d’attente : 69 €",
+  skinsBundleTitle: "Kitchen Wall Plus — tous les designs, 19 € au lancement, puis 24,90 €",
+  skinsBundleText: "Les onze designs et chaque design futur, avec des saisons qui changent automatiquement (désactivable par appareil). Environ la moitié du prix d’un achat séparé. Inclus dans les deux plus grands packs ci-dessus.",
+  wlSkinsLegend: "Quels designs vous intéressent ? (facultatif)",
+  wlSkinsHint: "Cochez-en autant que vous voulez, sans engagement — ils vont dans l’e-mail d’inscription.",
+  wlGroupPermanent: "Designs permanents",
+  wlGroupSeasons: "Saisons",
+  wlGroupPlus: "Tout ensemble",
+  skinSpringLabel: "Printemps",
+  skinSummerLabel: "Été",
+  skinAutumnLabel: "Automne",
+  skinWinterLabel: "Hiver",
+  seasonsPassLabel: "Quatre saisons (pack)",
+  plusLabel: "Kitchen Wall Plus (tous les designs)",
+  mailSkinsNone: "pas encore de choix (le design de base suffit pour l’instant)",
+  mailOptKit: "Le kit seul (59 € ; 49 € pour les inscrits sur la liste d’attente)",
+  mailOptBundle: "Installé ensemble : kit, Plus et visio d’installation (129 € ; 119 € pour les inscrits sur la liste d’attente)",
+  footText: "Kitchen Wall — un projet familial en développement, pas encore un produit fini.",
+  impressum: "Mentions légales",
+  privacy: "Confidentialité",
+  imprintHtml: "<h3>Mentions légales (projet)</h3><p>Informations conformément au § 5 DDG (loi allemande sur les services numériques)</p><p>Valentina Contini<br>[insérer rue et numéro]<br>70806 Kornwestheim<br>Allemagne</p><p>Contact : <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><p>Responsable du contenu de cette page : Valentina Contini, adresse ci-dessus.</p><p>Kitchen Wall est en phase de test. Rien n’est encore vendu sur cette page ; aucun contrat ne peut être conclu ni paiement effectué. Les prix indiqués sont des prix envisagés pour une éventuelle première version.</p><p>Numéro d’identification TVA : [insérer si disponible, sinon supprimer cette ligne]</p><p>Règlement des litiges de consommation : [à décider avant le lancement et indiquer ici si nous participons ou non à une procédure devant un organisme de médiation de la consommation (§ 36 VSBG).]</p><p class='legal-note'>À compléter avant toute promotion publique : adresse postale complète (pas de boîte postale), numéro de TVA le cas échéant et mention sur le règlement des litiges. Ce projet ne constitue pas un conseil juridique et devrait être vérifié avant le lancement. En cas de divergence, la version allemande prévaut.</p>",
+  privacyHtml: "<h3>Politique de confidentialité (projet)</h3><h4>1. Responsable du traitement</h4><p>Valentina Contini, [insérer rue et numéro], 70806 Kornwestheim, Allemagne. E-mail : <a href='mailto:hello@valentinacontini.eu'>hello@valentinacontini.eu</a></p><h4>2. Liste d’attente par e-mail</h4><p>Le bouton de liste d’attente ouvre votre propre messagerie avec un message prêt à nous envoyer. Cette page ne stocke elle-même aucune saisie. Si vous envoyez l’e-mail, nous traitons votre adresse e-mail et le contenu de votre message pour vous inscrire sur la liste d’attente et vous informer d’un éventuel lancement de Kitchen Wall. La base légale est votre consentement (art. 6, par. 1, point a RGPD), révocable à tout moment pour l’avenir — un court e-mail suffit. Nous supprimons vos données dès que la phase de test est tranchée et que la finalité disparaît, et en tout cas après révocation, sauf obligations légales de conservation. Aucune transmission à des tiers à des fins publicitaires.</p><h4>3. Visite de cette page / journaux du serveur</h4><p>Lors de la visite de cette page, l’hébergeur peut traiter des données d’accès techniquement nécessaires (par ex. adresse IP, date et heure, page consultée, type de navigateur) dans des journaux de serveur afin de fournir la page de manière sûre et stable (art. 6, par. 1, point f RGPD). [Insérer l’hébergeur, son siège et la durée de conservation des journaux avant le lancement.]</p><h4>4. Polices</h4><p>Cette page utilise uniquement les polices système de votre appareil et ne charge aucune police depuis des serveurs externes. Aucune donnée n’est transmise à des tiers à cette fin.</p><h4>5. Aucun cookie, aucun suivi</h4><p>Cette page ne dépose aucun cookie et n’utilise aucun service d’analyse, de suivi ou de publicité.</p><h4>6. Vos droits</h4><p>Vous disposez d’un droit d’accès (art. 15 RGPD), de rectification (art. 16), d’effacement (art. 17), de limitation du traitement (art. 18), de portabilité des données (art. 20) et d’opposition (art. 21). Écrivez à l’adresse e-mail ci-dessus. Vous pouvez aussi déposer une réclamation auprès d’une autorité de contrôle de la protection des données, par ex. le commissaire du Land de Bade-Wurtemberg (LfDI).</p><h4>7. Modifications</h4><p>Nous mettons à jour cette politique si la page ou la situation juridique évolue. La version publiée ici s’applique.</p><p class='legal-note'>Projet : avant toute promotion publique, insérer l’adresse, l’hébergeur et les durées de conservation et faire vérifier juridiquement. Ne constitue pas un conseil juridique. En cas de divergence, la version allemande prévaut.</p>",
+  mailSubject: "Kitchen Wall liste d’attente — {option}",
+  mailBody: "Bonjour,\n\nmerci de m’ajouter à la liste d’attente de Kitchen Wall.\n\nCe qui m’intéresse : {option}.\n\nLes designs qui m’intéressent : {skins}.\n\nMon e-mail : {email}\n\nMerci !",
+  dash: {
+    day: "Mardi 12 mai",
+    weather: "7° · Pluie dès 15 h",
+    tabs: {family:"Famille", weather:"Météo", school:"École", kids:"Enfants", food:"Repas"},
+    who: {mum:"Maman", dad:"Papa", kid:"Enfant", any:"Qui peut"},
+    todoHead: "À faire aujourd’hui",
+    panels: {
+      family: {days:[
+        {name:"Today",sub:"12 mai",today:true,events:[["All day","Vente de gâteaux","Cour de l’école"],["07:45","École — ne pas oublier le sac de sport",""],["16:30","Entraînement de foot","Terrain de sport"],["19:00","Réunion de parents, classe 3b","École primaire"]]},
+        {name:"Tomorrow",sub:"13 mai",events:[["08:20","Contrôle chez le dentiste","Cabinet dentaire"],["17:00","Cours de piano","École de musique"]]},
+        {name:"Thursday",sub:"14 mai",events:[["All day","Sortie de classe — pique-nique","Zoo"],["18:30","Club de lecture","Chez des amis"]]}
+      ], todos:[
+        ["Envoyer l’inscription au cours de natation","dad","En retard depuis lun. 11 mai",1],
+        ["Cadeau pour l’anniversaire de mamie","any","Échéance mer. 13 mai"],
+        ["Amener la voiture au contrôle","mum","Échéance ven. 15 mai"],
+        ["Rendre les livres à la bibliothèque","any","Échéance jeu. 14 mai"]
+      ], done:["Préparer les boîtes repas pour demain","mum"]},
+      weather: {title:"Météo aujourd’hui",meta:"Lindenfeld · À jour 07 h 35",temp:"9°",desc:"Pluie dès l’après-midi",sub:"Max. 12°, min. 7°",facts:["Pluie : 60 %","Vent : 14 km/h","Pluie dès 15 h"],hours:[["9 h","9°","10 %","cloud"],["11 h","10°","10 %","cloud"],["13 h","11°","30 %","cloud"],["15 h","10°","70 %","rain"],["17 h","9°","80 %","rain"],["19 h","8°","60 %","rain"]],wearTitle:"Qu’est-ce que je mets aujourd’hui ?",wearHead:"Frais, pluie plus tard.",wear:[["jacket","Veste de pluie"],["shoe","Chaussures solides"],["umbrella","Prendre un parapluie"]]},
+      kids: {title:"Tâches et soldes", todoHead:"Soldes — échanger ou se faire payer", rows:[
+        ["Mia","Ranger sa chambre — +15 min. de temps d’écran","kid"],
+        ["Leo","Mettre la table — +50 centimes d’argent de poche","kid"],
+        ["Mia","Sortir la poubelle — +10 min. / +20 centimes","kid"],
+        ["Leo","Nettoyer les chaussures — +10 min. de temps d’écran","kid"]
+      ], todos:[
+        ["Mia : 45 min. de temps d’écran · 2,50 €","kid"],
+        ["Leo : 20 min. de temps d’écran · 1,00 €","kid"]
+      ]}
+    }
+  }
+}
+};
+
+var lang = "de";
+var activeTab = "family";
+/* The app's own tabs, mixed German/English by design — in every page language. */
+var TABS = [
+  ["weather","Wetter",'<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 8.3 14 3.2 3.2 0 0 0 9 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
+  ["school","Schule",'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20M9 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+  ["family","Family",'<rect x="3.5" y="5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+  ["kids","Kids",'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
+  ["food","Food",'<path d="M3 4h2.5l2.2 10.5h10l2-7.5H6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>']
+];
+var CFG_ICON = '<path d="M3.5 7h8M16.5 7h4M3.5 12h3M11.5 12h9M3.5 17h11M19.5 17h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/>';
+var OWNER = {mum:["Mum","var(--mum)"], dad:["Dad","var(--dad)"], any:["Either","var(--either)"], kid:["Kids","var(--either)"]};
+var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function chip(who){
+  var o = OWNER[who] || OWNER.any;
+  return "<span class='chip' style='--c:"+o[1]+"'>"+o[0]+"</span>";
+}
+var WX_ICONS = {
+  cloud: '<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.2 12 3.6 3.6 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  rain: '<path d="M7 15.5h10.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7.2 9 3.6 3.6 0 0 0 7 15.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 18.5l-1 2.5M12.5 18.5l-1 2.5M16.5 18.5l-1 2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'
+};
+var WEAR_ICONS = {
+  jacket: '<path d="M9 3.5L4.5 6 6 20.5h12L19.5 6 15 3.5a3 3 0 0 1-6 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.5v14" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  shoe: '<path d="M7 3.5v10l-2.2 4.3A1.6 1.6 0 0 0 6.2 20.5H20v-3l-6.5-2.2V3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.8 17.5H20" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  umbrella: '<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 3v13.5a2.6 2.6 0 0 0 5.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+};
+function wxIcon(name){
+  return "<svg viewBox='0 0 24 24' aria-hidden='true'>"+(WX_ICONS[name]||WX_ICONS.cloud)+"</svg>";
+}
+function todoRow(r, done){
+  return "<div class='mtodo"+(done?" done":"")+"'><span class='mcheck'>"+CHECK+"</span>"
+    + "<span class='tt'>"+esc(r[0])
+    + (r[2] ? "<span class='due"+(r[3]?" over":"")+"'>"+esc(r[2])+"</span>" : "")
+    + "</span>"+chip(r[1])+"</div>";
+}
+function familyHtml(d){
+  var f = d.panels.family;
+  var days = f.days.map(function(day){
+    var evs = day.events.map(function(e){
+      return "<div class='mev'><span class='t'>"+esc(e[0])+"</span><span class='w'>"+esc(e[1])
+        + (e[2] ? "<span class='loc'>"+esc(e[2])+"</span>" : "") + "</span></div>";
+    }).join("");
+    return "<div class='mday"+(day.today?" today":"")+"'><div><span class='dname'>"+esc(day.name)
+      + "</span><span class='dsub'>"+esc(day.sub)+"</span></div><div>"+evs+"</div></div>";
+  }).join("");
+  /* three open to-dos, as in the carousel: the suggestion banner below
+     takes the fourth row's place in the 16:10 frame */
+  var openTodos = f.todos.slice(0,3);
+  var counts = {mum:0,dad:0,any:0};
+  openTodos.forEach(function(r){ if (counts[r[1]] != null) counts[r[1]]++; });
+  var load = ["mum","dad","any"].map(function(k){
+    return "<span class='pill' style='--c:"+OWNER[k][1]+"'>"+OWNER[k][0]+" <b>"+counts[k]+"</b></span>";
+  }).join("");
+  var owners = ["mum","dad","any"].map(function(k){
+    return "<span class='msel"+(k==="any"?" sel":"")+"' style='--c:"+OWNER[k][1]+"'>"+OWNER[k][0]+"</span>";
+  }).join("");
+  return "<div class='mock-cols'>"
+    + "<section class='mock-panel'><div class='phead'><h3>Next 7 days</h3>"
+    + "<span class='meta'>Updated 07:35</span></div>" + days + "</section>"
+    + "<section class='mock-panel'><div class='phead'><h3>To do</h3></div>"
+    + "<div class='load'>"+load+"</div>"
+    + "<div class='msuggest'><p>1 suggestion from the family inbox to check.</p>"
+    + "<span class='review'>Review</span></div>"
+    + openTodos.map(function(r){ return todoRow(r,false); }).join("")
+    + "<div class='msub'>Done recently</div>" + todoRow(f.done,true)
+    + "<div class='madd' aria-hidden='true'><div class='minput'>Type a to-do, or paste a message</div>"
+    + "<div class='mowners'>"+owners+"<span class='mdue'>Due</span></div></div>"
+    + "</section></div>";
+}
+function weatherHtml(d){
+  var w = d.panels.weather;
+  var facts = w.facts.map(function(s){ return "<span class='fact'>"+esc(s)+"</span>"; }).join("");
+  var hours = w.hours.map(function(h){
+    return "<div class='wxhour'><span class='hl'>"+esc(h[0])+"</span>"+wxIcon(h[3])
+      + "<b>"+esc(h[1])+"</b><span class='rain"+(parseInt(h[2],10)>=40?" wet":"")+"'>"+esc(h[2])+"</span></div>";
+  }).join("");
+  var wear = w.wear.map(function(item){
+    return "<li><svg viewBox='0 0 24 24' aria-hidden='true'>"+WEAR_ICONS[item[0]]+"</svg>"+esc(item[1])+"</li>";
+  }).join("");
+  return "<div class='mock-cols'>"
+    + "<section class='mock-panel'><div class='phead'><h3>"+esc(w.title)+"</h3>"
+    + "<span class='meta'>"+esc(w.meta)+"</span></div>"
+    + "<div class='wxnow'>"+wxIcon("rain")+"<div><div class='wxtemp'>"+esc(w.temp)+"</div>"
+    + "<div class='wxdesc'>"+esc(w.desc)+"</div><div class='wxsub'>"+esc(w.sub)+"</div></div></div>"
+    + "<div class='wxfacts'>"+facts+"</div><div class='wxhours'>"+hours+"</div></section>"
+    + "<section class='mock-panel'><div class='phead'><h3>"+esc(w.wearTitle)+"</h3></div>"
+    + "<div class='wearhead'>"+esc(w.wearHead)+"</div><ul class='wear'>"+wear+"</ul></section></div>";
+}
+var TT_DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"], TT_TODAY = 1;
+var TT = {
+  Mia: [["08:00–08:45","Mathe","Deutsch","Sport","Deutsch","Mathe"],
+        ["08:50–09:35","Deutsch","Mathe","Mathe","Sport","Deutsch"],
+        ["09:35–09:55","Pause"],
+        ["09:55–10:40","Sachunterricht","Kunst","Deutsch","Musik","Sachunterricht"],
+        ["10:45–11:30","Englisch","Sachunterricht","Kunst (Material mitbringen)","Mathe","Religion"],
+        ["11:30–12:15","Musik","Englisch","","Deutsch",""]],
+  Leo: [["08:00–08:45","Deutsch","Mathe","Deutsch","Sachunterricht","Sport"],
+        ["08:50–09:35","Mathe","Deutsch","Sachunterricht","Mathe","Sport"],
+        ["09:35–09:55","Pause"],
+        ["09:55–10:40","Musik","Englisch","Kunst","Deutsch","Religion"],
+        ["10:45–11:30","Sachunterricht","Sport","","Englisch",""]]
+};
+var ttKid = "Mia";
+function subjectClass(t){
+  t = String(t).toLowerCase();
+  if (t.indexOf("mathe")===0) return "s-mathe";
+  if (t.indexOf("deutsch")===0) return "s-deutsch";
+  if (t.indexOf("sport")===0) return "s-sport";
+  if (t.indexOf("sach")===0) return "s-sach";
+  if (t.indexOf("musik")===0 || t.indexOf("kunst")===0) return "s-kreativ";
+  if (t.indexOf("religion")===0) return "s-reli";
+  return "";
+}
+function schoolHtml(){
+  var pick = Object.keys(TT).map(function(n){
+    return "<button type='button' data-kid='"+n+"' aria-pressed='"+(n===ttKid)+"'>"+n+"</button>";
+  }).join("");
+  var head = "<th class='time'></th>"+TT_DAYS.map(function(dn,i){return "<th"+(i===TT_TODAY?" class='today'":"")+">"+dn+"</th>";}).join("");
+  var rows = TT[ttKid].map(function(r){
+    if (r.length === 2) return "<tr class='brk'><td class='time'>"+r[0]+"</td><td class='les' colspan='5'>"+r[1]+"</td></tr>";
+    var cells = r.slice(1).map(function(text,i){
+      var t = text.trim(), td = i===TT_TODAY ? " today" : "";
+      if (!t) return "<td class='none"+td+"'></td>";
+      var cut = t.indexOf(" ("), main = cut>0 ? t.slice(0,cut) : t, note = cut>0 ? t.slice(cut+1) : "";
+      return "<td class='les "+subjectClass(main)+td+"'>"+esc(main)+(note?"<small>"+esc(note)+"</small>":"")+"</td>";
+    }).join("");
+    return "<tr><td class='time'>"+r[0]+"</td>"+cells+"</tr>";
+  }).join("");
+  return "<div class='mock-cols single'><section class='mock-panel'>"
+    + "<div class='phead'><h3>Stundenplan von "+ttKid+"</h3><div class='ttpick' role='group' aria-label='Kind auswählen'>"+pick+"</div></div>"
+    + "<div class='mtt-wrap'><table class='mtt' lang='de'><thead><tr>"+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>"
+    + "</section></div>";
+}
+function kidsHtml(d){
+  var p = d.panels.kids, kids = [], byKid = {};
+  p.rows.forEach(function(r){
+    if (!byKid[r[0]]){ byKid[r[0]] = []; kids.push(r[0]); }
+    byKid[r[0]].push(r[1]);
+  });
+  var panels = kids.map(function(name){
+    var bal = "";
+    p.todos.forEach(function(t){
+      if (t[0].indexOf(name+":") === 0) bal = t[0].slice(name.length+1).trim();
+    });
+    var pills = bal ? bal.split("·").map(function(s,i){
+      return "<span class='pill' style='--c:"+(i?"var(--either)":"var(--dad)")+"'>"+esc(s.trim())+"</span>";
+    }).join("") : "";
+    var chores = byKid[name].map(function(c){
+      var parts = c.split(" — ");
+      return "<div class='mtodo'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+esc(parts[0])
+        + (parts[1] ? "<span class='due'>"+esc(parts[1])+"</span>" : "") + "</span></div>";
+    }).join("");
+    return "<section class='mock-panel'><div class='phead'><h3 class='kidname'>"+esc(name)+"</h3>"
+      + "<span class='bal'>"+pills+"</span></div>" + chores + "</section>";
+  }).join("");
+  return "<div class='mock-cols even'>"+panels+"</div>";
+}
+function foodHtml(){
+  var items = [["Milk",0],["Apples",0],["Pasta",0],["Tomatoes",0],["Cheese",1]];
+  var shop = items.map(function(x){
+    return "<div class='mtodo"+(x[1]?" done":"")+"'><span class='mcheck'>"+CHECK+"</span><span class='tt'>"+x[0]+"</span></div>";
+  }).join("");
+  var days = [["Today",0,"Pasta al forno"],["Tomorrow",0,"Chili sin carne"],["Thursday",0,"Fish fingers, mashed potato"],["Friday",0,"Pizza"],
+              ["Saturday",1,"Vegetable curry","Pancakes"],["Sunday",1,"Maultaschen",""],["Monday",0,"Pumpkin soup"]];
+  var meals = days.map(function(r){
+    var f = "";
+    if (r[1]) f += "<span class='minput"+(r[3]?"":" ph")+"'>"+(r[3]||"Lunch")+"</span>";
+    f += "<span class='minput'>"+r[2]+"</span>";
+    return "<div class='mmeal'><span class='dn'>"+r[0]+"</span><div class='mslots'>"+f+"</div></div>";
+  }).join("");
+  return "<div class='mock-cols even'>"
+    + "<section class='mock-panel'><div class='phead'><h3>Shopping list</h3><span class='mbtn'>Clear ticked</span></div>"
+    + "<div class='mshop'>"+shop+"</div>"
+    + "<div class='madd' aria-hidden='true'><div class='maddrow'><div class='minput'>Add an item</div><span class='mbtn pri'>Add</span></div></div></section>"
+    + "<section class='mock-panel'><div class='phead'><h3>Meals this week</h3></div>"+meals+"</section></div>";
+}
+function renderDash(){
+  var d = I18N[lang].dash;
+  var sp = d.day.indexOf(" ");
+  var dow = sp > 0 ? d.day.slice(0,sp).replace(/,$/,"") : d.day;
+  var dmy = sp > 0 ? d.day.slice(sp+1) : "";
+  var tabs = TABS.map(function(t){
+    return "<button type='button' role='tab' data-tab='"+t[0]+"' aria-selected='"+(t[0]===activeTab)+"'>"
+      + "<svg viewBox='0 0 24 24' aria-hidden='true'>"+t[2]+"</svg><span>"+t[1]+"</span></button>";
+  }).join("");
+  var view = {family:familyHtml, weather:weatherHtml, school:schoolHtml, kids:kidsHtml, food:foodHtml}[activeTab];
+  document.getElementById("dashScreen").innerHTML =
+    "<nav class='mock-tabs'><div class='mt-list' role='tablist' aria-label='Kitchen Wall'>"+tabs+"</div>"
+    + "<div class='mt-cfg' aria-hidden='true'><svg viewBox='0 0 24 24'>"+CFG_ICON+"</svg><span>Settings</span></div></nav>"
+    + "<div class='mock-top'><div class='mock-date'>"+esc(dow)+"<small>"+esc(dmy)+"</small></div>"
+    + "<div class='mock-clock' aria-hidden='true'>07:42</div></div>"
+    + view(d);
+  var btns = document.querySelectorAll(".mock-tabs button");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){ activeTab = this.getAttribute("data-tab"); renderDash(); });
+  }
+  var kb = document.querySelectorAll(".ttpick button");
+  for (var j=0;j<kb.length;j++){
+    kb[j].addEventListener("click", function(){ ttKid = this.getAttribute("data-kid"); renderDash(); });
+  }
+}
+function selectedInterest(){
+  var r = document.querySelector('input[name="interest"]:checked');
+  return r ? r.value : "kit";
+}
+function selectedSkins(){
+  var names = [];
+  document.querySelectorAll('input[name="skin"]:checked').forEach(function(c){
+    var label = c.closest(".wl-skin-option");
+    var span = label ? label.querySelector("span") : null;
+    names.push(span ? span.textContent.trim() : c.value);
+  });
+  return names;
+}
+function mailto(email){
+  var t = I18N[lang];
+  var option = t[{kit:"mailOptKit", plus:"mailOptPlus", bundle:"mailOptBundle"}[selectedInterest()]];
+  var skins = selectedSkins();
+  var subject = t.mailSubject.replace("{option}", option);
+  var body = t.mailBody.replace("{option}", option)
+    .replace("{skins}", skins.length ? skins.join(", ") : t.mailSkinsNone)
+    .replace("{email}", email || "");
+  return "mailto:hello@valentinacontini.eu?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function syncInterest(){
+  document.querySelectorAll(".wl-option").forEach(function(label){
+    var input = label.querySelector('input[name="interest"]');
+    label.classList.toggle("selected", !!(input && input.checked));
+  });
+  document.querySelectorAll(".wl-skin-option").forEach(function(label){
+    var input = label.querySelector('input[name="skin"]');
+    label.classList.toggle("selected", !!(input && input.checked));
+  });
+  document.getElementById("wlDirect").href = mailto("");
+}
+function render(){
+  var t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (t[k] != null) el.textContent = t[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    el.innerHTML = t[el.getAttribute("data-i18n-html")];
+  });
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===lang));
+  });
+  document.getElementById("featList").innerHTML = t.features.map(function(f){
+    return "<li><b>"+esc(f[0])+"</b><span>"+esc(f[1])+"</span></li>";
+  }).join("");
+  document.getElementById("compareGrid").innerHTML = t.products.map(function(p,i){
+    return "<article class='product"+(i===0?" us":"")+"'>"
+      + (p.tag ? "<span class='tag'>"+esc(p.tag)+"</span>" : "")
+      + "<h3>"+esc(p.name)+"</h3><div class='p-price'>"+esc(p.price)+"</div><div class='p-sub'>"+esc(p.sub)+"</div>"
+      + "<ul>"+p.items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></article>";
+  }).join("");
+  document.getElementById("planList").innerHTML = t.plan.map(function(x){
+    return "<li>"+esc(x)+"</li>";
+  }).join("");
+  document.getElementById("skinsList").innerHTML = t.skins.map(function(x,i){
+    return "<li"+(i===0?" class='base'":"")+"><b>"+esc(x[0])+"</b><span>"+esc(x[2])+"</span><span class='s-price'>"+esc(x[1])+"</span></li>";
+  }).join("");
+  document.getElementById("faqList").innerHTML = t.faq.map(function(f){
+    return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>";
+  }).join("");
+  document.getElementById("imprintPanel").innerHTML = t.imprintHtml;
+  document.getElementById("privacyPanel").innerHTML = t.privacyHtml;
+  document.getElementById("wlEmail").placeholder = t.wlPlaceholder;
+  document.getElementById("mockThemeToggle").setAttribute("aria-label", t.mockThemeLabel);
+  syncInterest();
+  renderDash();
+}
+document.querySelectorAll(".langs button").forEach(function(b){
+  b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); render(); });
+});
+/* mock-only light/dark: the page keeps following the system theme, and the
+   choice survives tab and language re-renders (renderDash only replaces the
+   screen's contents, not the screen element carrying data-mock-theme) */
+document.querySelectorAll("[data-mock-theme-btn]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var theme = b.getAttribute("data-mock-theme-btn");
+    document.getElementById("dashScreen").setAttribute("data-mock-theme", theme);
+    document.querySelectorAll("[data-mock-theme-btn]").forEach(function(x){
+      x.setAttribute("aria-pressed", String(x === b));
+    });
+  });
+});
+document.querySelectorAll('input[name="interest"]').forEach(function(r){
+  r.addEventListener("change", syncInterest);
+});
+document.querySelectorAll('input[name="skin"]').forEach(function(c){
+  c.addEventListener("change", syncInterest);
+});
+document.querySelectorAll("[data-interest]").forEach(function(a){
+  a.addEventListener("click", function(){
+    var radio = document.querySelector('input[name="interest"][value="'+a.getAttribute("data-interest")+'"]');
+    if (radio){ radio.checked = true; syncInterest(); }
+  });
+});
+document.getElementById("wlForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = document.getElementById("wlEmail").value.trim();
+  window.location.href = mailto(email);
+});
+document.querySelectorAll(".legal-link").forEach(function(b){
+  b.addEventListener("click", function(){
+    var panel = document.getElementById(b.getAttribute("data-legal"));
+    var open = panel.classList.contains("show");
+    document.querySelectorAll(".legal-panel").forEach(function(x){ x.classList.remove("show"); });
+    document.querySelectorAll(".legal-link").forEach(function(x){ x.setAttribute("aria-expanded","false"); });
+    if (!open){
+      panel.classList.add("show");
+      b.setAttribute("aria-expanded","true");
+      panel.scrollIntoView({block:"nearest"});
+    }
+  });
+});
+render();
+</script>
+</body>
+</html>
