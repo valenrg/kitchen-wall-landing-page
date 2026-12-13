@@ -509,12 +509,6 @@ header{
 .skins li span{color:var(--muted)}
 .skins .s-price{font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
 .skins li.base .s-price{color:var(--accent)}
-.skin-vote{
-  display:inline-flex;align-items:center;min-height:36px;margin-top:10px;padding:6px 15px;
-  border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-strong);
-  color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;
-  box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 14px var(--glass-shadow);
-}
 .skins-bundle{
   margin-top:22px;padding:20px 22px;border:1px solid var(--glass-edge);
   background:var(--soft);border-radius:22px;box-shadow:inset 0 1px 0 var(--glass-edge);
@@ -563,6 +557,9 @@ header{
 .wl-option-price{flex:none;text-align:right;font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
 .wl-option-price small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:0;margin-top:2px}
 .wl-skins-hint{color:var(--muted);font-size:14.5px;margin:-4px 0 14px;max-width:62ch}
+.wl-skin-group{margin-top:18px}
+.wl-skin-group:first-of-type{margin-top:0}
+.wl-skin-group-title{font-size:15px;margin:0 0 10px;color:var(--muted)}
 .wl-skin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
 .wl-skin-option{
   display:flex;gap:11px;align-items:center;cursor:pointer;min-height:52px;
@@ -757,12 +754,14 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
           <h3 data-i18n="skinsTitle"></h3>
           <span class="skins-badge" data-i18n="skinsBadge"></span>
           <span class="swatches" aria-hidden="true">
-            <span class="swatch"><i style="background:#EAF1FF"></i><i style="background:#0A5FFF"></i><i style="background:#C2255C"></i></span>
-            <span class="swatch"><i style="background:#F2EFE9"></i><i style="background:#B7C3B2"></i><i style="background:#8FA3B0"></i></span>
-            <span class="swatch"><i style="background:#232326"></i><i style="background:#E8A33D"></i><i style="background:#F2D492"></i></span>
-            <span class="swatch"><i style="background:#FFE9A8"></i><i style="background:#FF8A5C"></i><i style="background:#3EC6B8"></i></span>
-            <span class="swatch"><i style="background:#F6E3CE"></i><i style="background:#C96F4A"></i><i style="background:#7A8B5A"></i></span>
-            <span class="swatch"><i style="background:#FBF6E9"></i><i style="background:#D9C7A7"></i><i style="background:#A33B2E"></i></span>
+            <span class="swatch"><i style="background:#BFE3FF"></i><i style="background:#5FA8D3"></i><i style="background:#F7C873"></i></span>
+            <span class="swatch"><i style="background:#E8EEF2"></i><i style="background:#3E6B8A"></i><i style="background:#C9B8A3"></i></span>
+            <span class="swatch"><i style="background:#FFE9F3"></i><i style="background:#FF8FB5"></i><i style="background:#7ED6C5"></i></span>
+            <span class="swatch"><i style="background:#FBF8F1"></i><i style="background:#2B2B2B"></i><i style="background:#D8D2C4"></i></span>
+            <span class="swatch"><i style="background:#F6E3CE"></i><i style="background:#C96F4A"></i><i style="background:#2743A6"></i></span>
+            <span class="swatch"><i style="background:#F4F8EC"></i><i style="background:#8FBF6F"></i><i style="background:#FFF6D8"></i></span>
+            <span class="swatch"><i style="background:#E4F0E8"></i><i style="background:#7FB69E"></i><i style="background:#FFFFFF"></i></span>
+            <span class="swatch"><i style="background:#EAF6E3"></i><i style="background:#F2C14E"></i><i style="background:#D96C4A"></i></span>
           </span>
         </div>
         <p data-i18n="skinsText"></p>
@@ -813,14 +812,33 @@ footer{padding:34px 0 48px;color:var(--muted);font-size:15px}
           <fieldset class="wl-options">
             <legend data-i18n="wlSkinsLegend"></legend>
             <p class="wl-skins-hint" data-i18n="wlSkinsHint"></p>
-            <div class="wl-skin-grid">
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="scandinavian-calm"><span>Scandinavian Calm</span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="graphite-amber"><span>Graphite &amp; Amber</span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="kids-room"><span>Kids’ Room</span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="warm-mediterranean"><span>Warm Mediterranean</span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="retro-paper-planner"><span>Retro Paper Planner</span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="seasonal"><span data-i18n="skinSeasonalLabel"></span></label>
-              <label class="wl-skin-option"><input type="checkbox" name="skin" value="kitchen-wall-plus"><span data-i18n="plusLabel"></span></label>
+            <div class="wl-skin-group">
+              <h3 class="wl-skin-group-title" data-i18n="wlGroupPermanent"></h3>
+              <div class="wl-skin-grid">
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-window" value="window"><span>Window</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-hytte" value="hytte"><span>Hytte</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-kids-room" value="kids-room"><span>Kids’ Room</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-paper" value="paper"><span>Paper</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-riviera" value="riviera"><span>Riviera</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-komorebi" value="komorebi"><span>Komorebi</span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-celadon" value="celadon"><span>Celadon</span></label>
+              </div>
+            </div>
+            <div class="wl-skin-group">
+              <h3 class="wl-skin-group-title" data-i18n="wlGroupSeasons"></h3>
+              <div class="wl-skin-grid">
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-spring" value="spring"><span data-i18n="skinSpringLabel"></span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-summer" value="summer"><span data-i18n="skinSummerLabel"></span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-autumn" value="autumn"><span data-i18n="skinAutumnLabel"></span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-winter" value="winter"><span data-i18n="skinWinterLabel"></span></label>
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-seasons-pass" value="seasons-pass"><span data-i18n="seasonsPassLabel"></span></label>
+              </div>
+            </div>
+            <div class="wl-skin-group">
+              <h3 class="wl-skin-group-title" data-i18n="wlGroupPlus"></h3>
+              <div class="wl-skin-grid">
+              <label class="wl-skin-option"><input type="checkbox" name="skin" id="wl-skin-kitchen-wall-plus" value="kitchen-wall-plus"><span data-i18n="plusLabel"></span></label>
+              </div>
             </div>
           </fieldset>
           <div class="wl-email-row">
@@ -885,6 +903,10 @@ de: {
     ["Essen: Essensplan für sieben Tage", "Essensplan für sieben Tage mit Mittag- und Abendessen-Slots. Plus Ideen aus eurer Essensgeschichte. Die Einkaufsliste ist getrennt davon (sie wird nicht automatisch aus dem Essensplan erstellt) und schlägt Artikel aus eurer Einkaufshistorie vor, sortiert nach Häufigkeit."],
     ["Im Browser überall: PC, Handy & Tablet", "Web-App ohne Installation: Der geheime Link öffnet Kitchen Wall auf PC, Handy, Tablet und allem, was einen Browser hat. Der Kiosk-Modus ist speziell für ein Tablet an der Wand. Zugang über einen geheimen Link; eine abgespeckte Ansicht hält auch alte iPads flott. Kitchen Wall läuft in eurem Google-Konto — keine zentrale Datenbank von uns, und wir sehen eure E-Mails und Termine nicht."],
     ["Sprache pro Bereich — gemischt wie zu Hause", "Wetter und Schule auf Deutsch für die Kinder, Family, Kids und Food auf Englisch für die Eltern: Jede Ansicht spricht die Sprache, die bei euch für sie gilt. Für mehrsprachige Familien gebaut, nicht nachträglich übersetzt."],
+    ["Gerätemodi: Wand, Laptop & Handy", "Kitchen Wall erkennt pro Gerät automatisch, ob es an der Wand, auf dem Laptop oder auf dem Handy läuft, und passt die Ansicht entsprechend an."],
+    ["Designs live ansehen, pro Gerät wählen", "Jedes der elf Designs könnt ihr in der App live ansehen, bevor ihr es kauft. Das gewählte Design gilt pro Gerät — die Lizenz gilt für die ganze Familie."],
+    ["Einstellungen sichern & wiederherstellen", "Sichert eure Einstellungen und stellt sie bei Bedarf wieder her, statt alles neu einzurichten."],
+    ["Selbst gehostete Schriften, Daten bei euch", "Die Schriften werden selbst gehostet, ohne Font-CDN. Eure Daten bleiben in eurem Google-Konto."],
     ["Geplant nach Version 1 (Roadmap)", "Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen — geplant, nicht Teil von Version 1."],
     ["Updates inklusive", "12 Monate Updates sind im Preis enthalten, falls Google etwas ändert. Danach läuft eure Version einfach weiter."]
   ],
@@ -914,29 +936,35 @@ de: {
   setupText: "Optionaler Videoanruf (ca. 45 Minuten): Wir gehen die Installation gemeinsam durch, bis alles an eurer Wand läuft — zum Kit dazu, einmalig.",
   bundleT: "Alles zusammen: Bundle",
   bundleBadge: "Spart am meisten",
-  bundleText: "Kit + Einrichtungs-Videoanruf + Kitchen Wall Plus (alle Skins, künftige Skins inklusive, saisonale Designs schalten automatisch um), einmalig 99 € insgesamt statt Kit, Einrichtung und Plus einzeln.",
+  bundleText: "Kit + Einrichtungs-Videoanruf + Kitchen Wall Plus (alle elf Designs und künftige inklusive, die vier Jahreszeiten schalten automatisch um, pro Gerät abschaltbar; Plus allein 19 € zum Launch, danach 24,90 €), einmalig 99 € insgesamt statt Kit, Einrichtung und Plus einzeln.",
   setupNote: "Nur wenige Einrichtungsplätze pro Monat, weil das persönlich ist und nicht skaliert — ehrlich gesagt ist das Absicht.",
-  skinsBadge: "Geplant · Testphase",
-  skinsTitle: "Designs („Skins“) — geplant",
-  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Hell/Dunkel nach Systemeinstellung und Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung im Basisdesign und funktionieren mit jedem Skin, nie als kostenpflichtiges Extra. Darauf aufbauend sind fünf Designs plus saisonale Editionen als optionale Extras geplant, rein optisch, mit exakt denselben Funktionen: einzeln je 4,90 € einmalig — oder alle zusammen mit Kitchen Wall Plus für 19 € einmalig, künftige Skins inklusive, und die saisonalen Designs schalten dann von selbst um. Dazu ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo. Wer das 99-€-Bundle nimmt, bekommt Plus dazu. Ob und welche Skins erscheinen, entscheidet diese Testphase — stimmt in der Warteliste unten für eure Favoriten ab.",
+  skinsBadge: "11 Designs · live in der App ansehen",
+  skinsTitle: "Designs („Skins“) — fertig",
+  skinsText: "Das Basisdesign oben ist im Preis enthalten (39 € Einführungspreis, danach 49 €) — inklusive Hell/Dunkel nach Systemeinstellung und Barrierefreiheit: Große Schrift und hoher Kontrast sind eine Einstellung und funktionieren mit jedem Design, nie als kostenpflichtiges Extra. Dazu kommen elf fertige, optionale Designs — sieben dauerhafte und vier saisonale — rein optisch, mit exakt denselben Funktionen. Jedes Design könnt ihr in der App live ansehen, bevor ihr es kauft. Einzelne Designs kosten 4,90 € einmalig, Window 6,90 € einmalig; die vier Jahreszeiten gibt es nur zusammen im Seasons Pass für 9,90 € einmalig. Dazu ein kostenloser Geburtstagsmodus. Alles einmalig, kein Abo.",
   skins: [
     ["Basisdesign + Barrierefreiheit", "inklusive", "das Glas-Design oben, mit großer Schrift und hohem Kontrast als Einstellung — Barrierefreiheit gehört zur Basis, nicht hinter eine Bezahlschranke"],
-    ["Scandinavian Calm", "4,90 €", "ruhige, helle Töne und viel Luft — für Küchen, die leise sein sollen"],
-    ["Graphite & Amber", "4,90 €", "Graphitgrau mit warmem Bernstein-Akzent — ein eigenes Abend-Design, nicht der Dunkelmodus: Hell/Dunkel nach System ist im Basisdesign inklusive"],
-    ["Kids’ Room", "4,90 €", "kräftige Farben und große Formen, die Kinder selbst lesen und antippen können"],
-    ["Warm Mediterranean", "4,90 €", "Terracotta, Oliv und warmes Licht — wie ein Küchentisch im Süden"],
-    ["Retro Paper Planner", "4,90 €", "Papier, Linien und Handschrift-Gefühl für alle, die ihren Planer vermissen"],
-    ["Saisonal: Advent + Back-to-School", "4,90 €", "je 4,90 € pro Saison-Design einzeln — oder in Kitchen Wall Plus enthalten, wo die Designs zur Saison von selbst umschalten"],
-    ["Birthday Party Mode", "gratis", "Luftballons und Konfetti am Geburtstag eines Kindes, automatisch aus dem Geburtstags-Countdown — ein Geschenk, kein Produkt"]
+    ["Window", "6,90 €", "Glas über dem Himmel von heute; Regen, Schnee, Sonnenaufgang und Nacht inklusive — das Schaustück, es folgt dem echten Himmel"],
+    ["Hytte", "4,90 €", "norwegische Hüttenruhe, Fjordblau und Wollwärme"],
+    ["Kids’ Room", "4,90 €", "Konfetti und Pastellfarben, eine Farbe pro Bereich, Nachtlicht-Dunkelmodus"],
+    ["Paper", "4,90 €", "eine gedruckte Seite: Tintenlinien, Antworten in Serifenschrift, fast keine Farbe"],
+    ["Riviera", "4,90 €", "Kalkputz, Terracotta und Kobalt, ein Küchentisch im Süden"],
+    ["Komorebi", "4,90 €", "Sonnenlicht durch Blätter, das über papierweiße Karten driftet"],
+    ["Celadon", "4,90 €", "glänzende Jadeglasur auf Porzellan"],
+    ["Frühling", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — nur zusammen im Seasons Pass"],
+    ["Sommer", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — nur zusammen im Seasons Pass"],
+    ["Herbst", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — nur zusammen im Seasons Pass"],
+    ["Winter", "9,90 € im Set", "eine von vier Jahreszeiten, die von selbst umschalten — mit Adventsgirlande und Countdown, nur zusammen im Seasons Pass"],
+    ["Geburtstagsmodus", "gratis", "Luftballons und Konfetti am Geburtstag eines Kindes, automatisch aus dem Geburtstags-Countdown — ein Geschenk, kein Produkt"]
   ],
   faqTitle: "Ehrliche Antworten",
   faq: [
     ["Was genau brauche ich? Und wo läuft es?", "Ehrlich und vollständig: einen Browser (Kitchen Wall ist eine Web-App und öffnet sich über einen geheimen Link auf PC, Handy, Tablet und allem, was einen Browser hat — ohne Installation; für die Wand empfiehlt sich ein iPad oder Android-Tablet, alt darf es sein, Fire-Tablets werden in Version 1 noch nicht unterstützt, im Kiosk-Modus, mit abgespeckter Ansicht für alte iPads); ein Google-Konto mit Google Kalender und Gmail; WLAN; ca. 15 Minuten geführte Einrichtung, Schritt für Schritt mit Screenshots; und einen KI-Assistenten, der geplante Aufgaben mit Zugriff auf euer Gmail ausführen kann — z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt. Der KI-Assistent ist keine Option, sondern Voraussetzung für den E-Mail-Reader, das Herzstück der App. Kein neues Gerät und kein Abo bei uns; euer KI-Tarif ist nicht im Kit enthalten."],
     ["Muss ich programmieren können?", "Nein. Ihr kopiert eine fertige Vorlage in euer Google-Konto, fügt die fertige Reader-Anleitung samt Prompt aus dem Kit ein und folgt der Anleitung. Ehrlich dazu gehört: Es sind ein paar Klicks in Google-Oberflächen, die man sonst nie öffnet. Wer darauf keine Lust hat, kann die Einrichtung dazubuchen."],
-    ["Was kostet die Einrichtung durch euch — und was ist das Bundle?", "Die Einrichtung allein kostet einmalig 79 € zusätzlich zum Kit: ein Videoanruf (ca. 45 Minuten), bei dem wir alles gemeinsam einrichten, bis es an eurer Wand läuft. Oder ihr nehmt das Bundle für einmalig 99 € insgesamt: Kit, Einrichtungs-Videoanruf und Kitchen Wall Plus zusammen: alle Skins, künftige Skins inklusive, saisonale Designs schalten automatisch um. Kein Abo in beiden Fällen."],
+    ["Was kostet die Einrichtung durch euch — und was ist das Bundle?", "Die Einrichtung allein kostet einmalig 79 € zusätzlich zum Kit: ein Videoanruf (ca. 45 Minuten), bei dem wir alles gemeinsam einrichten, bis es an eurer Wand läuft. Oder ihr nehmt das Bundle für einmalig 99 € insgesamt: Kit, Einrichtungs-Videoanruf und Kitchen Wall Plus zusammen: alle elf Designs und künftige inklusive, die vier Jahreszeiten schalten automatisch um, pro Gerät abschaltbar; Plus allein kostet 19 € zum Launch, danach 24,90 €. Kein Abo in beiden Fällen."],
     ["Liest Kitchen Wall meine E-Mails? Wer genau?", "Euer eigener KI-Assistent tut es — nicht wir. Das ist der Grund, warum es diese App gibt: Eine geplante Aufgabe in eurem KI-Assistenten (z. B. geplante Aufgaben in Muse oder ein ähnlicher Agent, den ihr schon nutzt) liest mehrmals am Tag euer Gmail, zieht To-dos und Termine heraus und schlägt sie an der Wand vor. Ihr gebt mit einem Tipp frei oder verwerft sie; ohne eure Freigabe wird nichts automatisch in Kalender oder To-do-Liste eingetragen. Eure E-Mails bleiben in euren Konten; wir betreiben keinen Server damit und sehen sie nie. Das Kit enthält die fertige Reader-Anleitung samt Prompt; die Einrichtung ist Teil der geführten ca. 15 Minuten. Prüft bitte vor dem Eintragen, ob euer Assistent das kann."],
     ["Was enthält Version 1 — und was nicht?", "Enthalten: die fünf Bereiche — Familie mit Terminen der nächsten 7 Tage aus euren Google-Kalendern (mehrere Kalender möglich), To-dos mit Zuständigkeit und der E-Mail-Reader im Zentrum (Vorschläge an der Wand, Freigabe mit einem Tipp, nichts ohne Freigabe); Wetter heute und morgen stündlich (Open-Meteo, Ort einstellbar, keine Wochenvorhersage); Schule mit Stundenplänen pro Kind; Kinder mit Aufgaben, die Bildschirmzeit-Minuten und/oder Taschengeld verdienen, Guthaben pro Kind, Einlösen/Auszahlen; Essen mit Essensplan für sieben Tage mit Mittag- und Abendessen-Slots (Ideen aus eurer Historie) und getrennter Einkaufsliste mit Vorschlägen aus eurer Einkaufshistorie (nicht aus dem Essensplan erzeugt). Zugang über geheimen Link, abgespeckte Ansicht für alte iPads. Nicht enthalten, aber als Roadmap geplant: Schulferien-Countdown, Fire-Tablet-Kompatibilität und die Verknüpfung von Essensplan und Einkaufsliste über Rezepte und Portionszahlen."],
     ["Wo liegen unsere Familiendaten?", "In euren eigenen Konten: Termine und To-dos in eurem Google-Konto, eure E-Mails in eurem Gmail. Kitchen Wall ist eine Vorlage, die bei euch läuft — wir betreiben keinen Server mit euren E-Mails oder Terminen und sehen sie auch nicht."],
+    ["Können verschiedene Geräte verschiedene Designs zeigen?", "Ja. Das Design wird pro Gerät gewählt, die Lizenz gilt für die ganze Familie — die Wand kann also anders aussehen als das Handy. Jedes Design könnt ihr vor dem Kauf live in der App ansehen. Mit Kitchen Wall Plus schalten die vier Jahreszeiten automatisch um; pro Gerät lässt sich das abschalten."],
     ["Wann kann ich es kaufen?", "Das entscheidet diese Testphase. Wenn sich in den nächsten Wochen genug Familien auf die Warteliste setzen, bauen wir die erste Version und melden uns bei allen Eingetragenen. Wenn nicht, gibt es eine ehrliche Absage statt eines halbfertigen Produkts. Jetzt zahlt ihr nichts."],
     ["Was, wenn Google etwas ändert?", "12 Monate Updates sind inklusive. Danach läuft eure installierte Version weiter, solange Google die Grundlagen nicht abschaltet — eine Garantie für immer kann bei einem Einmalpreis niemand ehrlich geben, und ein Abo wollen wir euch nicht verkaufen."]
   ],
@@ -955,15 +983,21 @@ de: {
   wlOptSetupT: "Kit + Einrichtung",
   wlOptSetupD: "Kit plus Videoanruf, bei dem wir die Einrichtung gemeinsam machen.",
   wlOptBundleT: "Bundle: alles zusammen",
-  wlOptBundleD: "Kit, Einrichtungs-Videoanruf und Kitchen Wall Plus (alle Skins, künftige inklusive, saisonales Umschalten automatisch).",
+  wlOptBundleD: "Kit, Einrichtungs-Videoanruf und Kitchen Wall Plus (alle elf Designs, künftige inklusive, vier Jahreszeiten schalten automatisch um; Plus allein 19 € zum Launch, danach 24,90 €).",
   wlOnce: "einmalig",
-  skinsBundleTitle: "Kitchen Wall Plus — alle Skins für 19 € einmalig",
-  skinsBundleText: "Ihr müsst euch nicht sofort entscheiden: Einzelne Skins kosten je 4,90 € einmalig. Oder Kitchen Wall Plus schaltet für 19 € einmalig alles frei — jeden Skin, auch alle künftigen, und die saisonalen Designs schalten zur Saison automatisch um, ohne dass jemand etwas tun muss. Der Birthday Party Mode ist gratis, Hell/Dunkel nach System und Barrierefreiheit sind im Basisdesign inklusive. Das 99-€-Bundle oben enthält Plus bereits, zusammen mit Kit und Einrichtung.",
-  skinVote: "Dafür stimmen",
-  wlSkinsLegend: "Welche Designs interessieren euch? (hilft zu entscheiden, was wir zuerst bauen)",
-  wlSkinsHint: "Mehrfachauswahl möglich, ganz unverbindlich — einzeln je 4,90 € einmalig, oder alle zusammen mit Kitchen Wall Plus für 19 € einmalig (künftige Skins inklusive, saisonales Umschalten automatisch). Eure Auswahl wird in die Wartelisten-E-Mail übernommen.",
-  skinSeasonalLabel: "Saisonal: Advent + Back-to-School",
-  plusLabel: "Kitchen Wall Plus — alle Skins + saisonales Umschalten automatisch (19 € einmalig)",
+  skinsBundleTitle: "Kitchen Wall Plus — alle Designs für 19 € zum Launch, danach 24,90 €",
+  skinsBundleText: "Plus schaltet jedes Design frei — alle elf, die vier Jahreszeiten und alle künftigen Designs — für 19 € einmalig zum Launch, danach 24,90 € einmalig. Die Jahreszeiten schalten dann von selbst um; pro Gerät lässt sich das abschalten. Die einzelnen Designs plus Seasons Pass würden zusammen ca. 46 € kosten — Plus kostet also etwa die Hälfte. Der Geburtstagsmodus ist gratis, Hell/Dunkel nach System und Barrierefreiheit sind im Basisdesign inklusive. Das 99-€-Bundle oben enthält Plus bereits, zusammen mit Kit und Einrichtung.",
+  wlSkinsLegend: "Welche Designs interessieren euch?",
+  wlSkinsHint: "Mehrfachauswahl möglich, ganz unverbindlich — einzelne Designs 4,90 € einmalig, Window 6,90 € einmalig, Seasons Pass mit allen vier Jahreszeiten 9,90 € einmalig (eine einzelne Jahreszeit wäre nur drei Monate nutzbar, deshalb nur im Set), oder alles mit Kitchen Wall Plus für 19 € zum Launch, danach 24,90 €. Eure Auswahl wird in die Wartelisten-E-Mail übernommen.",
+  wlGroupPermanent: "Dauerhafte Designs",
+  wlGroupSeasons: "Jahreszeiten",
+  wlGroupPlus: "Alles zusammen",
+  skinSpringLabel: "Frühling",
+  skinSummerLabel: "Sommer",
+  skinAutumnLabel: "Herbst",
+  skinWinterLabel: "Winter",
+  seasonsPassLabel: "Seasons Pass — alle vier Jahreszeiten im Set (9,90 € einmalig)",
+  plusLabel: "Kitchen Wall Plus — alle Designs inkl. Jahreszeiten und künftiger Designs (19 € zum Launch, danach 24,90 €, einmalig)",
   mailSkinsNone: "noch keine Auswahl (Basisdesign reicht erst mal)",
   mailOptKit: "Nur das Kit (39 € Einführungspreis, danach 49 €)",
   mailOptSetup: "Kit + Einrichtung (39 € + 79 €)",
@@ -1052,6 +1086,10 @@ it: {
     ["Pasti: menu per sette giorni", "Menu per sette giorni con slot per pranzo e cena. Più idee dalla vostra storia dei pasti. La lista della spesa è separata (non viene creata automaticamente dal menu) e propone articoli dalla vostra storia degli acquisti, ordinati per frequenza."],
     ["Nel browser ovunque: PC, telefono e tablet", "Web app senza installazione: il link segreto apre Kitchen Wall su PC, telefono, tablet e tutto ciò che ha un browser. La modalità kiosk è pensata specificamente per un tablet sul muro. Accesso tramite un link segreto; una vista alleggerita mantiene fluidi anche i vecchi iPad. Kitchen Wall gira nel vostro account Google — nessun database centrale nostro, e noi non vediamo le vostre e-mail né i vostri impegni."],
     ["Lingua per sezione — mista come a casa", "Wetter e Schule in tedesco per i bambini, Family, Kids e Food in inglese per i genitori: ogni vista parla la lingua che vale per lei a casa vostra. Pensato per le famiglie multilingue, non tradotto a posteriori."],
+    ["Modalità dispositivo: muro, laptop e telefono", "Kitchen Wall riconosce automaticamente, per ogni dispositivo, se sta girando sul muro, sul laptop o sul telefono e adatta la vista di conseguenza."],
+    ["Anteprima live dei design, scelta per dispositivo", "Ognuno degli undici design si può vedere in anteprima live nell’app prima di acquistarlo. Il design scelto vale per dispositivo — la licenza vale per tutta la famiglia."],
+    ["Backup e ripristino delle impostazioni", "Salvate le vostre impostazioni e ripristinatele quando serve, invece di rifare tutto da capo."],
+    ["Caratteri auto-ospitati, dati da voi", "I caratteri sono ospitati direttamente, senza CDN di font. I vostri dati restano nel vostro account Google."],
     ["Pianificato dopo la versione 1 (roadmap)", "Conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni — pianificato, non fa parte della versione 1."],
     ["Aggiornamenti inclusi", "12 mesi di aggiornamenti sono inclusi nel prezzo, nel caso Google cambi qualcosa. Dopo, la vostra versione continua semplicemente a funzionare."]
   ],
@@ -1081,29 +1119,35 @@ it: {
   setupText: "Videochiamata facoltativa (circa 45 minuti): facciamo insieme l’installazione, finché tutto funziona sul vostro muro — da aggiungere al kit, una tantum.",
   bundleT: "Tutto insieme: pacchetto completo",
   bundleBadge: "Il più conveniente",
-  bundleText: "Kit + videochiamata di installazione + Kitchen Wall Plus (tutte le skin, skin future incluse, i design stagionali si attivano da soli), 99 € una tantum in totale invece di kit, installazione e Plus separati.",
+  bundleText: "Kit + videochiamata di installazione + Kitchen Wall Plus (tutti gli undici design e quelli futuri inclusi, le quattro stagioni si attivano da sole, disattivabile per dispositivo; Plus da solo 19 € al lancio, poi 24,90 €), 99 € una tantum in totale invece di kit, installazione e Plus separati.",
   setupNote: "Solo pochi posti di installazione al mese, perché è un lavoro personale e non scala — ed è voluto, in tutta onestà.",
-  skinsBadge: "Pianificato · Fase di test",
-  skinsTitle: "Design («skin») — pianificati",
-  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — chiaro/scuro secondo il sistema e accessibilità compresi: caratteri grandi e alto contrasto sono un’impostazione del design di base e funzionano con ogni skin, mai come extra a pagamento. Oltre a quello sono pianificati cinque design più edizioni stagionali come extra facoltativi, puramente visivi, con esattamente le stesse funzioni: 4,90 € una tantum ciascuno — oppure tutti insieme con Kitchen Wall Plus a 19 € una tantum, skin future incluse, e i design stagionali si attivano da soli al momento giusto. In più una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento. Chi sceglie il pacchetto da 99 € riceve anche Plus. Se e quali skin usciranno lo decide questa fase di test — votate i vostri preferiti nella lista d’attesa qui sotto.",
+  skinsBadge: "11 design · anteprima live nell’app",
+  skinsTitle: "Design («skin») — pronti",
+  skinsText: "Il design di base qui sopra è incluso nel prezzo (39 € al lancio, poi 49 €) — chiaro/scuro secondo il sistema e accessibilità compresi: caratteri grandi e alto contrasto sono un’impostazione e funzionano con ogni design, mai come extra a pagamento. In più ci sono undici design facoltativi già pronti — sette permanenti e quattro stagionali — puramente visivi, con esattamente le stesse funzioni. Ogni design si può vedere in anteprima live nell’app prima di acquistarlo. I singoli design costano 4,90 € una tantum, Window 6,90 € una tantum; le quattro stagioni sono disponibili solo insieme nel Seasons Pass a 9,90 € una tantum. In più una modalità compleanno gratuita. Tutto una tantum, nessun abbonamento.",
   skins: [
     ["Design di base + accessibilità", "incluso", "il design in vetro qui sopra, con caratteri grandi e alto contrasto come impostazione — l’accessibilità fa parte della base, non sta dietro un paywall"],
-    ["Scandinavian Calm", "4,90 €", "toni chiari e tranquilli e molta aria — per cucine che devono restare silenziose"],
-    ["Graphite & Amber", "4,90 €", "grigio grafite con accento ambra caldo — un design serale con carattere proprio, non la modalità scura: chiaro/scuro secondo il sistema è incluso nel design di base"],
-    ["Kids’ Room", "4,90 €", "colori decisi e forme grandi, che i bambini possono leggere e toccare da soli"],
-    ["Warm Mediterranean", "4,90 €", "terracotta, oliva e luce calda — come un tavolo da cucina del Sud"],
-    ["Retro Paper Planner", "4,90 €", "carta, righe e sensazione di scrittura a mano, per chi rimpiange il proprio planner"],
-    ["Stagionali: Advent + Back-to-School", "4,90 €", "4,90 € per ogni design stagionale, singolarmente — oppure inclusi in Kitchen Wall Plus, dove si attivano da soli in stagione"],
-    ["Birthday Party Mode", "gratis", "palloncini e coriandoli il giorno del compleanno di un bambino, in automatico dal conto alla rovescia — un regalo, non un prodotto"]
+    ["Window", "6,90 €", "vetro sul cielo di oggi; pioggia, neve, alba e notte incluse — il pezzo forte, segue il cielo vero"],
+    ["Hytte", "4,90 €", "la calma di una baita norvegese, blu dei fiordi e calore della lana"],
+    ["Kids’ Room", "4,90 €", "coriandoli e pastelli, un colore per sezione, modalità scura da luce notturna"],
+    ["Paper", "4,90 €", "una pagina stampata: righe d’inchiostro, risposte in carattere serif, quasi nessun colore"],
+    ["Riviera", "4,90 €", "calce, terracotta e cobalto, un tavolo da cucina del Sud"],
+    ["Komorebi", "4,90 €", "luce del sole tra le foglie che scorre su schede bianche come carta"],
+    ["Celadon", "4,90 €", "smalto di giada lucido su porcellana"],
+    ["Primavera", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — solo insieme nel Seasons Pass"],
+    ["Estate", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — solo insieme nel Seasons Pass"],
+    ["Autunno", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — solo insieme nel Seasons Pass"],
+    ["Inverno", "9,90 € nel set", "una delle quattro stagioni che si attivano da sole — con ghirlanda dell’Avvento e conto alla rovescia, solo insieme nel Seasons Pass"],
+    ["Modalità compleanno", "gratis", "palloncini e coriandoli il giorno del compleanno di un bambino, in automatico dal conto alla rovescia — un regalo, non un prodotto"]
   ],
   faqTitle: "Risposte oneste",
   faq: [
     ["Cosa mi serve esattamente? E dove funziona?", "Detto onestamente e per intero: un browser (Kitchen Wall è una web app e si apre tramite un link segreto su PC, telefono, tablet e tutto ciò che ha un browser — senza installazione; per il muro consigliamo un iPad o un tablet Android, anche vecchio, i tablet Fire non sono ancora supportati nella versione 1, in modalità kiosk, con vista alleggerita per i vecchi iPad); un account Google con Google Calendar e Gmail; il Wi-Fi; circa 15 minuti di installazione guidata, passo dopo passo con screenshot; e un assistente IA in grado di eseguire attività pianificate con accesso al vostro Gmail — ad es. le attività pianificate di Muse o un agente simile che già usate. L’assistente IA non è un’opzione: è il requisito per il lettore e-mail, il cuore dell’app. Nessun nuovo dispositivo e nessun abbonamento con noi; il vostro piano IA non è incluso nel kit."],
     ["Devo saper programmare?", "No. Copiate un modello già pronto nel vostro account Google, incollate le istruzioni e il prompt del lettore inclusi nel kit e seguite la guida. Detto onestamente: sono alcuni clic in schermate di Google che di solito non si aprono mai. Chi non ne ha voglia può aggiungere l’installazione assistita."],
-    ["Quanto costa l’installazione assistita — e cos’è il pacchetto completo?", "L’installazione da sola costa 79 € una tantum in più rispetto al kit: una videochiamata (circa 45 minuti) in cui installiamo tutto insieme finché funziona sul vostro muro. Oppure scegliete il pacchetto completo a 99 € una tantum in totale: kit, videochiamata di installazione e Kitchen Wall Plus insieme: tutte le skin, skin future incluse, i design stagionali si attivano da soli. Nessun abbonamento in entrambi i casi."],
+    ["Quanto costa l’installazione assistita — e cos’è il pacchetto completo?", "L’installazione da sola costa 79 € una tantum in più rispetto al kit: una videochiamata (circa 45 minuti) in cui installiamo tutto insieme finché funziona sul vostro muro. Oppure scegliete il pacchetto completo a 99 € una tantum in totale: kit, videochiamata di installazione e Kitchen Wall Plus insieme: tutti gli undici design e quelli futuri inclusi, le quattro stagioni si attivano da sole, disattivabile per dispositivo; Plus da solo costa 19 € al lancio, poi 24,90 €. Nessun abbonamento in entrambi i casi."],
     ["Kitchen Wall legge le mie e-mail? Chi esattamente?", "Lo fa il vostro assistente IA — non noi. È il motivo per cui questa app esiste: un’attività pianificata nel vostro assistente IA (ad es. le attività pianificate di Muse o un agente simile che già usate) legge il vostro Gmail più volte al giorno, ne estrae cose da fare e impegni e li propone sul muro. Approvate con un tocco o li scartate; senza la vostra approvazione nulla viene inserito automaticamente nel calendario o nella lista. Le vostre e-mail restano nei vostri account; noi non gestiamo nessun server con le vostre e-mail e non le vediamo mai. Il kit include le istruzioni e il prompt già pronti per il lettore; la creazione fa parte dei circa 15 minuti guidati. Verificate prima di iscrivervi che il vostro assistente possa farlo."],
     ["Cosa include la versione 1 — e cosa no?", "Include: le cinque aree — Famiglia con gli impegni dei prossimi 7 giorni dai vostri calendari Google (più calendari possibili), cose da fare con un responsabile e il lettore e-mail al centro (proposte sul muro, approvazione con un tocco, nulla senza approvazione); Meteo di oggi e domani ora per ora (Open-Meteo, località impostabile, nessuna previsione settimanale); Scuola con gli orari per ogni bambino; Bambini con compiti che fanno guadagnare minuti di tempo-schermo e/o paghetta, saldo per bambino, riscatto/pagamento; Pasti con menu per sette giorni con slot per pranzo e cena (idee dalla vostra storia) e lista della spesa separata con proposte dalla vostra storia degli acquisti (non generata dal menu). Accesso tramite link segreto, vista alleggerita per vecchi iPad. Non incluso, ma pianificato in roadmap: conto alla rovescia per le vacanze scolastiche, compatibilità con i tablet Fire e collegamento tra menu e lista della spesa tramite ricette e numero di porzioni."],
     ["Dove si trovano i dati della nostra famiglia?", "Nei vostri account: impegni e cose da fare nel vostro account Google, le e-mail nel vostro Gmail. Kitchen Wall è un modello che gira da voi — non gestiamo nessun server con le vostre e-mail o i vostri impegni e non li vediamo."],
+    ["Dispositivi diversi possono mostrare design diversi?", "Sì. Il design si sceglie per dispositivo, la licenza vale per tutta la famiglia — il muro può quindi avere un aspetto diverso dal telefono. Ogni design si può vedere in anteprima live nell’app prima dell’acquisto. Con Kitchen Wall Plus le quattro stagioni si attivano da sole; su ogni dispositivo si può disattivare."],
     ["Quando potrò comprarlo?", "Lo decide questa fase di test. Se nelle prossime settimane abbastanza famiglie si iscrivono alla lista d’attesa, costruiamo la prima versione e avvisiamo tutti gli iscritti. Altrimenti ci sarà un onesto «non se ne fa niente» invece di un prodotto a metà. Per ora non pagate nulla."],
     ["E se Google cambia qualcosa?", "12 mesi di aggiornamenti sono inclusi. Dopo, la versione installata continua a funzionare finché Google non spegne le basi tecniche — una garanzia per sempre, a prezzo unico, nessuno può darla onestamente, e un abbonamento non vogliamo vendervelo."]
   ],
@@ -1122,15 +1166,21 @@ it: {
   wlOptSetupT: "Kit + installazione assistita",
   wlOptSetupD: "Kit più videochiamata in cui facciamo insieme l’installazione.",
   wlOptBundleT: "Pacchetto completo",
-  wlOptBundleD: "Kit, videochiamata di installazione e Kitchen Wall Plus (tutte le skin, future incluse, attivazione stagionale automatica).",
+  wlOptBundleD: "Kit, videochiamata di installazione e Kitchen Wall Plus (tutti gli undici design, futuri inclusi, quattro stagioni automatiche; Plus da solo 19 € al lancio, poi 24,90 €).",
   wlOnce: "una tantum",
-  skinsBundleTitle: "Kitchen Wall Plus — tutte le skin a 19 € una tantum",
-  skinsBundleText: "Non dovete decidere subito: le singole skin costano 4,90 € una tantum ciascuna. Oppure Kitchen Wall Plus sblocca tutto a 19 € una tantum — ogni skin, anche tutte quelle future, e i design stagionali si attivano da soli in stagione, senza che nessuno debba fare niente. La Birthday Party Mode è gratuita, chiaro/scuro secondo il sistema e accessibilità sono inclusi nel design di base. Il pacchetto da 99 € qui sopra include già Plus, insieme a kit e installazione.",
-  skinVote: "Vota per questa",
-  wlSkinsLegend: "Quali design vi interessano? (aiuta a decidere cosa costruire per primo)",
-  wlSkinsHint: "Potete sceglierne più di uno, senza impegno — 4,90 € una tantum ciascuna, oppure tutte insieme con Kitchen Wall Plus a 19 € una tantum (skin future incluse, attivazione stagionale automatica). La vostra scelta finirà nell’e-mail della lista d’attesa.",
-  skinSeasonalLabel: "Stagionali: Advent + Back-to-School",
-  plusLabel: "Kitchen Wall Plus — tutte le skin + attivazione stagionale automatica (19 € una tantum)",
+  skinsBundleTitle: "Kitchen Wall Plus — tutti i design a 19 € al lancio, poi 24,90 €",
+  skinsBundleText: "Plus sblocca ogni design — tutti gli undici, le quattro stagioni e tutti i design futuri — a 19 € una tantum al lancio, poi 24,90 € una tantum. Le stagioni si attivano allora da sole; su ogni dispositivo si può disattivare. I singoli design più il Seasons Pass costerebbero insieme circa 46 € — Plus costa quindi circa la metà. La modalità compleanno è gratuita, chiaro/scuro secondo il sistema e accessibilità sono inclusi nel design di base. Il pacchetto da 99 € qui sopra include già Plus, insieme a kit e installazione.",
+  wlSkinsLegend: "Quali design vi interessano?",
+  wlSkinsHint: "Potete sceglierne più di uno, senza impegno — singoli design 4,90 € una tantum, Window 6,90 € una tantum, Seasons Pass con tutte e quattro le stagioni 9,90 € una tantum (una singola stagione sarebbe utilizzabile solo tre mesi, perciò solo in set), oppure tutto con Kitchen Wall Plus a 19 € al lancio, poi 24,90 €. La vostra scelta finirà nell’e-mail della lista d’attesa.",
+  wlGroupPermanent: "Design permanenti",
+  wlGroupSeasons: "Stagioni",
+  wlGroupPlus: "Tutto insieme",
+  skinSpringLabel: "Primavera",
+  skinSummerLabel: "Estate",
+  skinAutumnLabel: "Autunno",
+  skinWinterLabel: "Inverno",
+  seasonsPassLabel: "Seasons Pass — tutte e quattro le stagioni in set (9,90 € una tantum)",
+  plusLabel: "Kitchen Wall Plus — tutti i design, stagioni e design futuri inclusi (19 € al lancio, poi 24,90 €, una tantum)",
   mailSkinsNone: "nessuna scelta per ora (il design di base basta)",
   mailOptKit: "Solo il kit (39 € prezzo di lancio, poi 49 €)",
   mailOptSetup: "Kit + installazione assistita (39 € + 79 €)",
@@ -1219,6 +1269,10 @@ en: {
     ["Food: meal plan for seven days", "Meal plan for seven days with lunch and dinner slots. Plus meal ideas from your meal history. The shopping list is separate (it is not generated automatically from the meal plan) and suggests items from your shopping history, sorted by frequency."],
     ["In the browser anywhere: PC, phone & tablet", "Web app, no installation: the secret link opens Kitchen Wall on PC, phone, tablet and anything with a browser. Kiosk mode is specifically for a tablet on the wall. Access via a secret link; a trimmed view keeps even old iPads snappy. Kitchen Wall runs in your Google account — no central database of ours, and we never see your emails or events."],
     ["Language per section — mixed, like at home", "Wetter and Schule in German for the kids, Family, Kids and Food in English for the parents: every view speaks the language that applies to it in your house. Built for multilingual households, not translated as an afterthought."],
+    ["Device modes: wall, laptop & phone", "Kitchen Wall auto-detects per device whether it is running on the wall, on a laptop or on a phone, and adapts the view to match."],
+    ["Preview designs live, choose per device", "Preview every one of the eleven designs live in the app before buying. The design you choose applies per device — the licence covers the whole family."],
+    ["Settings backup & restore", "Back up your settings and restore them when needed, instead of setting everything up again."],
+    ["Self-hosted fonts, data stays with you", "Fonts are self-hosted, with no font CDN. Your data stays in your Google account."],
     ["Planned after version 1 (roadmap)", "School-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions — planned, not part of version 1."],
     ["Updates included", "12 months of updates are included in the price, in case Google changes something. After that, your version simply keeps running."]
   ],
@@ -1248,29 +1302,35 @@ en: {
   setupText: "Optional video call (about 45 minutes): we go through the installation together, until everything is running on your wall — added to the kit, one-time.",
   bundleT: "Everything together: the bundle",
   bundleBadge: "Best value",
-  bundleText: "Kit + setup video call + Kitchen Wall Plus (every skin, future skins included, seasonal designs switch on automatically), €99 one-time in total instead of buying the kit, setup and Plus separately.",
+  bundleText: "Kit + setup video call + Kitchen Wall Plus (all eleven designs and future ones included, the four seasons switch automatically, with per-device opt-out; Plus on its own €19 at launch, then €24.90), €99 one-time in total instead of buying the kit, setup and Plus separately.",
   setupNote: "Only a few setup slots per month, because this is personal and does not scale — honestly, that is deliberate.",
-  skinsBadge: "Planned · Test phase",
-  skinsTitle: "Designs (“skins”) — planned",
-  skinsText: "The base design above is included in the price (€39 launch price, then €49) — light/dark following your system and accessibility included: large type and high contrast are a setting in the base design and work with every skin, never as a paid extra. On top of that, five designs plus seasonal editions are planned as optional extras, purely visual, with exactly the same functions: €4.90 one-time each on its own — or all of them together with Kitchen Wall Plus for €19 one-time, future skins included, and the seasonal designs then switch on by themselves. Plus a free birthday mode. All one-time purchases, no subscription. Take the €99 bundle and Plus is included. Whether skins appear at all, and which ones, is what this test phase will decide — vote for your favourites in the waitlist below.",
+  skinsBadge: "11 designs · preview live in the app",
+  skinsTitle: "Designs (“skins”) — ready",
+  skinsText: "The base design above is included in the price (€39 launch price, then €49) — light/dark following your system and accessibility included: large type and high contrast are a setting and work with every design, never as a paid extra. On top of that there are eleven finished, optional designs — seven permanent, four seasonal — purely visual, with exactly the same functions. You can preview every design live in the app before buying. Single designs are €4.90 one-time, Window €6.90 one-time; the four seasons come only together in the Seasons pass for €9.90 one-time. Plus a free birthday mode. All one-time purchases, no subscription.",
   skins: [
     ["Base design + accessibility", "included", "the glass design above, with large type and high contrast as a setting — accessibility belongs in the base, not behind a paywall"],
-    ["Scandinavian Calm", "€4.90", "quiet, pale tones and plenty of air — for kitchens that should stay calm"],
-    ["Graphite & Amber", "€4.90", "graphite grey with a warm amber accent — an evening design with its own character, not dark mode: light/dark following your system is included in the base design"],
-    ["Kids’ Room", "€4.90", "bold colours and big shapes children can read and tap themselves"],
-    ["Warm Mediterranean", "€4.90", "terracotta, olive and warm light — like a kitchen table in the south"],
-    ["Retro Paper Planner", "€4.90", "paper, ruled lines and a handwriting feel, for everyone who misses their planner"],
-    ["Seasonal: Advent + Back-to-School", "€4.90", "€4.90 per seasonal design on its own — or included in Kitchen Wall Plus, where they switch on by themselves in season"],
-    ["Birthday Party Mode", "free", "balloons and confetti on a child’s birthday, switched on automatically from the birthday countdown — a gift, not a product"]
+    ["Window", "€6.90", "glass over today’s sky; rain, snow, sunrise and night included — the showpiece, it follows the real sky"],
+    ["Hytte", "€4.90", "Norwegian cabin calm, fjord blues and wool warmth"],
+    ["Kids’ Room", "€4.90", "confetti and pastels, a colour per section, night-light dark mode"],
+    ["Paper", "€4.90", "a printed page: ink rules, serif answers, almost no colour"],
+    ["Riviera", "€4.90", "limewash, terracotta and cobalt, a southern kitchen table"],
+    ["Komorebi", "€4.90", "sunlight through leaves drifting over paper-white cards"],
+    ["Celadon", "€4.90", "glossy jade glaze on porcelain"],
+    ["Spring", "€9.90 as a set", "one of four seasons that switch themselves — only together in the Seasons pass"],
+    ["Summer", "€9.90 as a set", "one of four seasons that switch themselves — only together in the Seasons pass"],
+    ["Autumn", "€9.90 as a set", "one of four seasons that switch themselves — only together in the Seasons pass"],
+    ["Winter", "€9.90 as a set", "one of four seasons that switch themselves — keeps the Advent garland and countdown, only together in the Seasons pass"],
+    ["Birthday mode", "free", "balloons and confetti on a child’s birthday, switched on automatically from the birthday countdown — a gift, not a product"]
   ],
   faqTitle: "Honest answers",
   faq: [
     ["What exactly do I need? And where does it run?", "Honestly and in full: a browser (Kitchen Wall is a web app and opens via a secret link on PC, phone, tablet and anything with a browser — no installation; for the wall we recommend an iPad or Android tablet, old is fine, Fire tablets are not yet supported in version 1, in kiosk mode, with a trimmed view for old iPads); a Google account with Google Calendar and Gmail; Wi-Fi; about 15 minutes of guided setup, step by step with screenshots; and an AI assistant that can run scheduled tasks with access to your Gmail — e.g. Muse scheduled tasks or a similar agent you already use. The AI assistant is not optional: it is a requirement for the email reader, the heart of the app. No new device and no subscription with us; your AI plan is not included in the kit."],
     ["Do I need to be able to code?", "No. You copy a ready-made template into your Google account, paste in the ready-made reader instructions and prompt from the kit, and follow the guide. To be honest about it: it is a few clicks in Google screens you would otherwise never open. If you would rather not, you can add the done-for-you setup."],
-    ["What does done-for-you setup cost — and what is the bundle?", "Setup on its own is €79 one-time on top of the kit: a video call (about 45 minutes) where we set everything up together until it is running on your wall. Or take the bundle for €99 one-time in total: the kit, the setup video call and Kitchen Wall Plus together: every skin, future skins included, seasonal designs switch on automatically. No subscription either way."],
+    ["What does done-for-you setup cost — and what is the bundle?", "Setup on its own is €79 one-time on top of the kit: a video call (about 45 minutes) where we set everything up together until it is running on your wall. Or take the bundle for €99 one-time in total: the kit, the setup video call and Kitchen Wall Plus together: all eleven designs and future ones included, the four seasons switch automatically with per-device opt-out; Plus on its own is €19 at launch, then €24.90. No subscription either way."],
     ["Does Kitchen Wall read my emails? Who exactly does?", "Your own AI assistant does — not us. That is the reason this app exists: a scheduled task in your AI assistant (e.g. Muse scheduled tasks or a similar agent you already use) reads your Gmail a few times a day, extracts to-dos and events, and proposes them on the wall. You approve with one tap or dismiss them; nothing is auto-added to your calendar or to-do list without your approval. Your mail stays in your accounts; we run no server holding it and never see it. The kit includes the ready-made reader instructions and prompt; setting it up is part of the guided ~15 minutes. Please check your assistant can do this before joining the waitlist."],
     ["What does version 1 include — and what does it not?", "Included: the five areas — Family with the next 7 days of events from your Google calendars (multiple calendars supported), to-dos with an owner, and the email reader at the centre (suggestions on the wall, one-tap approval, nothing without approval); Weather for today and tomorrow, hourly (Open-Meteo, configurable place, no week forecast); School with timetables per child; Kids with chores that earn screen-time minutes and/or pocket money, a balance per child, redeem/pay out; Food with a meal plan for seven days with lunch and dinner slots (ideas from your history) and a separate shopping list with suggestions from your shopping history (not generated from the meal plan). Access via secret link, trimmed view for old iPads. Not included, but planned on the roadmap: school-holiday countdown, Fire tablet compatibility, and linking the meal plan to the shopping list via recipes and number of portions."],
     ["Where does our family data live?", "In your own accounts: events and to-dos in your Google account, your mail in your Gmail. Kitchen Wall is a template that runs at your end — we run no server holding your mail or events and we never see them."],
+    ["Can different devices show different designs?", "Yes. The design is chosen per device, and the licence covers the whole family — so the wall can look different from your phone. You can preview every design live in the app before buying. With Kitchen Wall Plus the four seasons switch automatically; you can opt out per device."],
     ["When can I buy it?", "This test phase decides. If enough families join the waitlist in the next few weeks, we build the first version and notify everyone who signed up. If not, there will be an honest “we are not building it” instead of a half-finished product. You pay nothing now."],
     ["What if Google changes something?", "12 months of updates are included. After that, your installed version keeps running as long as Google does not switch off the underlying basics — nobody can honestly guarantee forever at a one-time price, and we do not want to sell you a subscription."]
   ],
@@ -1289,15 +1349,21 @@ en: {
   wlOptSetupT: "Kit + setup help",
   wlOptSetupD: "The kit plus a video call where we do the setup together.",
   wlOptBundleT: "Bundle: everything together",
-  wlOptBundleD: "Kit, setup video call and Kitchen Wall Plus (every skin, future ones included, seasonal switching automatic).",
+  wlOptBundleD: "Kit, setup video call and Kitchen Wall Plus (all eleven designs, future ones included, four seasons switch automatically; Plus on its own €19 at launch, then €24.90).",
   wlOnce: "one-time",
-  skinsBundleTitle: "Kitchen Wall Plus — every skin for €19 one-time",
-  skinsBundleText: "You do not have to decide straight away: individual skins are €4.90 one-time each. Or Kitchen Wall Plus unlocks everything for €19 one-time — every skin, all future ones too, and the seasonal designs switch on automatically in season, with nobody having to do anything. Birthday Party Mode is free, and light/dark following your system and accessibility are included in the base design. The €99 bundle above already includes Plus, together with the kit and setup.",
-  skinVote: "Vote for this",
-  wlSkinsLegend: "Which designs interest you? (helps decide what we build first)",
-  wlSkinsHint: "Tick as many as you like, no commitment — €4.90 one-time each on its own, or all of them together with Kitchen Wall Plus for €19 one-time (future skins included, seasonal switching automatic). Your choices go into the waitlist email.",
-  skinSeasonalLabel: "Seasonal: Advent + Back-to-School",
-  plusLabel: "Kitchen Wall Plus — every skin + seasonal switching automatic (€19 one-time)",
+  skinsBundleTitle: "Kitchen Wall Plus — every design for €19 at launch, then €24.90",
+  skinsBundleText: "Plus unlocks every design — all eleven, the four seasons and every future design — for €19 one-time at launch, then €24.90 one-time. The seasons then switch themselves; you can opt out per device. The single designs plus the Seasons pass would cost about €46 together — so Plus is about half. Birthday mode is free, and light/dark following your system and accessibility are included in the base design. The €99 bundle above already includes Plus, together with the kit and setup.",
+  wlSkinsLegend: "Which designs interest you?",
+  wlSkinsHint: "Tick as many as you like, no commitment — single designs €4.90 one-time, Window €6.90 one-time, Seasons pass with all four seasons €9.90 one-time (a single season is only usable three months, so the seasons come only as a set), or everything with Kitchen Wall Plus for €19 at launch, then €24.90. Your choices go into the waitlist email.",
+  wlGroupPermanent: "Permanent designs",
+  wlGroupSeasons: "Seasons",
+  wlGroupPlus: "Everything together",
+  skinSpringLabel: "Spring",
+  skinSummerLabel: "Summer",
+  skinAutumnLabel: "Autumn",
+  skinWinterLabel: "Winter",
+  seasonsPassLabel: "Seasons pass — all four seasons as a set (€9.90 one-time)",
+  plusLabel: "Kitchen Wall Plus — every design incl. seasons and future designs (€19 at launch, then €24.90, one-time)",
   mailSkinsNone: "no choice yet (the base design is fine for now)",
   mailOptKit: "Kit only (€39 launch price, then €49)",
   mailOptSetup: "Kit + setup help (€39 + €79)",
@@ -1386,6 +1452,10 @@ fr: {
     ["Repas : menu pour sept jours", "Menu pour sept jours avec créneaux déjeuner et dîner. Plus des idées issues de votre historique de repas. La liste de courses est séparée (elle n’est pas générée automatiquement à partir du menu) et propose des articles de votre historique d’achats, triés par fréquence."],
     ["Dans le navigateur partout : PC, téléphone et tablette", "Application web sans installation : le lien secret ouvre Kitchen Wall sur PC, téléphone, tablette et tout ce qui a un navigateur. Le mode kiosque est spécifiquement pour une tablette au mur. Accès par un lien secret ; une vue allégée garde même les vieux iPad fluides. Kitchen Wall tourne dans votre compte Google — aucune base de données centrale chez nous, et nous ne voyons jamais vos e-mails ni vos rendez-vous."],
     ["La langue par rubrique — mélangée, comme à la maison", "Wetter et Schule en allemand pour les enfants, Family, Kids et Food en anglais pour les parents : chaque vue parle la langue qui vaut pour elle chez vous. Conçu pour les familles multilingues, pas traduit après coup."],
+    ["Modes d’appareil : mur, ordinateur et téléphone", "Kitchen Wall détecte automatiquement, pour chaque appareil, s’il tourne au mur, sur un ordinateur portable ou sur un téléphone, et adapte l’affichage en conséquence."],
+    ["Aperçu des designs en direct, choix par appareil", "Chacun des onze designs peut être prévisualisé en direct dans l’app avant l’achat. Le design choisi vaut par appareil — la licence vaut pour toute la famille."],
+    ["Sauvegarde et restauration des réglages", "Sauvegardez vos réglages et restaurez-les au besoin, au lieu de tout réinstaller."],
+    ["Polices auto-hébergées, données chez vous", "Les polices sont auto-hébergées, sans CDN de polices. Vos données restent dans votre compte Google."],
     ["Prévu après la version 1 (roadmap)", "Compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions — prévu, pas dans la version 1."],
     ["Mises à jour incluses", "12 mois de mises à jour sont inclus dans le prix, au cas où Google changerait quelque chose. Ensuite, votre version continue simplement de fonctionner."]
   ],
@@ -1415,29 +1485,35 @@ fr: {
   setupText: "Visio facultative (environ 45 minutes) : nous faisons l’installation ensemble, jusqu’à ce que tout fonctionne sur votre mur — en plus du kit, en paiement unique.",
   bundleT: "Tout ensemble : le pack complet",
   bundleBadge: "Le plus avantageux",
-  bundleText: "Kit + visio d’installation + Kitchen Wall Plus (toutes les skins, skins futures incluses, les designs saisonniers s’activent tout seuls), 99 € en paiement unique au total au lieu du kit, de l’installation et de Plus séparément.",
+  bundleText: "Kit + visio d’installation + Kitchen Wall Plus (les onze designs et les futurs inclus, les quatre saisons s’activent automatiquement, désactivable par appareil ; Plus seul 19 € au lancement, puis 24,90 €), 99 € en paiement unique au total au lieu du kit, de l’installation et de Plus séparément.",
   setupNote: "Seulement quelques créneaux d’installation par mois, parce que c’est personnel et que ça ne passe pas à l’échelle — honnêtement, c’est voulu.",
-  skinsBadge: "Prévu · Phase de test",
-  skinsTitle: "Designs (« skins ») — prévus",
-  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — clair/sombre selon le système et accessibilité compris : les grands caractères et le contraste élevé sont un réglage du design de base et fonctionnent avec chaque skin, jamais en extra payant. En plus, cinq designs et des éditions saisonnières sont prévus en option, purement visuels, avec exactement les mêmes fonctions : 4,90 € en paiement unique pièce — ou toutes ensemble avec Kitchen Wall Plus pour 19 € en paiement unique, skins futures incluses, et les designs saisonniers s’activent alors tout seuls. S’y ajoute un mode anniversaire gratuit. Tout en paiement unique, sans abonnement. Avec le pack à 99 €, Plus est inclus. Cette phase de test décidera si des skins sortiront, et lesquels — votez pour vos préférées dans la liste d’attente ci-dessous.",
+  skinsBadge: "11 designs · aperçu en direct dans l’app",
+  skinsTitle: "Designs (« skins ») — prêts",
+  skinsText: "Le design de base ci-dessus est inclus dans le prix (39 € au lancement, puis 49 €) — clair/sombre selon le système et accessibilité compris : les grands caractères et le contraste élevé sont un réglage et fonctionnent avec chaque design, jamais en extra payant. S’y ajoutent onze designs facultatifs déjà prêts — sept permanents et quatre saisonniers — purement visuels, avec exactement les mêmes fonctions. Chaque design peut être prévisualisé en direct dans l’app avant l’achat. Les designs à l’unité coûtent 4,90 € en paiement unique, Window 6,90 € en paiement unique ; les quatre saisons ne sont disponibles qu’ensemble dans le Seasons Pass à 9,90 € en paiement unique. S’y ajoute un mode anniversaire gratuit. Tout en paiement unique, sans abonnement.",
   skins: [
     ["Design de base + accessibilité", "inclus", "le design en verre ci-dessus, avec grands caractères et contraste élevé en réglage — l’accessibilité fait partie de la base, pas derrière un paywall"],
-    ["Scandinavian Calm", "4,90 €", "des tons clairs et apaisés et beaucoup d’air — pour les cuisines qui doivent rester calmes"],
-    ["Graphite & Amber", "4,90 €", "gris graphite avec un accent ambre chaud — un design du soir avec son propre caractère, pas le mode sombre : clair/sombre selon le système est inclus dans le design de base"],
-    ["Kids’ Room", "4,90 €", "des couleurs franches et de grandes formes que les enfants peuvent lire et toucher seuls"],
-    ["Warm Mediterranean", "4,90 €", "terracotta, olive et lumière chaude — comme une table de cuisine du Sud"],
-    ["Retro Paper Planner", "4,90 €", "papier, lignes et sensation d’écriture à la main, pour celles et ceux qui regrettent leur planner"],
-    ["Saisonnières : Advent + Back-to-School", "4,90 €", "4,90 € par design saisonnier, à l’unité — ou inclus dans Kitchen Wall Plus, où ils s’activent tout seuls en saison"],
-    ["Birthday Party Mode", "gratuit", "ballons et confettis le jour de l’anniversaire d’un enfant, activés automatiquement depuis le compte à rebours — un cadeau, pas un produit"]
+    ["Window", "6,90 €", "du verre sur le ciel d’aujourd’hui ; pluie, neige, lever du soleil et nuit inclus — la pièce maîtresse, elle suit le vrai ciel"],
+    ["Hytte", "4,90 €", "le calme d’un chalet norvégien, bleus de fjord et chaleur de la laine"],
+    ["Kids’ Room", "4,90 €", "confettis et pastels, une couleur par rubrique, mode sombre veilleuse"],
+    ["Paper", "4,90 €", "une page imprimée : filets à l’encre, réponses en serif, presque aucune couleur"],
+    ["Riviera", "4,90 €", "badigeon à la chaux, terracotta et cobalt, une table de cuisine du Sud"],
+    ["Komorebi", "4,90 €", "la lumière du soleil à travers les feuilles, dérivant sur des cartes blanc papier"],
+    ["Celadon", "4,90 €", "émail de jade brillant sur porcelaine"],
+    ["Printemps", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — uniquement ensemble dans le Seasons Pass"],
+    ["Été", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — uniquement ensemble dans le Seasons Pass"],
+    ["Automne", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — uniquement ensemble dans le Seasons Pass"],
+    ["Hiver", "9,90 € en pack", "une des quatre saisons qui s’activent toutes seules — avec guirlande de l’Avent et compte à rebours, uniquement ensemble dans le Seasons Pass"],
+    ["Mode anniversaire", "gratuit", "ballons et confettis le jour de l’anniversaire d’un enfant, activés automatiquement depuis le compte à rebours — un cadeau, pas un produit"]
   ],
   faqTitle: "Des réponses honnêtes",
   faq: [
     ["De quoi ai-je besoin exactement ? Et où ça tourne ?", "Honnêtement et en entier : un navigateur (Kitchen Wall est une application web et s’ouvre via un lien secret sur PC, téléphone, tablette et tout ce qui a un navigateur — sans installation ; pour le mur, nous recommandons un iPad ou une tablette Android, ancienne, c’est très bien, les tablettes Fire ne sont pas encore prises en charge dans la version 1, en mode kiosque, avec vue allégée pour vieux iPad) ; un compte Google avec Google Agenda et Gmail ; le Wi-Fi ; environ 15 minutes d’installation guidée, étape par étape avec captures d’écran ; et un assistant IA capable d’exécuter des tâches planifiées avec accès à votre Gmail — par ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà. L’assistant IA n’est pas une option : c’est une condition pour le lecteur d’e-mails, le cœur de l’app. Aucun nouvel appareil et aucun abonnement chez nous ; votre formule IA n’est pas incluse dans le kit."],
     ["Faut-il savoir programmer ?", "Non. Vous copiez un modèle prêt à l’emploi dans votre compte Google, collez les instructions et le prompt du lecteur inclus dans le kit et suivez le guide. Pour être honnête : ce sont quelques clics dans des écrans Google qu’on n’ouvre sinon jamais. Ceux qui préfèrent éviter peuvent ajouter l’installation assistée."],
-    ["Combien coûte l’installation assistée — et qu’est-ce que le pack complet ?", "L’installation seule coûte 79 € en paiement unique, en plus du kit : une visio (environ 45 minutes) pendant laquelle nous installons tout ensemble jusqu’à ce que ça fonctionne sur votre mur. Ou choisissez le pack complet à 99 € en paiement unique au total : le kit, la visio d’installation et Kitchen Wall Plus ensemble : toutes les skins, skins futures incluses, les designs saisonniers s’activent automatiquement. Sans abonnement dans les deux cas."],
+    ["Combien coûte l’installation assistée — et qu’est-ce que le pack complet ?", "L’installation seule coûte 79 € en paiement unique, en plus du kit : une visio (environ 45 minutes) pendant laquelle nous installons tout ensemble jusqu’à ce que ça fonctionne sur votre mur. Ou choisissez le pack complet à 99 € en paiement unique au total : le kit, la visio d’installation et Kitchen Wall Plus ensemble : les onze designs et les futurs inclus, les quatre saisons s’activent automatiquement, désactivable par appareil ; Plus seul coûte 19 € au lancement, puis 24,90 €. Sans abonnement dans les deux cas."],
     ["Kitchen Wall lit-il mes e-mails ? Qui exactement ?", "C’est votre propre assistant IA qui les lit — pas nous. C’est la raison d’être de cette app : une tâche planifiée dans votre assistant IA (par ex. les tâches planifiées de Muse ou un agent similaire que vous utilisez déjà) lit votre Gmail plusieurs fois par jour, en extrait les tâches et les rendez-vous et les propose sur le mur. Vous validez d’un toucher ou vous les écartez ; sans votre validation, rien n’est ajouté automatiquement à l’agenda ni à la liste. Vos e-mails restent dans vos comptes ; nous n’exploitons aucun serveur qui les héberge et nous ne les voyons jamais. Le kit contient les instructions et le prompt prêts à l’emploi pour le lecteur ; la mise en place fait partie des quelque 15 minutes guidées. Vérifiez avant de vous inscrire que votre assistant peut le faire."],
     ["Que comprend la version 1 — et que ne comprend-elle pas ?", "Compris : les cinq rubriques — Famille avec les rendez-vous des 7 prochains jours depuis vos calendriers Google (plusieurs calendriers possibles), des tâches avec un responsable et le lecteur d’e-mails au centre (propositions sur le mur, validation d’un toucher, rien sans validation) ; Météo d’aujourd’hui et de demain, heure par heure (Open-Meteo, lieu réglable, pas de prévisions sur la semaine) ; École avec les emplois du temps par enfant ; Enfants avec des tâches qui font gagner des minutes de temps d’écran et/ou de l’argent de poche, un solde par enfant, échange/paiement ; Repas avec un menu pour sept jours avec créneaux déjeuner et dîner (idées issues de votre historique) et une liste de courses séparée avec des propositions issues de votre historique d’achats (non générée à partir du menu). Accès par lien secret, vue allégée pour vieux iPad. Non compris, mais prévu dans la roadmap : compte à rebours jusqu’aux vacances scolaires, compatibilité avec les tablettes Fire et liaison entre le menu et la liste de courses via les recettes et le nombre de portions."],
     ["Où se trouvent les données de notre famille ?", "Dans vos propres comptes : rendez-vous et tâches dans votre compte Google, vos e-mails dans votre Gmail. Kitchen Wall est un modèle qui tourne chez vous — nous n’exploitons aucun serveur contenant vos e-mails ou vos rendez-vous et nous ne les voyons jamais."],
+    ["Des appareils différents peuvent-ils afficher des designs différents ?", "Oui. Le design se choisit par appareil, et la licence vaut pour toute la famille — le mur peut donc avoir un autre aspect que le téléphone. Chaque design peut être prévisualisé en direct dans l’app avant l’achat. Avec Kitchen Wall Plus, les quatre saisons s’activent automatiquement ; on peut le désactiver par appareil."],
     ["Quand pourrai-je l’acheter ?", "Cette phase de test en décidera. Si assez de familles rejoignent la liste d’attente dans les prochaines semaines, nous construisons la première version et prévenons tous les inscrits. Sinon, il y aura un honnête « nous ne le construisons pas » plutôt qu’un produit à moitié fini. Vous ne payez rien maintenant."],
     ["Et si Google change quelque chose ?", "12 mois de mises à jour sont inclus. Ensuite, votre version installée continue de fonctionner tant que Google ne coupe pas les bases techniques — personne ne peut honnêtement garantir l’éternité pour un paiement unique, et nous ne voulons pas vous vendre d’abonnement."]
   ],
@@ -1456,15 +1532,21 @@ fr: {
   wlOptSetupT: "Kit + installation",
   wlOptSetupD: "Le kit plus une visio pendant laquelle nous faisons l’installation ensemble.",
   wlOptBundleT: "Pack complet",
-  wlOptBundleD: "Kit, visio d’installation et Kitchen Wall Plus (toutes les skins, futures incluses, activation saisonnière automatique).",
+  wlOptBundleD: "Kit, visio d’installation et Kitchen Wall Plus (les onze designs, futurs inclus, quatre saisons automatiques ; Plus seul 19 € au lancement, puis 24,90 €).",
   wlOnce: "paiement unique",
-  skinsBundleTitle: "Kitchen Wall Plus — toutes les skins pour 19 € en paiement unique",
-  skinsBundleText: "Vous n’avez pas à décider tout de suite : chaque skin coûte 4,90 € en paiement unique. Ou Kitchen Wall Plus débloque tout pour 19 € en paiement unique — chaque skin, toutes les futures aussi, et les designs saisonniers s’activent automatiquement en saison, sans que personne ait à faire quoi que ce soit. Le Birthday Party Mode est gratuit, et clair/sombre selon le système et l’accessibilité sont inclus dans le design de base. Le pack à 99 € ci-dessus inclut déjà Plus, avec le kit et l’installation.",
-  skinVote: "Voter pour celle-ci",
-  wlSkinsLegend: "Quels designs vous intéressent ? (cela aide à décider quoi construire en premier)",
-  wlSkinsHint: "Plusieurs choix possibles, sans engagement — 4,90 € en paiement unique pièce, ou toutes ensemble avec Kitchen Wall Plus pour 19 € en paiement unique (skins futures incluses, activation saisonnière automatique). Votre sélection sera reprise dans l’e-mail de liste d’attente.",
-  skinSeasonalLabel: "Saisonnières : Advent + Back-to-School",
-  plusLabel: "Kitchen Wall Plus — toutes les skins + activation saisonnière automatique (19 € en paiement unique)",
+  skinsBundleTitle: "Kitchen Wall Plus — tous les designs pour 19 € au lancement, puis 24,90 €",
+  skinsBundleText: "Plus débloque chaque design — les onze, les quatre saisons et tous les designs futurs — pour 19 € en paiement unique au lancement, puis 24,90 € en paiement unique. Les saisons s’activent alors toutes seules ; on peut le désactiver par appareil. Les designs à l’unité plus le Seasons Pass coûteraient ensemble environ 46 € — Plus coûte donc environ la moitié. Le mode anniversaire est gratuit, et clair/sombre selon le système et l’accessibilité sont inclus dans le design de base. Le pack à 99 € ci-dessus inclut déjà Plus, avec le kit et l’installation.",
+  wlSkinsLegend: "Quels designs vous intéressent ?",
+  wlSkinsHint: "Plusieurs choix possibles, sans engagement — designs à l’unité 4,90 € en paiement unique, Window 6,90 € en paiement unique, Seasons Pass avec les quatre saisons 9,90 € en paiement unique (une seule saison ne serait utilisable que trois mois, donc uniquement en pack), ou tout avec Kitchen Wall Plus pour 19 € au lancement, puis 24,90 €. Votre sélection sera reprise dans l’e-mail de liste d’attente.",
+  wlGroupPermanent: "Designs permanents",
+  wlGroupSeasons: "Saisons",
+  wlGroupPlus: "Tout ensemble",
+  skinSpringLabel: "Printemps",
+  skinSummerLabel: "Été",
+  skinAutumnLabel: "Automne",
+  skinWinterLabel: "Hiver",
+  seasonsPassLabel: "Seasons Pass — les quatre saisons en pack (9,90 € en paiement unique)",
+  plusLabel: "Kitchen Wall Plus — tous les designs, saisons et designs futurs inclus (19 € au lancement, puis 24,90 €, paiement unique)",
   mailSkinsNone: "pas encore de choix (le design de base suffit pour l’instant)",
   mailOptKit: "Le kit seul (39 € prix de lancement, ensuite 49 €)",
   mailOptSetup: "Kit + installation (39 € + 79 €)",
@@ -1738,12 +1820,8 @@ function render(){
   document.getElementById("planList").innerHTML = t.plan.map(function(x){
     return "<li>"+esc(x)+"</li>";
   }).join("");
-  var SKIN_IDS = [null,"scandinavian-calm","graphite-amber","kids-room","warm-mediterranean","retro-paper-planner","seasonal",null];
   document.getElementById("skinsList").innerHTML = t.skins.map(function(x,i){
-    var vote = SKIN_IDS[i]
-      ? "<br><a class='skin-vote' href='#waitlist' data-skin='"+SKIN_IDS[i]+"' aria-label='"+esc(t.skinVote+": "+x[0])+"'>"+esc(t.skinVote)+"</a>"
-      : "";
-    return "<li"+(i===0?" class='base'":"")+"><b>"+esc(x[0])+"</b><span>"+esc(x[2])+vote+"</span><span class='s-price'>"+esc(x[1])+"</span></li>";
+    return "<li"+(i===0?" class='base'":"")+"><b>"+esc(x[0])+"</b><span>"+esc(x[2])+"</span><span class='s-price'>"+esc(x[1])+"</span></li>";
   }).join("");
   document.getElementById("faqList").innerHTML = t.faq.map(function(f){
     return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>";
@@ -1775,12 +1853,6 @@ document.querySelectorAll('input[name="interest"]').forEach(function(r){
 });
 document.querySelectorAll('input[name="skin"]').forEach(function(c){
   c.addEventListener("change", syncInterest);
-});
-document.getElementById("skinsList").addEventListener("click", function(e){
-  var a = e.target.closest ? e.target.closest("a[data-skin]") : null;
-  if (!a) return;
-  var box = document.querySelector('input[name="skin"][value="'+a.getAttribute("data-skin")+'"]');
-  if (box){ box.checked = true; syncInterest(); }
 });
 document.querySelectorAll("[data-interest]").forEach(function(a){
   a.addEventListener("click", function(){
