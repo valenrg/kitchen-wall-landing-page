@@ -273,7 +273,7 @@ header{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
 }
 .mock-tabs{
-  grid-row:1/3;align-self:center;display:flex;flex-direction:column;gap:.25em;padding:.3em;
+  grid-column:1;grid-row:2;align-self:stretch;display:flex;flex-direction:column;gap:.25em;padding:.3em;
   border-radius:1.6em;background:var(--glass);border:1px solid var(--glass-edge);
   box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 20px var(--glass-shadow);
   -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
@@ -283,6 +283,11 @@ header{
   font:inherit;font-size:.72em;font-weight:700;text-align:center;line-height:1.2;
   padding:.7em .55em;min-width:4.6em;min-height:0;border-radius:1.3em;
 }
+.mt-list{display:flex;flex-direction:column;gap:.25em}
+.mt-cfg{margin-top:auto;border-top:1px solid var(--line);border-radius:0 0 1.3em 1.3em;padding:.75em .55em .55em;min-width:4.6em;
+  color:var(--muted);opacity:.85;font-size:.72em;font-weight:700;text-align:center;line-height:1.2}
+.mt-cfg svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
+.mt-cfg span{display:block}
 .mock-tabs button svg{width:1.9em;height:1.9em;display:block;margin:0 auto .2em}
 .mock-tabs button span{display:block}
 .mock-tabs button[aria-selected="true"]{
@@ -290,11 +295,11 @@ header{
   color:var(--accent-ink);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px var(--accent-glow);
 }
-.mock-top{grid-column:2;display:flex;justify-content:space-between;align-items:flex-end;gap:.5em 1em;padding-inline:.3em}
+.mock-top{grid-column:1/span 2;grid-row:1;display:flex;justify-content:space-between;align-items:flex-end;gap:.5em 1em;padding-inline:.3em}
 .mock-date{font-weight:700;font-size:2.3em;line-height:1.02;letter-spacing:-.025em}
 .mock-date small{display:block;margin-top:.2em;font-size:.45em;font-weight:600;color:var(--muted);letter-spacing:0}
 .mock-clock{font-weight:300;font-size:3.4em;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mock-cols{grid-column:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9em;min-height:0}
+.mock-cols{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.9em;min-height:0}
 .mock-cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .mock-cols.single{grid-template-columns:minmax(0,1fr)}
 .mock-panel{
@@ -451,7 +456,13 @@ header{
 /* phone widths: the 16:10 frame would shrink the type past reading, so the
    panels stack at a readable size and the screen grows as tall as it needs */
 @container (max-width:540px){
-  .screen{aspect-ratio:auto;font-size:13px;font-size:clamp(12px,3.6cqw,14px);grid-template-rows:auto auto}
+  .screen{aspect-ratio:auto;font-size:13px;font-size:clamp(12px,3.6cqw,14px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .mock-top{grid-column:1}
+  .mock-cols,.mock-cols.even{grid-column:1}
+  .mock-tabs{grid-column:1;grid-row:3;align-self:auto;justify-self:center;flex-direction:row;padding:.35em}
+  .mt-list{flex-direction:row;gap:.15em}
+  .mock-tabs button{min-width:0;padding:.6em .5em}
+  .mt-cfg{margin-top:0;border-top:0;border-left:1px solid var(--line);border-radius:0 1.3em 1.3em 0;min-width:0;padding:.6em .5em .6em .7em;margin-left:.1em}
   .mock-cols,.mock-cols.even{grid-template-columns:minmax(0,1fr)}
   .mday{grid-template-columns:5em minmax(0,1fr)}
   .mrow{grid-template-columns:4.6em minmax(0,1fr)}
@@ -1548,6 +1559,7 @@ var TABS = [
   ["kids","Kids",'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],
   ["food","Food",'<path d="M3 4h2.5l2.2 10.5h10l2-7.5H6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>']
 ];
+var CFG_ICON = '<path d="M3.5 7h8M16.5 7h4M3.5 12h3M11.5 12h9M3.5 17h11M19.5 17h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/>';
 var OWNER = {mum:["Mum","var(--mum)"], dad:["Dad","var(--dad)"], any:["Either","var(--either)"], kid:["Kids","var(--either)"]};
 var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1726,7 +1738,8 @@ function renderDash(){
   }).join("");
   var view = {family:familyHtml, weather:weatherHtml, school:schoolHtml, kids:kidsHtml, food:foodHtml}[activeTab];
   document.getElementById("dashScreen").innerHTML =
-    "<nav class='mock-tabs' role='tablist' aria-label='Kitchen Wall'>"+tabs+"</nav>"
+    "<nav class='mock-tabs'><div class='mt-list' role='tablist' aria-label='Kitchen Wall'>"+tabs+"</div>"
+    + "<div class='mt-cfg' aria-hidden='true'><svg viewBox='0 0 24 24'>"+CFG_ICON+"</svg><span>Settings</span></div></nav>"
     + "<div class='mock-top'><div class='mock-date'>"+esc(dow)+"<small>"+esc(dmy)+"</small></div>"
     + "<div class='mock-clock' aria-hidden='true'>07:42</div></div>"
     + view(d);
